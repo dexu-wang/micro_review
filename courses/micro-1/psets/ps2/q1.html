@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q1 · Resolution of uncertainty | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps2" data-question="q1">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a><span>›</span><span>Q1</span></nav><article id="top">
+<div class="eyebrow">Problem set 2 / Question 1</div>
+<h1>One-shot against gradual resolution of uncertainty</h1>
+<p class="lede">从期望效用理论到对不确定性消除过程的偏好。围绕原题整理的口试复习讲义。</p>
+<div class="meta"><span class="tag">Sessions 5–7</span><span class="tag">Decision theory</span><span class="tag">Q1 · 完整讲解</span></div>
+<div class="theorem"><strong>主定理</strong><div class="eq">\[\boxed{\mathrm{PORU}\iff\mathrm{NCI}}\]</div><p>在题目维持的基本假设和递归评价规则下，对开奖过程的偏好等价于一阶段彩票排序的一项约束。前两问建立 benchmark，(c)–(e) 证明等价性，(f) 构造满足该约束但不满足完整期望效用理论的偏好。</p></div>
+
+<section id="setup"><h2>1. 模型、前置知识与符号</h2>
+<h3>为什么要改变定义域？</h3>
+<p>Session 5 把彩票定义为奖品上的概率分布。直接以 25% 概率赢得 100 元，与先以 50% 概率取得抽奖资格、再以 50% 概率赢得 100 元，在该模型中是同一个对象。因此，即使取消独立性公理，也不能让决策者严格偏好其中一种机制：过程信息已在选择定义域时被丢弃，而不是由期望效用定理推导掉的。</p>
+<p>Session 7 的时间问题涉及信息能否改变消费行动，即信息的工具性价值。本题没有中途行动，研究的是对不确定性消除过程本身的内在偏好。</p>
+<h3>对象与映射</h3>
+<div class="tablewrap"><table><thead><tr><th>符号</th><th>对象及含义</th></tr></thead><tbody>
+<tr><td>\(x\in X=[w,b]\)</td><td>确定的金钱奖品</td></tr>
+<tr><td>\(p,q\in L^1\)</td><td>一阶段彩票；\(p(x)\) 是支付 \(x\) 的概率</td></tr>
+<tr><td>\(\delta_x\in L^1\)</td><td>必然支付 \(x\) 的退化彩票</td></tr>
+<tr><td>\(Q\in L^2\)</td><td>两阶段彩票；\(Q(q)\) 是第一阶段抽到 \(q\) 的概率</td></tr>
+<tr><td>\(\zeta:L^2\to L^1\)</td><td>约化映射，返回最终奖品分布</td></tr>
+<tr><td>\(D_p\in L^2\)</td><td>第一阶段必然抽到 \(p\)，第二阶段才开奖</td></tr>
+</tbody></table></div>
+<p>期望算子 \(\mathbb E_p\) 的下标指定概率分布，后面的函数指定作用对象：</p>
+<div class="eq">\[\mathbb E_p f:=\sum_{x\in X}p(x)f(x),\qquad \mathbb E_p x=\sum_x p(x)x,\qquad \mathbb E_p u=\sum_x p(x)u(x).\]</div>
+<p>其中 \(\mathbb E_p x\) 是对恒等函数求期望，得到金额；\(\mathbb E_p u\) 是对奖品效用函数求期望，得到效用。这不是两个独立定义的算子。</p>
+<p>令 \(r=\zeta(Q)\)，则 \(r(x)=\sum_q Q(q)q(x)\)。这是全概率公式。写成 \(\zeta(Q)(x)\) 只是先将 \(Q\) 映射成彩票，再在 \(x\) 上求值；引入 \(r\) 能减少嵌套括号。</p>
+<h3>确定性等价与递归评价</h3>
+<p>题目给定一般的彩票评价 \(V:L^1\to\mathbb R\)，并不假设它线性。假设 (i) \(g(x):=V(\delta_x)\) 连续严格递增；(ii) \(V\) 尊重一阶随机占优（FOSD）。由于 \(\delta_b\succeq_1p\succeq_1\delta_w\)，有 \(g(b)\ge V(p)\ge g(w)\)。由中间值定理存在唯一金额 \(c(p)\) 使 \(g(c(p))=V(p)\)。存在性依赖连续性与 FOSD，唯一性依赖严格单调性。</p>
+<div class="eq">\[c(p)=g^{-1}(V(p)),\qquad V(Q):=V\left(\sum_q Q(q)\delta_{c(q)}\right).\]</div>
+<p>递归评价（folding back）将第二阶段彩票替换为其确定性等价，再评价外层彩票；reduction 则展开最终概率分布，不依赖个人偏好。由递归规则 \(V(D_p)=V(p)\)。</p>
+<h3>PORU 与 NCI</h3>
+<div class="eq">\[\begin{aligned}
+\mathrm{PORU}:&\quad V(\zeta(Q))\ge V(Q)\quad\forall Q\in L^2,\\
+\mathrm{NCI}:&\quad V(p)\ge V(\delta_x)\\
+&\quad\Longrightarrow V(\alpha p+(1-\alpha)q)\ge V(\alpha\delta_x+(1-\alpha)q).
+\end{aligned}\]</div>
+<p>NCI 是完整独立性的弱化：只要求彩票弱优于确定金额时，共同混合不逆转这个弱排序。它不是双向蕴含，也不保证无差异在混合后仍然无差异。PORU 比较的是最终分布相同的不同开奖过程，而非通常的风险厌恶。</p>
+<details><summary>补充：FOSD 与比较风险厌恶</summary>
+<p>FOSD \(p\succeq_1q\) 当且仅当对所有非递减 \(f\)，\(\mathbb E_p f\ge\mathbb E_q f\)；等价地，\(F_p(t)\le F_q(t)\) 对所有 \(t\) 成立。它是分布之间的关系，不等于某个特定决策者的偏好排序。</p>
+<p>对于连续严格递增的 vNM 奖品效用 \(u\)，\(c(p)=u^{-1}(\mathbb E_p u)\)。风险厌恶等价于 \(u\) 凹，也等价于 CE 不超过期望金额。比较风险厌恶则讨论两套偏好对同一彩票的排序，见 Session 7 §3–4。若第一套标准更风险厌恶，其 CE 对每张彩票都不高于第二套标准。</p></details></section>
+
+<section id="a"><h2>2. (a) Expected utility benchmark</h2>
+<p>令 \(V(p)=\mathbb E_p u\)，其中 \(u\) 连续严格递增。因为 \(V(\delta_x)=u(x)\)，条件 (i) 成立；FOSD 的定义直接给出条件 (ii)。由 CE 定义 \(u(c(q))=\sum_xq(x)u(x)\)。记 \(r=\zeta(Q)\)，则</p>
+<div class="eq">\[\begin{aligned}
+V(Q)&=\sum_q Q(q)u(c(q))\\
+&=\sum_qQ(q)\sum_xq(x)u(x)\\
+&=\sum_x\left[\sum_qQ(q)q(x)\right]u(x)\\
+&=\sum_xr(x)u(x)=V(r).
+\end{aligned}\]</div>
+<p>故两种开奖过程无差异。若 \(V(p)\ge V(\delta_x)\)，由期望效用关于混合的线性，</p>
+<div class="eq">\[\begin{aligned}
+V(\alpha p+(1-\alpha)q)
+&=\alpha V(p)+(1-\alpha)V(q)\\
+&\ge\alpha V(\delta_x)+(1-\alpha)V(q)\\
+&=V(\alpha\delta_x+(1-\alpha)q).
+\end{aligned}\]</div>
+<p>NCI 成立。两处证明依靠的都是关于彩票概率的线性，而非奖品效用 \(u\) 关于金额的线性。</p></section>
+
+<section id="b"><h2>3. (b) NCI 与 Allais paradox</h2>
+<div class="tablewrap"><table class="numeric"><thead><tr><th>彩票</th><th>0</th><th>3000</th><th>4000</th></tr></thead><tbody><tr><td>A</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>B</td><td>20%</td><td>0%</td><td>80%</td></tr><tr><td>C</td><td>75%</td><td>25%</td><td>0%</td></tr><tr><td>D</td><td>80%</td><td>0%</td><td>20%</td></tr></tbody></table></div>
+<p>关键是识别共同成分：\(C=\frac14A+\frac34\delta_0\)，\(D=\frac14B+\frac34\delta_0\)。</p>
+<p><strong>(i)</strong> Expected utility 下 \(V(C)-V(D)=\frac14[V(A)-V(B)]\)，因此两组排序完全一致。<strong>(ii)</strong> 由于 A 是确定金额，NCI 要求 \(V(B)\ge V(A)\Rightarrow V(D)\ge V(C)\)。<strong>(iii)</strong> 典型 Allais 模式 A 严格优于 B、D 严格优于 C，被完整独立性排除，却不被 NCI 排除；B 弱优于 A 而 C 严格优于 D 则违反 NCI。下一节的构造以及 (f) 将展示这些约束的实质含义。</p></section>
+
+<section id="c"><h2>4. (c) 构造偏好逐步开奖的例子</h2>
+<p>假设 \(V(B)\ge V(A)\) 但 \(V(C)>V(D)\)。由于 \(A=\delta_{3000}\) 且确定金额的评价严格递增，\(c(B)\ge3000\)。构造两阶段彩票 \(Q\)：以 \(1/4\) 概率得到 B，以 \(3/4\) 概率得到 \(\delta_0\)。</p>
+<figure>
+<svg viewBox="0 0 680 230" role="img" aria-label="两阶段彩票 Q 概率树" class="plot">
+<g class="axis"><path d="M35 118 L250 55 M35 118 L250 190 M250 55 L545 26 M250 55 L545 100 M250 190 L545 190"/></g>
+<g fill="var(--ink)"><circle cx="35" cy="118" r="4"/><circle cx="250" cy="55" r="4"/><circle cx="250" cy="190" r="4"/><circle cx="545" cy="26" r="4"/><circle cx="545" cy="100" r="4"/><circle cx="545" cy="190" r="4"/></g>
+<text x="100" y="70">1/4</text><text x="110" y="170">3/4</text><text x="235" y="39">B</text><text x="235" y="214">δ₀</text><text x="390" y="31">0.8</text><text x="390" y="93">0.2</text><text x="400" y="182">1</text><text x="562" y="31">4000</text><text x="562" y="105">0</text><text x="562" y="195">0</text>
+</svg><figcaption>第一阶段揭晓是否得到 B。最终赢得 4000 的概率仍然是 0.2，约化彩票为 D。</figcaption></figure>
+<p>\(\zeta(Q)=D\)。但递归评价给出 \(V(Q)=V(\frac14\delta_{c(B)}+\frac34\delta_0)\)，括号内的彩票一阶随机占优 C，因为中奖概率相同而中奖金额不低于 3000。于是</p>
+<div class="eq">\[V(Q)\ge V(C)>V(D)=V(\zeta(Q)).\]</div>
+<p>这违反 PORU。获得参与 B 的机会本身已经被评价为至少 3000；递归评价先转换这个机会，再评价外层风险。不是最终分布改变，而是评价过程改变。</p></section>
+
+<section id="d"><h2>5. (d) NCI ⇒ PORU：逐项替换</h2>
+<p>设 Q 的支撑集为 \(q_1,\ldots,q_l\)，\(\pi_i=Q(q_i)\)。要比较折叠后的彩票与约化彩票，NCI 一次只能处理一个彩票与确定奖品的差别。因此构造</p>
+<div class="eq">\[r_k=\sum_{i\le k}\pi_iq_i+\sum_{i>k}\pi_i\delta_{c(q_i)},\quad k=0,\ldots,l.\]</div>
+<p>其中 \(V(r_0)=V(Q)\)，\(r_l=\zeta(Q)\)。相邻 \(r_{k-1},r_k\) 只有第 k 项不同。若 \(\pi_k<1\)，将其余成分的权重除以 \(1-\pi_k\)，得到相同的共同彩票 \(s\)：</p>
+<div class="eq">\[\begin{aligned}
+r_{k-1}&=\pi_k\delta_{c(q_k)}+(1-\pi_k)s,\\
+r_k&=\pi_kq_k+(1-\pi_k)s.
+\end{aligned}\]</div>
+<p>由于 \(V(q_k)=V(\delta_{c(q_k)})\)，NCI 给出 \(V(r_k)\ge V(r_{k-1})\)。若 \(\pi_k=1\)，则直接由 CE 的无差异关系得到相同结论。串联可得</p>
+<div class="eq">\[V(\zeta(Q))=V(r_l)\ge\cdots\ge V(r_0)=V(Q).\]</div>
+<p>证明技巧：把多处同时变化的对象分解成一系列只改变一个成分的比较，再利用传递性得到全局结果。</p></section>
+
+<section id="e"><h2>6. (e) PORU ⇒ NCI：构造特殊的两阶段彩票</h2>
+<p>假设 PORU，并且 \(V(p)\ge V(\delta_x)\)。构造 Q：第一阶段以 \(\alpha\) 概率抽到尚待开奖的 p，其余概率直接揭晓确定奖品，即以 \((1-\alpha)q(y)\) 的概率抽到 \(\delta_y\)。若分支对象重合，合并相应概率。</p>
+<p>关键在于后一类分支<strong>不是未开奖的 q</strong>，否则递归评价还会将 q 替换为 CE。由构造，</p>
+<div class="eq">\[\begin{aligned}
+\zeta(Q)&=\alpha p+(1-\alpha)q,\\
+V(Q)&=V(\alpha\delta_{c(p)}+(1-\alpha)q).
+\end{aligned}\]</div>
+<p>由 PORU，第一行彩票的评价不低于第二行。又因为 \(g(c(p))=V(p)\ge g(x)\)，严格单调性给出 \(c(p)\ge x\)。保留同一概率和共同成分，替换为更高的确定奖品产生 FOSD。于是</p>
+<div class="eq">\[\begin{aligned}
+V(\alpha p+(1-\alpha)q)
+&\ge V(\alpha\delta_{c(p)}+(1-\alpha)q)\\
+&\ge V(\alpha\delta_x+(1-\alpha)q).
+\end{aligned}\]</div>
+<p>即 NCI。第一处不等式用 PORU，第二处用 FOSD；(i) 的严格递增性负责把效用比较转换为金额比较；(i) 的连续性与 (ii) 共同保证 CE 存在。主定理证明完成。</p></section>
+
+<section id="f"><h2>7. (f) A cautious decision maker</h2>
+<p>给定连续严格递增的 \(u_1,u_2:X\to\mathbb R\)，定义</p>
+<div class="eq">\[c_j(p):=u_j^{-1}(\mathbb E_pu_j),\quad j=1,2,\qquad V(p):=\min\{c_1(p),c_2(p)\}.\]</div>
+<p>两套底层标准都是期望效用，但整体评价是两套 CE 的最小值。注意 \(\mathbb E_pu_j\) 关于混合线性，\(c_j\) 一般不线性；\(c_j\) 和 \(V\) 都以金钱金额为单位。</p>
+<h3>(i) 基本假设、整体 CE 与 NCI</h3>
+<p>确定奖品满足 \(c_j(\delta_x)=x\)，因此 \(V(\delta_x)=x\)。将 \(x\) 替换为 \(V(p)\)，得到 \(V(\delta_{V(p)})=V(p)\)，由 CE 的唯一性，\(c(p)=V(p)\)。FOSD 下两个 \(\mathbb E_pu_j\) 均不下降，严格递增的逆函数保留排序，因此两个 CE 取最小值后也不下降。</p>
+<p><strong>NCI 的关键推导。</strong> 假设 \(V(p)\ge V(\delta_x)=x\)。最小值至少为 x，意味着每个 \(c_j(p)\ge x\)。先将金额比较转换成期望效用比较：</p>
+<div class="eq">\[\begin{aligned}
+c_j(p)\ge x&\iff u_j(c_j(p))\ge u_j(x)\\
+&\iff \mathbb E_pu_j\ge u_j(x).
+\end{aligned}\]</div>
+<p>令 \(r=\alpha p+(1-\alpha)q\)，\(s=\alpha\delta_x+(1-\alpha)q\)。此时才能应用期望算子的线性，而不是假设 CE 自身线性：</p>
+<div class="eq">\[\begin{aligned}
+\mathbb E_ru_j
+&=\alpha\mathbb E_pu_j+(1-\alpha)\mathbb E_qu_j\\
+&\ge\alpha u_j(x)+(1-\alpha)\mathbb E_qu_j\\
+&=\mathbb E_su_j.
+\end{aligned}\]</div>
+<p>再通过严格递增的 \(u_j^{-1}\) 转换回金额，得到 \(c_j(r)\ge c_j(s)\)。对 j 取最小值，得 \(V(r)\ge V(s)\)，即 NCI。由 (d)，该决策者满足 PORU。独立性是排序的性质，线性是特定效用表示的性质，不能混为一谈。</p>
+<h3>(ii) 比较风险厌恶与期望效用的退化</h3>
+<p>如果第一套标准比第二套更风险厌恶，Session 7 的定义说：若第一套愿意接受彩票而放弃某确定金额，第二套也愿意。令该金额 \(x=c_1(p)\)，第一套恰好无差异，因此第二套弱偏好 p 于 x，即 \(c_2(p)\ge c_1(p)\)。</p>
+<div class="eq">\[V(p)=c_1(p)=u_1^{-1}(\mathbb E_pu_1).\]</div>
+<p>由于反函数严格递增，该 V 与 \(\mathbb E_pu_1\) 表示相同的期望效用偏好。两套标准没有真正发生切换。</p>
+<h3>(iii) 构造非期望效用偏好</h3>
+<p>给定 \(u_1(x)=x\)，因此 \(c_1(p)=\mathbb E_px\)。若 \(u_2\) 凹，Jensen 不等式给出 \(u_2(\mathbb E_px)\ge\mathbb E_pu_2=u_2(c_2(p))\)，所以 \(c_2(p)\le c_1(p)\) 对每张彩票成立。整体 V 始终等于 \(c_2\)，仍是期望效用偏好。</p>
+<p>为了得到 A 严格优于 B、D 严格优于 C，需要让两套标准在不同彩票上分别成为较谨慎的标准。一个独立构造是用分段线性函数连接四个点 \((0,0),(1000,1),(3000,9),(4000,10)\)：</p>
+<div class="eq">\[u_2(x)=\begin{cases}
+x/1000,&0\le x\le1000,\\
+1+(x-1000)/250,&1000<x\le3000,\\
+9+(x-3000)/1000,&3000<x\le4000.
+\end{cases}\]</div>
+<p>斜率先增大再减小，所以连续严格递增但并非凹函数。计算 CE 必须先求期望效用，再用逆函数转换为金额。例如 B 的 \(c_1(B)=3200\)，\(\mathbb E_Bu_2=0.8(10)+0.2(0)=8\)。8 位于效用 1 和 9 之间，因而用中间段解 \(1+(c_2(B)-1000)/250=8\)，得到 \(c_2(B)=2750\)。C 的期望效用为 \(0.25(9)=2.25\)，故 \(c_2(C)=1000+250(2.25-1)=1312.5\)。D 的期望效用为 \(0.2(10)=2\)，故 \(c_2(D)=1250\)。</p>
+<div class="tablewrap"><table class="numeric"><thead><tr><th>彩票</th><th>\(c_1(p)\)</th><th>\(\mathbb E_pu_2\)</th><th>\(c_2(p)\)</th><th>\(V(p)\)</th></tr></thead><tbody><tr><td>A</td><td>3000</td><td>9</td><td>3000</td><td><strong>3000</strong></td></tr><tr><td>B</td><td>3200</td><td>8</td><td>2750</td><td><strong>2750</strong></td></tr><tr><td>C</td><td>750</td><td>2.25</td><td>1312.5</td><td><strong>750</strong></td></tr><tr><td>D</td><td>800</td><td>2</td><td>1250</td><td><strong>800</strong></td></tr></tbody></table></div>
+<div id="geometry"><h3>几何直觉：为何 CE 向左或向右？</h3>
+<p>为了将两套效用放在一张图上，将 \(u_1\) 正比例标准化为 \(\tilde u_1(x)=x/400\)，不改变 CE 或偏好。对每张彩票 p，画点 \(P_p=(\mathbb E_px,\mathbb E_pu_2)\)。它的横坐标恰好是 \(c_1(p)\)；从该点水平投影到蓝色 \(u_2\) 曲线，保持纵坐标 \(\mathbb E_pu_2\)，交点的横坐标就是 \(c_2(p)\)，因为 \(u_2(c_2(p))=\mathbb E_pu_2\)。</p>
+<figure>
+<div class="legend"><span><i class="swatch" style="background:var(--muted)"></i>标准化 u₁</span><span><i class="swatch" style="background:var(--blue)"></i>u₂</span><span><i class="swatch" style="background:var(--orange)"></i>彩票点与水平投影</span></div>
+<svg class="plot" viewBox="0 0 720 470" role="img" aria-label="两个效用函数及 A B C D 的期望效用点和 CE 水平投影">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="var(--orange)"/></marker></defs>
+<g class="grid"><path d="M60 385H660 M60 313H660 M60 241H660 M60 169H660 M60 97H660 M60 25H660 M210 25V385 M360 25V385 M510 25V385 M660 25V385"/></g>
+<path class="axis" d="M60 14V385H679"/>
+<path class="linear" d="M60 385L660 25"/>
+<path class="chord" d="M60 385L510 61"/>
+<path class="curve" d="M60 385L210 349L510 61L660 25"/>
+<g class="guide" marker-end="url(#arrow)"><path d="M540 97H472.5"/><path d="M172.5 304H256.875"/><path d="M180 313H247.5"/></g>
+<g class="pt"><circle cx="510" cy="61" r="5"/><circle cx="540" cy="97" r="5"/><circle cx="172.5" cy="304" r="5"/><circle cx="180" cy="313" r="5"/></g>
+<g class="ce"><circle cx="472.5" cy="97" r="5"/><circle cx="256.875" cy="304" r="5"/><circle cx="247.5" cy="313" r="5"/></g>
+<g class="or"><text x="498" y="50" font-weight="700">A</text><text x="549" y="113" font-weight="700">B</text><text x="137" y="290" font-weight="700">C</text><text x="142" y="334" font-weight="700">D</text></g>
+<g stroke="var(--orange)" fill="none" stroke-width="1"><path d="M148 290L169 301 M153 329L177 316"/></g>
+<g class="bl"><text x="462" y="86" text-anchor="end">CE(B) = 2750</text><text x="285" y="286">CE(C) = 1312.5</text><text x="285" y="340">CE(D) = 1250</text><text x="372" y="187" font-weight="700">u₂</text><text x="219" y="365">(1000, 1)</text><text x="660" y="15" text-anchor="end">(4000, 10)</text></g>
+<g stroke="var(--blue)" stroke-width="1" fill="none"><path d="M260 301L279 288 M251 317L279 335"/></g>
+<g class="quiet"><text x="487" y="151" font-weight="700">u₁ / 400</text><text x="46" y="389" text-anchor="end">0</text><text x="46" y="317" text-anchor="end">2</text><text x="46" y="245" text-anchor="end">4</text><text x="46" y="173" text-anchor="end">6</text><text x="46" y="101" text-anchor="end">8</text><text x="46" y="29" text-anchor="end">10</text><text x="60" y="407" text-anchor="middle">0</text><text x="210" y="407" text-anchor="middle">1000</text><text x="360" y="407" text-anchor="middle">2000</text><text x="510" y="407" text-anchor="middle">3000</text><text x="660" y="407" text-anchor="middle">4000</text><text x="360" y="442" text-anchor="middle">金钱金额 x</text><text x="60" y="14">Utility</text></g>
+</svg>
+<figcaption>橙色点横坐标为期望金额，纵坐标为第二套标准的期望效用。B、D 恰好在连接 0 与 4000 的灰线上；C 在连接 0 与 3000 的虚线上；A 本身是确定金额。蓝色曲线上的对应点提供第二套 CE。</figcaption>
+<div class="interactive">
+<strong>试着改变中奖概率</strong><p class="muted" style="font-size:13px;margin:5px 0">彩票以概率 t 赢得 4000，否则为 0。观察两套 CE 的切换。</p>
+<label for="prob">中奖概率 <output id="probLabel">80%</output></label><input id="prob" type="range" min="0" max="100" value="80" step="1">
+<div class="metrics"><div>c₁：期望金额<strong id="ce1">3200</strong></div><div>c₂：第二套 CE<strong id="ce2">2750</strong></div><div>V：较小的 CE<strong id="mince">2750</strong></div></div><p id="which" class="muted" style="font-size:12px;margin:8px 0 0" aria-live="polite">第二套标准更谨慎</p>
+</div></figure>
+<p>以 B 为例，\(P_B=(3200,8)\)。确定获得 3200 的效用 \(u_2(3200)=9.2>8=u_2(c_2(B))\)，由严格单调性 \(3200>c_2(B)\)，而 3200 正好是 \(c_1(B)\)。这才是“向左移动，因此第二套 CE 更小”的数学逻辑。</p>
+<p>C 的点为 \((750,2.25)\)，而 \(u_2(750)=0.75<2.25=u_2(c_2(C))\)，因此 \(750<c_2(C)\)。D 同理，\(u_2(800)=0.8<2=u_2(c_2(D))\)。一般地，</p>
+<div class="eq">\[c_1(p)\ge c_2(p)\iff u_2(\mathbb E_p x)\ge\mathbb E_pu_2.\]</div>
+<p>点在蓝色曲线下方，水平向左得到第二套较低的 CE；点在曲线上方，水平向右得到较高的 CE。这实际上是在判断针对某张彩票的 Jensen 方向，而不是直接比较两条效用曲线的数值。</p>
+<p>最终 \(V(A)=3000>2750=V(B)\)，\(V(D)=800>750=V(C)\)。B 由第二套标准决定，C、D 由第一套决定，因此整体偏好违反完整独立性，不是期望效用偏好，但仍满足 NCI 与 PORU。</p></div></section>
+
+<section id="oral"><h2>8. 口试时的证明路线</h2>
+<p>(a) 用期望算子的线性建立 benchmark；(b) 识别共同混合成分及 NCI 的方向；(c) 构造违反 PORU 的开奖树；(d) 逐项替换，把局部的 NCI 推至全局 PORU；(e) 构造仅一个未开奖分支的 Q，将 PORU 转回 NCI；(f) 用取最小 CE 的结构建立 NCI，并构造非凹效用让评价标准发生切换。</p>
+<p>特别注意：CE 存在与唯一分别依靠哪些假设；为什么 (e) 中 q 必须被展开为确定奖品；为什么不能对 CE 直接套线性公式；以及图上的横坐标为什么能比较两套 CE。</p></section>
+
+<section id="mixture"><h2>9. 附：Mixture-space theorem 的证明思路</h2>
+<p>Session 5 的证明从完备性与传递性、共同成分独立性和混合连续性出发，构造关于混合线性的效用表示。顺序是 Lemma 2 → Lemma 3 → Lemma 1，另证 Lemma 4、5，再构造表示。</p>
+<details open><summary>第一步：从中点到严格单调的混合比例</summary>
+<p>固定 \(z\succ z'\)，定义 \(w_t=tz+(1-t)z'\)。由共同成分独立性，\(w_{1/2}\succ z'\iff z\succ w_{1/2}\)。若两者皆不成立，则 \(z'\succeq w_{1/2}\succeq z\)，与 \(z\succ z'\) 矛盾。反复二分得到所有 \(k/2^n\) 网格权重的严格排序。借助网格稠密性和连续性，推广到所有权重：若某非网格点异常，需要固定一个严格优于较低网格点的中间点，然后利用连续性推出另一个网格点上的矛盾；直接取极限会丢失严格性。</p>
+<p>有了混合权重严格单调性，利用公理 (b) 把共同成分换成 z，就得到 independence；类似论证得到无差异对象可以替换的 Lemma 4。</p></details>
+<details><summary>第二步：Calibration 与效用构造</summary>
+<p>若 \(z_1\succ z_3\) 且 \(z_1\succeq z_2\succeq z_3\)，定义 \(a^*=\sup\{t:z_2\succeq tz_1+(1-t)z_3\}\)。连续性排除临界点的两个严格偏好方向，得到无差异；权重严格单调保证唯一。</p>
+<p>若存在全局最好、最差对象 \(\bar z,\underline z\)，令 \(u(z)=a(z)\)，其中 \(z\sim a(z)\bar z+(1-a(z))\underline z\)。权重单调保证表示偏好。利用 Lemma 4 将任意混合的两个成分替换为各自的标准混合，再收集系数，得到线性：</p>
+<div class="eq">\[u(\alpha z+(1-\alpha)z')=\alpha u(z)+(1-\alpha)u(z').\]</div>
+<p>另一个线性表示 v 满足 \(v(z)=v(\underline z)+[v(\bar z)-v(\underline z)]u(z)\)。这给出正仿射唯一性；完全无差异的情况用常数函数。</p></details>
+<details><summary>第三步：没有全局极值时如何拼接</summary><p>固定两个严格排序的参考对象，在包含二者的偏好窗口中应用前一步。窗口是凸集，且有最好和最差对象。将每个窗口的参考点标准化为 0、1；由正仿射唯一性，两个窗口在重叠处一致（可嵌入同一更大窗口比较）。因此定义全局效用时可任选包含目标对象与两个参考点的窗口，良定义且保留线性。</p></details></section>
+<p class="source">资料定位：MGTECON 600 Problem Set 2, Problem 1；Session 5 §2–8；Session 6 §7、9；Session 7 §2–4、6–8。此页为个人复习讲解，不是课程官方解答。分段效用函数与图形为本讲解自行构造。</p>
+<nav class="nextprev"><a href="index.html">← Problem Set 2 目录</a><a href="q2.html">Q2 · A modest gamble →</a></nav><footer>Microeconomics · Micro 1 · PS2</footer>
+</article></main></div></body></html>

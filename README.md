@@ -11,6 +11,7 @@ Use **Settings → Pages → Visit site**. The project is published from `main`,
 - `index.html`: home and course index.
 - `courses/micro-1/`, `courses/micro-2/`, `courses/micro-3/`: individual course pages.
 - `courses/micro-1/psets/ps1/` and `courses/micro-1/psets/ps2/`: one question per HTML file plus an assignment index.
+- `courses/micro-1/lectures/`: lecture index and independent, source-grounded session pages; Session 15 is the first pilot. Page-specific interactive scripts live next to the corresponding lecture.
 - Future course-specific lecture notes, mathematical notes, and assignment pages belong under the corresponding course (e.g. `lectures/`, `math/`, `psets/`).
 - `assets/site.css` and `assets/site.js`: shared layout, theme, navigation and interactions.
 - `assets/catalog.js`: curriculum catalog; add a new item here when adding its page. Mark unfinished items as pending without a path.

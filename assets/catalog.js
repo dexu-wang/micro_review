@@ -84,9 +84,16 @@ window.MICRO_CATALOG = {
         {
           "id": "lectures",
           "title": "Lecture notes",
-          "description": "课程讲义的个人导读与复习笔记",
-          "status": "待迁移",
-          "questions": []
+          "description": "逐讲增强版讲义：原讲义主线、教材补充、证明与交互实验",
+          "questions": [
+            {
+              "id": "session15",
+              "title": "Session 15 · Surplus and Aggregation",
+              "description": "Optional · Kreps 12–13：PS / EV / CV / CS、加总、SMD、凸化",
+              "path": "courses/micro-1/lectures/session15.html"
+            }
+          ],
+          "path": "courses/micro-1/lectures/index.html"
         },
         {
           "id": "tools",

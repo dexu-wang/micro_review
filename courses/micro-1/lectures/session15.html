@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Session 15 · Surplus and Aggregation | Microeconomics</title><link rel="stylesheet" href="../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../assets/catalog.js"></script><script defer src="../../../assets/site.js"></script><script defer src="session15.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="lectures" data-question="session15">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../index.html">知识库首页</a><a href="../../../courses/micro-1/lectures/index.html">Lecture notes</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../index.html">首页</a><span>›</span><a href="../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../courses/micro-1/lectures/index.html">Lecture notes</a><span>›</span><span>Session 15</span></nav><article id="top">
+
+<div class="eyebrow">Micro 1 / Lecture 15 / Optional reading</div>
+<h1>Surplus and Aggregation</h1>
+<p class="lede">从个体最优化到市场层面的福利与行为：为什么厂商的结果能够精确加总，消费者的结果却依赖收入效应与收入分配？</p>
+<div class="meta"><span class="tag">Kreps Chapters 12–13</span><span class="tag">Optional · self-study</span><span class="tag">Lecture note + textbook extensions</span></div>
+<div class="theorem"><strong>本讲主线</strong><p>利润本身以货币计量，且最大化的可行生产集合不随价格改变；所以固定其他价格时，供给积分恰好是利润变化，独立厂商可以无损加总。消费者最大化的是效用，价格变动会改变实际购买力；需求积分一般只是货币福利变化的近似。异质消费者的收入分配又会影响总需求。进入一般均衡后，收入由禀赋的市场价值决定，个体理性对市场超额需求的限制非常弱。不过，大量主体的加总可以减轻个体的非凸性。</p></div>
+<p class="note">阅读说明：主体按 Sugaya 的 Session 15 讲义 §1–9 组织；标为「教材补充」的段落扩展 Kreps 原书中的论证；「推导补充」「交互实验」是独立讲解。先读主线与各命题，再展开数学工具和习题。讲义中的命题编号与 Kreps 的原书编号并不相同。</p>
+
+<section id="map"><h2>1. 本讲地图与前后课程的连接</h2>
+<p>第 12 章和第 13 章看起来分别讨论福利与加总，实际共享一个问题：个体最优化导出的结构，在变换研究对象时能保留多少？Session 11–14 已经分别建立厂商与消费者的对偶理论。这里不再重新求解最优化问题，而是利用已经得到的利润函数、支出函数和需求函数，判断市场层面的哪些量具有结构性的解释。</p>
+<figure><svg viewBox="0 0 700 308" class="plot" role="img" aria-label="从个体对偶理论出发的两条路径：福利测量和市场加总">
+<g fill="var(--soft)" stroke="var(--line)" stroke-width="1.5">
+<rect x="14" y="10" width="326" height="54" rx="8"/><rect x="360" y="10" width="326" height="54" rx="8"/>
+<rect x="14" y="102" width="326" height="66" rx="8"/><rect x="360" y="102" width="326" height="66" rx="8"/>
+<rect x="14" y="206" width="326" height="66" rx="8"/><rect x="360" y="206" width="326" height="66" rx="8"/></g>
+<g stroke="var(--muted)" fill="none" stroke-width="1.5"><path d="M177 64V102m-5-6 5 6 5-6 M523 64V102m-5-6 5 6 5-6 M177 168V206m-5-6 5 6 5-6 M523 168V206m-5-6 5 6 5-6"/></g>
+<g text-anchor="middle"><text x="177" y="30" class="bl" font-weight="700">厂商：利润最大化</text><text x="177" y="49">利润 π · 供给 Z*</text><text x="523" y="30" class="or" font-weight="700">消费者：效用最大化</text><text x="523" y="49">间接效用 v · 支出 e · 需求 d, h</text>
+<text x="177" y="124" font-weight="700">第 12 章：精确利润变化</text><text x="177" y="144">Hotelling + 积分</text><text x="523" y="124" font-weight="700">第 12 章：货币福利度量</text><text x="523" y="144">Shephard + EV / CV / CS</text>
+<text x="177" y="227" font-weight="700">第 13 章：一个大厂商</text><text x="177" y="248">独立生产集的 Minkowski 和</text><text x="523" y="227" font-weight="700">第 13 章：代表性消费者？</text><text x="523" y="248">收入分配、SMD 与凸化</text><text x="350" y="301" class="quiet">下一讲：市场出清与 Walrasian equilibrium</text></g>
+</svg><figcaption>两条主线使用不同的对偶对象，但共享「价值函数 → 边际量 → 积分」和「个体选择 → 加总对象」两种数学操作。</figcaption></figure>
+<div class="tablewrap"><table><thead><tr><th>问题</th><th>厂商</th><th>消费者</th></tr></thead><tbody>
+<tr><td>价值函数</td><td>利润 \(\pi(p)\)，单位为货币</td><td>效用 \(v(p,y)\)，单位依赖表示</td></tr>
+<tr><td>精确积分</td><td>\(\Delta\pi=\int z_1\,dp_1\)</td><td>\(e(p^o,\bar v)-e(p^n,\bar v)=\int_{p_1^n}^{p_1^o}h_1\,dp_1\)</td></tr>
+<tr><td>市场加总</td><td>独立生产集直接相加</td><td>通常依赖收入分配</td></tr>
+<tr><td>进入均衡</td><td>供给由利润最大化限制</td><td>带禀赋的超额需求只剩少量一般约束</td></tr>
+</tbody></table></div>
+<p>推荐阅读顺序：<a href="#producer">生产者剩余</a> → <a href="#variations">EV 与 CV</a> → <a href="#sandwich">CS 的上下界</a> → <a href="#firms">厂商加总</a> → <a href="#consumers">消费者加总</a> → <a href="#smd">SMD</a> → <a href="#convexification">凸化</a> → <a href="#problems">习题</a>。若为 Session 16 预习，应特别先掌握超额需求的定义、Walras 法则与 SMD 的量词；原讲义指出，后续章节直接使用的本讲主要结果是 SMD 的陈述。</p>
+</section>
+
+<section id="prereq"><h2>2. 前置工具：统一价格、需求和价值函数的符号</h2>
+<p>以下价格向量 \(p\gg0\)，商品数为 \(k\)。第 1 种商品的价格是 \(p_1\)，其余价格统一记作 \(p_{-1}\)。本讲的福利积分只变动 \(p_1\)，因此所有被省略的 \(p_{-1}\) 实际上保持固定。用 \(p^o,p^n\) 分别表示旧、新价格向量（仅第 1 坐标不同）。</p>
+<div class="tablewrap"><table><thead><tr><th>记号</th><th>定义与参数</th></tr></thead><tbody>
+<tr><td>\(Z^f,\ Z^{*f}(p)\)</td><td>厂商 f 的净产出可行集、利润最大化集合。负坐标表示投入。</td></tr>
+<tr><td>\(\pi^f(p)=\sup_{z\in Z^f}p\cdot z\)</td><td>利润函数；优化变量为 z，参数为价格 p。</td></tr>
+<tr><td>\(D(p,y),\ d(p,y)\)</td><td>Marshallian 需求对应及其单值情形；固定名义收入 y，最大化效用。</td></tr>
+<tr><td>\(v(p,y)=\max_{p\cdot x\le y}u(x)\)</td><td>间接效用；x 为非负消费束。</td></tr>
+<tr><td>\(H(p,\bar v),\ h(p,\bar v)\)</td><td>Hicksian 需求对应及其单值情形；固定目标效用 \(\bar v\)，最小化支出。</td></tr>
+<tr><td>\(e(p,\bar v)=\min_{u(x)\ge\bar v}p\cdot x\)</td><td>支出函数；目标效用为可达到的水平。</td></tr>
+</tbody></table></div>
+<h3>2.1 消费者的桥接恒等式（Session 13–14）</h3>
+<p>在连续、局部非饱和偏好和严格正价格的设定下，对相关可达效用水平有</p>
+<div class="eq">\[\begin{aligned}v(p,e(p,\bar v))&amp;=\bar v,&amp; e(p,v(p,y))&amp;=y,\\ H(p,v(p,y))&amp;=D(p,y).\end{aligned}\]</div>
+<p>第一行是关于两个值函数的逆关系：固定价格 p，支出函数把目标效用转换为必要收入，间接效用函数把收入转换为最优效用。第二行才是需求集合的对应关系：收入为 y 的最优消费束，同样是达到该最优效用的支出最小束。单值时可写成 \(h(p,v(p,y))=d(p,y)\)。不能把 h 和 d 当作两个数值永远相同的函数，它们的第二个自变量是不同类型的对象。</p>
+<details><summary>数学工具补充：为什么凹凸价值函数可以有折点，却仍然能积分？</summary>
+<p>一维有限凸函数在开区间的每个紧子区间上都是 Lipschitz 的。直观上，固定比该子区间更宽的区间，内部所有割线斜率都被两侧有限斜率夹住。Lipschitz 性蕴含绝对连续（absolute continuity），所以即使存在不可微点，也能使用绝对连续版本的微积分基本定理：\(g(b)-g(a)=\int_a^b g'(t)\,dt\)。这里导数几乎处处存在；任意修改测度为零的点集上的导数值不会改变 Lebesgue 积分。凹函数取负后同理。</p>
+<p>需要区分「连续」与「绝对连续」：连续函数甚至单调连续函数并不一定等于其导数的积分；凸性在这里提供了额外正则性。这是 Kreps Corollary 12.4 的关键。也可以通过单调供给/补偿需求构造上下 Riemann 和证明相同的积分等式，见下面的补充证明。</p>
+</details>
+<details><summary>数学工具补充：互不相交区间的可数性</summary><p>任何有正长度的实数开区间含有一个有理数。将有理数预先枚举为 \(q_1,q_2,\ldots\)，对每个区间选取枚举中第一个落入它的有理数；不相交区间得到不同编号，因此区间族最多可数。这正是 <a href="../psets/ps1/q4.html#g">PS1 Q4(g)(ii)</a> 用过的证明。这里应用于多值供给/补偿需求的价格点，而不是效用表示的间隔。</p></details>
+</section>
+
+<section id="producer"><h2>3. Producer surplus：供给积分为何精确等于利润变化？</h2>
+<p>对应讲义 §2（Proposition 1）与 Kreps §12.1。假设各厂商满足第 9 章的非空、闭及 recession-cone property 等维护条件，使严格正价格下利润有限且最优生产计划存在。固定 \(p_{-1}\gg0\)，把第 1 坐标的最优净产出集合记为 \(Z_1^{*f}(t)=\{z_1:z\in Z^{*f}(t,p_{-1})\}\)。注意这里只投影到一维；最优生产计划本身可以有多个，只要第一坐标相同即可。</p>
+<div class="theorem"><strong>Proposition 1（讲义）</strong><div class="eq">\[\pi^f(p_1',p_{-1})-\pi^f(p_1'',p_{-1})=\int_{p_1''}^{p_1'}z_1^f(t)\,dt.\]</div><p>供给第一坐标至多在可数多个 t 处非单值。有限多个厂商相加，行业供给的积分就是行业利润的总变化；在非单值点选择哪个最优净产出不会改变积分。</p></div>
+<h3>3.1 不需要可微性，就能证明供给的方向</h3>
+<p>任取 \(t&gt;s&gt;0\)，在这两个价格下分别选最优计划 z、w。由于生产集合 \(Z^f\) 不取决于价格，z 与 w 在两个价格下都可行。最优化分别给出</p>
+<div class="eq">\[\begin{aligned}(t,p_{-1})\cdot z&amp;\ge(t,p_{-1})\cdot w,\\(s,p_{-1})\cdot w&amp;\ge(s,p_{-1})\cdot z.\end{aligned}\]</div>
+<p>将不等式相加，固定的其他价格对应项全部抵消，剩下 \((t-s)(z_1-w_1)\ge0\)。因为 \(t-s&gt;0\)，得到 \(z_1\ge w_1\)。此结论对两个价格下的任何最优计划成立，所以比「存在一个非递减的供给选择」更强：高价最小供给也不低于低价最大供给。</p>
+<p>若第 1 种商品是投入，则净产出 \(z_1&lt;0\)；价格提高时其净产出弱增加意味着使用量 \(-z_1\) 弱减少。同一个证明同时适用于产出与投入。</p>
+<h3>3.2 为什么至多可数多个价格出现多值供给？</h3>
+<p>设 \(N=\{t:Z_1^{*f}(t)\text{ 不为单点}\}\)。对每个 \(t\in N\)，构造开区间 \(I_t=(\inf Z_1^{*f}(t),\sup Z_1^{*f}(t))\)。由 3.1，若 \(s&lt;t\)，则 \(\sup Z_1^{*f}(s)\le\inf Z_1^{*f}(t)\)，故 \(I_s\) 与 \(I_t\) 不相交。使用 §2 的有理数论证，N 至多可数。</p>
+<p>这里区间 \(I_t\) 是辅助证明对象，不要求供给集合本身是区间。例如两个离散生产活动同为最优，实际最优集合只含两个点，二者之间的开区间仍可用于可数性证明。</p>
+<h3>3.3 单值供给为什么是利润函数的导数？</h3>
+<p>记 \(g(t)=\pi^f(t,p_{-1})\)。它是关于 t 的仿射函数族的上确界，所以是有限凸函数，不要求 \(Z^f\) 凸。取 \(z\in Z^{*f}(s,p_{-1})\)、\(w\in Z^{*f}(t,p_{-1})\)，让每个价格使用另一价格的最优计划作为候选，得到两条全局支撑不等式：</p>
+<div class="eq">\[g(t)\ge g(s)+(t-s)z_1,\qquad g(s)\ge g(t)+(s-t)w_1.\]</div>
+<p>于是当 \(t&gt;s\) 时，\(z_1\le[g(t)-g(s)]/(t-s)\le w_1\)；当 \(t&lt;s\) 时除以负数，顺序反向。若 \(Z_1^{*f}(s)=\{z_1\}\)，由利润最大化对应的上半连续性与局部有界性，任取 \(t_n\to s\) 的最优计划 \(w_n\)，第一坐标必趋于 \(z_1\)。否则存在偏离至少一个固定距离的子列，局部有界给出收敛子列，上半连续性使其极限为 s 处最优计划，违反第一坐标唯一性。故左右差商都趋于 \(z_1\)，\(g'(s)=z_1\)。这是沿单一价格坐标的 Hotelling 引理。</p>
+<p>由 §2 的绝对连续性工具，有限凸函数 \(g\) 在任意正价格紧区间上的变化等于导数积分。供给与导数只有可数例外，因此得到 Proposition 1。有限厂商直接交换积分与求和。</p>
+<details><summary>教材补充 · Problem 12.1：反向命题也成立</summary><p>若 g 在 s 可微，对任意 s 处最优计划 z，都有 \(g(t)\ge g(s)+(t-s)z_1\)。取 t&gt;s 得右侧差商不小于 \(z_1\)，取 t&lt;s 得左侧差商不大于 \(z_1\)。可微使二者极限都等于 \(g'(s)\)，所以 \(z_1=g'(s)\) 对所有最优计划成立。故第一坐标单值。这个结论并不意味着全部 k 个坐标单值。</p></details>
+<details><summary>替代证明 · 只用 Riemann 和，不额外调用绝对连续性</summary><p>选任意单值供给选择 \(q(t)\in Z_1^{*f}(t)\)。由 3.1 它非递减，并且在给定紧区间端点之间有界。对任意划分 \(a=t_0&lt;\cdots&lt;t_n=b\)，3.3 的支撑不等式给</p><div class="eq">\[\sum_j q(t_{j-1})(t_j-t_{j-1})\le g(b)-g(a)\le\sum_jq(t_j)(t_j-t_{j-1}).\]</div><p>上下和之差至多为 \(\max_j(t_j-t_{j-1})[q(b)-q(a)]\)。网格长度趋于零时差趋于零。于是利润变化被挤压到单调 q 的 Riemann 积分。这条路线直接显示价值函数增量与最优决策的关系，也不需要证明 g 处处或几乎处处可微。补偿需求非递增时同样成立，只需交换两端的上下界。</p></details>
+<h3>3.4 交互实验：离散生产活动与利润折点</h3>
+<p>使用讲义 Example 1 的三个活动：停产、产出 1 消耗 0.5 单位投入、产出 2 消耗 2 单位投入。投入价格为 1。利润函数为 \(\pi(t)=\max\{0,t-0.5,2t-2\}\)。当 \(t=0.5\) 或 \(t=1.5\) 时，两个活动同为最优；生产集合并不允许任意混合活动。</p>
+<figure id="producer-lab"><div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>最优利润 / 供给</span><span><i class="swatch" style="background:var(--orange)"></i>所选价格</span></div>
+<svg class="plot" viewBox="0 0 700 270" role="img" aria-label="离散生产活动的利润和供给随价格变动">
+<path class="axis" d="M44 20V218H328 M382 20V218H666"/>
+<text x="44" y="15">π(t)</text><text x="382" y="15">z₁(t)</text>
+<path class="curve" d="M44 218H100L212 152L324 20"/><path class="curve" d="M382 218H438 M438 132H550 M550 46H662"/>
+<g fill="var(--blue)" stroke="var(--paper)" stroke-width="1.5"><circle cx="438" cy="218" r="5"/><circle cx="438" cy="132" r="5"/><circle cx="550" cy="132" r="5"/><circle cx="550" cy="46" r="5"/></g>
+<g class="quiet" text-anchor="middle"><text x="100" y="238">0.5</text><text x="212" y="238">1.5</text><text x="324" y="238">2.5</text><text x="438" y="238">0.5</text><text x="550" y="238">1.5</text><text x="662" y="238">2.5</text><text x="184" y="260">Price t</text><text x="522" y="260">Price t</text></g><g class="quiet" text-anchor="end"><text x="37" y="221">0</text><text x="37" y="155">1</text><text x="37" y="22">3</text><text x="375" y="221">0</text><text x="375" y="135">1</text><text x="375" y="49">2</text></g>
+<path id="producer-profit-guide" d="M268 218V86" class="guide"/><circle id="producer-profit-dot" cx="268" cy="86" r="5" class="pt"/><path id="producer-supply-guide" d="M606 218V46" class="guide"/><g id="producer-supply-dots"><circle cx="606" cy="46" r="5" class="pt"/></g>
+</svg>
+<div class="interactive"><label for="producer-price">产出价格 t = <output id="producer-price-value">2.00</output></label><input id="producer-price" type="range" min="0.2" max="2.5" step="0.05" value="2"><div class="metrics"><div>最优利润<strong id="producer-profit">2.00</strong></div><div>最优供给集合<strong id="producer-output">{2}</strong></div><div>从 0.2 起的供给积分<strong id="producer-area">2.00</strong></div></div><p id="producer-explain" class="muted" aria-live="polite">产出 2 的活动最优；供给积分等于利润变化。</p><button type="button" data-producer-price="0.5">第一个折点</button> <button type="button" data-producer-price="1.5">第二个折点</button></div>
+<figcaption>左图利润是三条仿射函数的上包络；右图供给的纵坐标等于左图的边际斜率。在折点直接显示两个最优产出，供给积分仍不受单点取值影响。</figcaption></figure>
+<h3>3.5 其他价格也变了：为什么观察到的供给曲线可能不适用？</h3>
+<p>教材 §12.1 强调区分 notional supply（固定其他价格的理论供给）与 empirical supply（市场数据中随其他价格共同变化的供给）。Hotelling 引理是关于利润的偏导，不能用它把沿任意价格路径的一个积分直接当作利润变化。若利润可微，沿可微路径 \(p(t)\) 的链式法则给</p>
+<div class="eq">\[\pi(p(1))-\pi(p(0))=\int_0^1\sum_{i=1}^k z_i(p(t))p_i'(t)\,dt=\int\sum_i z_i\,dp_i.\]</div>
+<p>只有其他价格固定时才只剩 \(i=1\) 项。沿不同路径，总线积分等于相同的端点利润变化；单独的产出项却可以随路径改变。</p>
+<p>用讲义的平方根技术例子明确推导：产出 \(x=\sqrt L\)，投入价格 w，产出价格 p。最大化 \(p\sqrt L-wL\) 的一阶条件是 \(p/(2\sqrt L)=w\)，所以 \(L^*=(p/(2w))^2\)、\(x^*=p/(2w)\)、\(\pi=p^2/(4w)\)。从 (p,w)=(1,1) 到 (2,1.5)，真实利润增加 \(4/6-1/4=5/12\)。</p>
+<div class="tablewrap"><table><thead><tr><th>价格变化路径</th><th>只积分产出供给 \( \int x^*dp\)</th><th>完整利润变化</th></tr></thead><tbody>
+<tr><td>先提产出价格，再提投入价格</td><td>\(\int_1^2p/2\,dp=3/4\)</td><td>\(5/12\)</td></tr>
+<tr><td>先提投入价格，再提产出价格</td><td>\(\int_1^2p/3\,dp=1/2\)</td><td>\(5/12\)</td></tr>
+<tr><td>两种价格沿直线同时变化</td><td>\(1-\log(3/2)\approx0.595\)</td><td>\(5/12\)</td></tr>
+</tbody></table></div>
+<p>相差的正是投入净产出项 \(-\int L^*dw\)。实证上即使每个厂商都是价格接受者，行业扩张也可能提高投入价格；此时市场观察到的供给关系不能直接代替固定其他价格的理论曲线。</p>
+</section>
+
+<section id="variations"><h2>4. EV 与 CV：如何将效用变化转换为货币？</h2>
+<p>对应讲义 §3、Kreps §12.2。消费者有固定名义收入 \(y&gt;0\)，偏好连续、局部非饱和。只有商品 1 的价格从 \(p_1^o\) 变到 \(p_1^n\)。定义 \(v^o=v(p^o,y)\)、\(v^n=v(p^n,y)\)。直接比较 \(v^n-v^o\) 只能识别效用改善还是恶化，不能将其当作具有客观单位的货币数额：对同一偏好作严格递增变换，效用差的数值可以改变。</p>
+<div class="tablewrap"><table><thead><tr><th>福利量</th><th>价格基准</th><th>固定效用水平</th><th>定义</th></tr></thead><tbody>
+<tr><td>Equivalent variation (EV)</td><td>旧价格 \(p^o\)</td><td>新效用 \(v^n\)</td><td>\(v(p^o,y+EV)=v^n\)</td></tr>
+<tr><td>Compensating variation (CV)</td><td>新价格 \(p^n\)</td><td>旧效用 \(v^o\)</td><td>\(v(p^n,y-CV)=v^o\)</td></tr></tbody></table></div>
+<p>EV 问的是：如果不改变价格，要给消费者多少货币才等价于价格变动后的福利？CV 问的是：已经改变价格后，要从消费者收入中扣去多少货币才能恰好回到原来的福利？本课采用收益为正、损失为负的约定。因此价格上涨时 CV 是负数；其绝对值才是必须补偿给消费者的金额。不能机械地用其他教材的正负号习惯替换这里的定义。</p>
+<h3>4.1 Proposition 2：存在、唯一与支出形式</h3>
+<p>先证明对固定 \(p\gg0\)，\(v(p,y)\) 关于 y 严格递增。任取 \(y'&gt;y\)，在较小预算下选最优束 x；其支出不超过 y，因此在新预算中有严格 slack。局部非饱和性提供一个任意接近 x、效用严格更高的束 x′，接近到仍能被新预算负担。于是 \(v(p,y')\ge u(x')&gt;u(x)=v(p,y)\)。</p>
+<p>由桥接恒等式，旧价格下实现新效用的最小收入是 \(e(p^o,v^n)\)，而 \(e(p^n,v^n)=y\)，所以 EV 的定义方程有唯一解；CV 同理。由此得到讲义 Proposition 2 的支出形式：</p>
+<div class="eq">\[\boxed{\begin{aligned}EV&amp;=e(p^o,v^n)-e(p^n,v^n),\\CV&amp;=e(p^o,v^o)-e(p^n,v^o).\end{aligned}}\]</div>
+<p>价格下降时，新预算包含旧预算，\(v^n\ge v^o\)。固定目标效用时支出函数关于非负商品的价格非递减，因此两个支出差都非负。价格上涨时符号反过来。注意只是弱不等号：如果商品 1 根本不被需求，价格变化可能不改变效用。局部非饱和性不保证对每一种商品的价格变化都有严格福利反应。</p>
+<h3>4.2 这些钱数为何不依赖效用的基数单位？</h3>
+<p>若用 \(\tilde u=T(u)\) 表示同一个偏好，其中 T 严格递增，则新支出函数满足 \(\tilde e(p,T(\bar v))=e(p,\bar v)\)。原因是两者最小化的可行集 \(\{x:T(u(x))\ge T(\bar v)\}\) 与 \(\{x:u(x)\ge\bar v\}\) 完全相同。EV 与 CV 是支出差，因此不随效用表示改变。这是货币福利测量区别于直接计算效用差的原因。</p>
+</section>
+
+<section id="hicks"><h2>5. Proposition 3：Hicksian demand 给出精确的福利积分</h2>
+<p>固定可达效用 \(\bar v\) 与 \(p_{-1}\)，记 \(E(t)=e(t,p_{-1},\bar v)\)。这次优化的可行集 \(\{x:u(x)\ge\bar v\}\) 与价格无关，所以可以像厂商的利润问题一样比较两个价格下的最优决策，只是支出是最小化而不是最大化。</p>
+<h3>5.1 与生产者证明的逐步对应</h3>
+<p>若 \(h\in H(t,p_{-1},\bar v)\)、\(h'\in H(s,p_{-1},\bar v)\)，两者在两个支出最小化问题中均可行。两条最小化不等式相加，得到 \((t-s)(h_1-h'_1)\le0\)。因此 Hicksian 的第一坐标在自身价格上是非递增的；同样的区间可数性论证给出至多可数多个非单值价格。</p>
+<p>支出函数 E 是仿射支出函数族的下确界，因此凹。交换两个价格的最优消费束作为可行候选：</p>
+<div class="eq">\[E(t)\le E(s)+(t-s)h'_1,\qquad E(s)\le E(t)+(s-t)h_1.\]</div>
+<p>当 t&gt;s 时，\(h_1\le[E(t)-E(s)]/(t-s)\le h'_1\)，反方向时上下界交换。利用固定效用下 Hicksian 对应的上半连续性与局部有界性（Session 13 的最大值定理），在 s 处第一坐标单值则所有趋近 s 的最优第一坐标趋于它，差商极限为 \(h_1(s,p_{-1},\bar v)\)。于是 \(E'(s)=h_1(s,p_{-1},\bar v)\)，即单一坐标的 Shephard 引理。凹函数在紧子区间绝对连续，故</p>
+<div class="eq">\[e(t,p_{-1},\bar v)-e(s,p_{-1},\bar v)=\int_s^t h_1(r,p_{-1},\bar v)\,dr.\]</div>
+<p>此处不需要 Marshallian demand 单值；Hicksian 第一坐标在固定效用的价格路径上只有可数例外，足以确定积分。再结合 Proposition 2 得</p>
+<div class="theorem"><strong>精确的面积公式</strong><div class="eq">\[\boxed{EV=\int_{p_1^n}^{p_1^o}h_1(t,p_{-1},v^n)\,dt,\qquad CV=\int_{p_1^n}^{p_1^o}h_1(t,p_{-1},v^o)\,dt.}\]</div><p>积分限相同，区别仅是保持哪一条无差异曲线。EV 使用新效用，CV 使用旧效用。两条曲线都是补偿需求，并不是在实际价格路径上观察到的普通需求。</p></div>
+</section>
+
+<section id="sandwich"><h2>6. Proposition 4：CS 为什么夹在 EV 与 CV 之间？</h2>
+<p>传统消费者剩余变化（本讲写 CS；Kreps 写 \(\Delta CS\)）以名义收入 y 固定的 Marshallian demand 积分：</p>
+<div class="eq">\[CS=\int_{p_1^n}^{p_1^o}d_1(t,p_{-1},y)\,dt,\qquad d_1(t,p_{-1},y)=h_1(t,p_{-1},v(t,p_{-1},y)).\]</div>
+<p>这个桥接恒等式给出了三条曲线之间唯一的本质区别：EV 固定 \(v^n\)，CV 固定 \(v^o\)，CS 的目标效用随价格 t 改变。只有第一种商品的收入效应为零时，这些改变才不会影响被积函数。</p>
+<h3>6.1 正常品与劣等品：固定价格下改变效用</h3>
+<p>讲义定义 Hicks-normal：在相关价格和效用范围内，\(h_1(p,\bar v)\) 随 \(\bar v\) 非递减；Hicks-inferior 则非递增。教材 Definition 12.13 / Lemma 12.14 进一步说明，这等价于 Marshallian demand 在对应收入范围内随收入非递减或非递增。因为固定 p 时 \(v(p,y)\) 严格递增，且 \(e(p,\bar v)\) 是相应的逆映射，所以比较 \(\bar v\) 的大小等价于比较实现它所需的收入。注意结论只要求在相关区域成立，不要求商品在整个价格收入空间都是正常品或劣等品。</p>
+<h3>6.2 严格证明 sandwich（注意积分方向）</h3>
+<p>假设价格区间上 Marshallian demand 单值。先看价格下降 \(p_1^n&lt;p_1^o\)。中间价格 t 的预算集合介于两端之间，因此 \(v^o\le v(t,p_{-1},y)\le v^n\)。对于 Hicks-normal 商品，在除固定效用 Hicksian 多值的可数例外之外，</p>
+<div class="eq">\[h_1(t,p_{-1},v^o)\le d_1(t,p_{-1},y)\le h_1(t,p_{-1},v^n).\]</div>
+<p>对从新价格到旧价格的正向区间积分，得到 \(CV\le CS\le EV\)。如果是劣等品，两个需求不等号反向，故 \(EV\le CS\le CV\)。</p>
+<p>如果价格上涨，则 \(v^n\le v(t,p_{-1},y)\le v^o\)。正常品的被积函数顺序为 \(h(v^n)\le d\le h(v^o)\)，但本课的积分从较高的新价格到较低的旧价格；反向积分额外翻转不等号，所以仍是 \(CV\le CS\le EV\)。劣等品同理。<strong>决定三种货币度量排序的是收入效应的方向，而不是价格上涨还是下降。</strong></p>
+<details><summary>教材补充 · 与 Session 14 的 Slutsky 方程如何对应？</summary><p>在可微情形，沿 Marshallian 的自身价格导数满足</p><div class="eq">\[\frac{\partial d_1}{\partial p_1}=\frac{\partial h_1}{\partial p_1}\bigg|_{\bar v=v(p,y)}-d_1\frac{\partial d_1}{\partial y}.\]</div><p>Hicksian 自身价格导数非正；正常品时第二项再减去一个非负数，所以在相同实际选择点，Marshallian demand 关于价格的导数不大于补偿需求导数。若采用经济学常见坐标（横轴数量、纵轴价格），应避免把这一导数直接称为图上 \(dp/dx\) 的斜率，因为后者是逆需求的导数。讲义的积分排序证明更强：它不要求需求可微，并直接比较固定两种效用的曲线。</p></details>
+<h3>6.3 交互实验 · Cobb–Douglas：三种货币度量的数值与图形</h3>
+<p>取 \(u(x)=x_1^a x_2^{1-a}\)、\(0&lt;a&lt;1\)，固定 \(p_2=1,\ y=10\)。消费者的 Marshallian demand 为 \(d_1(t,y)=ay/t\)，间接效用 \(v(t,y)=\kappa y t^{-a}\)，其中 \(\kappa=a^a(1-a)^{1-a}\)。反解得到 \(e(t,\bar v)=\bar v t^a/\kappa\)。令旧价 p、新价 q，直接代入两种支出差与 Marshallian 积分：</p>
+<div class="eq">\[\begin{aligned}EV&amp;=y[(p/q)^a-1],\\ CS&amp;=ay\log(p/q),\\ CV&amp;=y[1-(q/p)^a].\end{aligned}\]</div>
+<p>为了在同一张图上画出两条 Hicksian curve，不用重新解支出最小化：支出函数求偏导即 \(h_1(t,\bar v)=a\bar v t^{a-1}/\kappa\)。代入 \(\bar v=v(p,y)\) 或 \(v(q,y)\)，分别得到 \(ay\,t^{a-1}/p^a\) 和 \(ay\,t^{a-1}/q^a\)。横轴数量、纵轴价格，曲线左侧对应积分面积。</p>
+<figure id="welfare-lab">
+<div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>CS · Marshallian</span><span><i class="swatch" style="background:var(--orange)"></i>EV · 新效用 Hicksian</span><span><i class="swatch" style="background:var(--muted)"></i>CV · 旧效用 Hicksian</span></div>
+<svg id="welfare-graph" class="plot" viewBox="0 0 700 330" role="img" aria-label="Marshallian 需求与旧效用、新效用 Hicksian 需求的面积比较">
+<path class="axis" d="M64 28V276H660"/><text x="38" y="20">p₁</text><text x="661" y="307">x₁</text><text x="350" y="155" text-anchor="middle" class="quiet">交互图加载后显示三条曲线</text>
+</svg>
+<div class="interactive">
+<label for="welfare-old">旧价格 p = <output id="welfare-old-value">2.00</output></label><input id="welfare-old" type="range" min="0.6" max="3.2" step="0.1" value="2">
+<label for="welfare-new">新价格 q = <output id="welfare-new-value">1.00</output></label><input id="welfare-new" type="range" min="0.6" max="3.2" step="0.1" value="1">
+<label for="welfare-share">商品 1 支出份额 a = <output id="welfare-share-value">0.40</output></label><input id="welfare-share" type="range" min="0.1" max="0.9" step="0.05" value="0.4">
+<div class="metrics"><div>CV<strong id="welfare-cv">2.421</strong></div><div>CS<strong id="welfare-cs">2.773</strong></div><div>EV<strong id="welfare-ev">3.195</strong></div></div>
+<p id="welfare-explain" class="muted" aria-live="polite">价格下降：三者为正，CV ≤ CS ≤ EV。</p><button type="button" id="welfare-swap">交换新旧价格</button> <button type="button" id="welfare-reset">恢复讲义例子</button>
+</div><figcaption>浅色带表示两条固定效用补偿需求之间的范围。拖动价格并交换起点终点：图上的曲线顺序会反转，三个带符号的面积排序却保持不变。价格相等时三个变化均为零。</figcaption></figure>
+<details><summary>推导补充 · 不画图也能验证 Cobb–Douglas 的排序</summary><p>令 \(s=a\log(p/q)\)，则 EV/y=\(e^s-1\)，CS/y=s，CV/y=\(1-e^{-s}\)。由于指数函数的切线下界 \(e^r\ge1+r\) 对每个实数 r 都成立，取 r=s 与 r=−s 分别给出 \(e^s-1\ge s\ge1-e^{-s}\)。所以价格无论升降，正常品排序都成立。小变动时 \(EV-CS\) 和 \(CS-CV\) 的领先项都是 \(ys^2/2\)，解释了为什么局部变动下 CS 可能是好的近似；这是本例的二阶展开，不是 Willig 的一般误差界。</p></details>
+<h3>6.4 什么时候三者严格相等？多消费者怎么加总？</h3>
+<p>若 \(h_1(p,\bar v)\) 在相关效用范围内不依赖 \(\bar v\)，三条曲线相同，故 EV=CS=CV。典型例子是准线性效用 \(u(x_1,x_2)=\sqrt{x_1}+x_2\) 且第二商品是价格为 1 的计价商品，在第二商品为正的内点区域，\(h_1=(1/(2p_1))^2\) 不依赖效用。<em>边界提醒：</em>消费集合若要求 \(x_2\ge0\)，这一例子的结论只适用于计价商品约束不绑定的区域；在任意接近零收入的范围，非零需求不可能保持完全不变。</p>
+<p class="note">教材补充 · Kreps §12.2：固定各消费者名义收入与其他价格时，市场 CS 变化等于个体 CS 变化的和，这是积分和有限求和可交换的代数事实，即使代表性消费者不存在也成立。若所有消费者对该商品都是 Hicks-normal，则加总的 CV、CS、EV 同样排序；正常品与劣等品混合时不能自动给出同一方向的总量界。个体货币度量可以相加，也不意味着它们的无权重和就是社会福利函数：不同消费者的收入边际福利价值可以不同，需另行明确社会福利标准。这是原书与第 8 章的连接。</p>
+</section>
+
+<section id="firms"><h2>7. Aggregating firms：为什么独立厂商可以当作一个厂商？</h2>
+<p>对应讲义 §5 Proposition 5、Kreps §13.1 Proposition 13.1。加总的对象可能是集合而非单个向量。对 \(S_1,\ldots,S_n\subseteq\mathbb R^k\)，Minkowski 和定义为</p>
+<div class="eq">\[\sum_{i=1}^n S_i:=\left\{\sum_{i=1}^n s_i:s_i\in S_i\text{ for each }i\right\}.\]</div>
+<p>它不是集合的并集：必须从每个集合选择一个元素，再逐坐标相加。定义行业生产集合 \(Z=\sum_f Z^f\)，行业利润 \(\Pi(p)=\sum_f\pi^f(p)\)。</p>
+<div class="theorem"><strong>Proposition 5（讲义）</strong><div class="eq">\[\sup_{z\in Z}p\cdot z=\Pi(p),\qquad \operatorname{argmax}_{z\in Z}p\cdot z=\sum_f Z^{*f}(p).\]</div><p>只要各厂商生产集合非空、给定价格下利润有限、生产选择互不限制，就不需要凸性来建立这两个等式。</p></div>
+<h3>7.1 证明：目标可加，约束可以分离</h3>
+<p>任意 \(z\in Z\) 都有分解 \(z=\sum_f z^f\)，其中 \(z^f\in Z^f\)。因此 \(p\cdot z=\sum_f p\cdot z^f\le\sum_f\pi^f=\Pi\)。反向不等式：对任意 \(\epsilon&gt;0\) 和 F 个厂商，为每家选利润大于 \(\pi^f-\epsilon/F\) 的可行计划，行业总利润就大于 \(\Pi-\epsilon\)。取上确界得到相等；即使最大值没有取到，这个论证仍成立。</p>
+<p>若每个 \(z^f\) 都最优，则它们的和自然最优。反过来，若 z 是行业最优计划，取任意可行分解，有</p>
+<div class="eq">\[0=\Pi(p)-p\cdot z=\sum_f[\pi^f(p)-p\cdot z^f].\]</div>
+<p>每项非负且和为零，意味着每项都为零，即每家均最优。这也覆盖没有最优解的情形：如果某个厂商的最优集合为空，行业不可能存在最优计划，否则上述分解将产生矛盾。</p>
+<h3>7.2 聚合不会自动保留每种技术集合性质</h3>
+<p>讲义 Example 4 提醒：两个闭集的 Minkowski 和可能不闭。取 \(Z^1=\{(x,y):x&gt;0,y\ge1/x\}\)、\(Z^2=\{(t,0):t\le0\}\)。第一集合在有限坐标下的边界不包括 x=0（趋近 0 会迫使 y 无界），所以是闭集。对任意实数 a，当整数 n 足够大，\((a,1/n)=(n,1/n)+(a-n,0)\) 属于和，但极限 \((a,0)\) 不属于和。这并不推翻 Proposition 5：这个几何反例只说明闭性不能由 Minkowski 加法本身保证，不要求它满足正价格下利润有限的厂商假设。</p>
+<p class="note">教材补充 · Kreps §13.1：真正的经济学限制是独立生产集，即没有一家厂商选择改变另一家的技术可行性。若上游排污影响下游可用投入，行业可行集并不等于各家独立集合的和，分离的优化论证就不能直接用。所谓「厂商总能加总」，是相对于这一建模条件而言的。</p>
+</section>
+
+<section id="consumers"><h2>8. Aggregating consumers：收入分配为何不能一般地消去？</h2>
+<p>对应讲义 §6 Proposition 6–8、Kreps §13.2。在固定价格 p 下，第 h 个消费者有收入 \(y^h\)，其需求为 \(D^h(p,y^h)\)（若唯一则写 \(d^h\)）。市场总需求是这些集合的 Minkowski 和。要得到一个代表性消费者，先要回答两层不同的问题：</p>
+<p><strong>分配无关性：</strong>总需求是否只由 p 和总收入 \(Y=\sum_h y^h\) 决定，而与收入如何分配无关？<strong>可合理化性：</strong>即便给定一种收入分配规则使总需求成为 \(d(p,Y)\)，这个函数是否满足某一个消费者的需求理论？一个任意函数只要定义域是 (p,Y)，并不会因此自动满足 Slutsky 或显示偏好条件。</p>
+<h3>8.1 Proposition 6：相同、位似且凸的偏好足够</h3>
+<p>Homothetic preferences（位似偏好）的定义是对于任何 \(\lambda&gt;0\)，\(x\succeq x'\iff\lambda x\succeq\lambda x'\)。因此固定 p 时单位收入的最优集合可以缩放到任意正收入：</p>
+<div class="eq">\[D(p,y)=yD(p,1),\qquad y\ge0.\]</div>
+<p>证明包含关系：如果 x 在收入 1 时最优，那么 yx 可负担于收入 y。任意收入 y 的可行束 z 除以 y 都可负担于收入 1，所以 \(x\succeq z/y\)；按同一比例缩放，\(yx\succeq z\)。反向使用 \(1/y\)；y=0 时严格正价格使预算只有 0。</p>
+<p>如果消费者偏好相同，他们共享单位收入需求集合 \(S=D(p,1)\)。偏好凸保证 S 是凸集。设 \(Y&gt;0\)，任意市场需求都可写成</p>
+<div class="eq">\[\sum_hy^h x^h=Y\sum_h(y^h/Y)x^h,\quad x^h\in S.\]</div>
+<p>括号内是 S 中点的凸组合，所以在 S 内，因此 \(\sum_h D(p,y^h)\subseteq YS=D(p,Y)\)。反向对每个 \(x\in S\) 让各消费者选择 \(y^h x\)，市场选择即 Yx。于是两集合相等。若 Y=0，两边都是 {0}。</p>
+<p>为什么需要凸性？若 \(S=\{A,B\}\) 且 \(A\ne B\)，两个收入为 1 的相同消费者可以分别选择 A 与 B，市场总需求包含 A+B；一个收入为 2 的相同偏好消费者只能选择 2A 或 2B。A+B 不属于单人需求。单值情形中 S 本身是凸的，因此集合论证明实际使用的是单位收入需求集合凸，而偏好凸是保证这一性质的经济学条件。</p>
+<h3>8.2 Proposition 7：所有收入分配均不影响总需求，会迫使什么？</h3>
+<p>固定 p，假设 \(H\ge2\) 个消费者需求单值、对正收入可微、在零收入连续；消费集合为非负象限，价格严格正。假设任意非负收入向量下，总需求只取决于总收入。</p>
+<p>任取两个不同的消费者 h、j，任取他们的正收入 \(y^h,y^j\)。将少量收入 t 从 j 转给 h，其余人的收入不变，所以总收入不变。对商品 i 的总需求关于转移量求导：</p>
+<div class="eq">\[0=\left.\frac{d}{dt}\left[d_i^h(p,y^h+t)+d_i^j(p,y^j-t)\right]\right|_{t=0}=\partial_y d_i^h(p,y^h)-\partial_y d_i^j(p,y^j).\]</div>
+<p>为什么这不是仅说明某两个点的斜率相同？因为 \(y^h,y^j\) 可以独立取任意正实数。固定 j 的收入，h 的导数对所有收入都等于同一个数；再固定 h，改变 j 的收入，就得到 j 同样的常数斜率。比较所有消费者，记共同斜率为 \(b_i(p)\)。积分后</p>
+<div class="eq">\[d_i^h(p,y)=a_i^h(p)+b_i(p)y.\]</div>
+<p>由零收入连续性，\(a_i^h(p)=d_i^h(p,0)=0\)，因为严格正价格下零预算只允许零束。因此 \(d^h(p,y)=b(p)y\) 对所有 h、所有 \(y\ge0\) 成立。该结果固定一个 p 建立共同斜率；若假设对所有正价格成立，才得到所有价格的同型需求。结论是在需求层面相同且关于收入线性，不必再不加条件地断言任意未观察偏好细节相同。</p>
+<h3>8.3 Gorman 形式：如果只考虑一个收入区域</h3>
+<p>上一证明中去掉可用收入一直延伸至 0 的条件，共同边际需求仍然要求 affine Engel curves（仿射恩格尔曲线），但不再迫使截距为零。讲义用 Stone–Geary 示例：\(u^h(x)=\sum_i a_i\log(x_i-\gamma_i^h)\)，\(a_i&gt;0,\sum_i a_i=1\)。这是在满足 \(x_i&gt;\gamma_i^h\) 的区域上的效用。当 \(y^h&gt;p\cdot\gamma^h\)，令 \(w_i=x_i-\gamma_i^h\)，消费者只需在剩余收入 \(y^h-p\cdot\gamma^h\) 下做对数效用最大化，因此</p>
+<div class="eq">\[d_i^h(p,y^h)=\gamma_i^h+\frac{a_i}{p_i}(y^h-p\cdot\gamma^h)=\underbrace{\gamma_i^h-\frac{a_i}{p_i}(p\cdot\gamma^h)}_{a_i^h(p)}+\frac{a_i}{p_i}y^h.\]</div>
+<p>各人的 subsistence levels \(\gamma^h\) 可不同；对给定价格，边际斜率 \(a_i/p_i\) 相同。因此在所有人都处于该内部区域时，总需求只取决于总收入；把这个公式外推到零收入可能出现负消费数量，不再是原来的有效需求函数。</p>
+<details><summary>推导补充 · Kreps Problem 13.2：Gorman polar form 与 Slutsky</summary><p>设每个消费者 \(d_i^h(p,y^h)=a_i^h(p)+b_i(p)y^h\)，共同 b。则 \(d_i(p,Y)=\sum_h a_i^h(p)+b_i(p)Y\)。同质性和 Walras 法则由个体条件直接相加。对固定收入分配（或在一个有效区域内选择分配规则），当改变价格但保持各名义收入不变时，\(\partial_{p_j}d_i=\sum_h\partial_{p_j}d_i^h\)。又 \(\partial_Y d_i=b_i\) 与所有个体的 \(\partial_{y^h}d_i^h\) 相同，因此聚合 Slutsky 矩阵</p><div class="eq">\[S_{ij}=\partial_{p_j}d_i+d_j\partial_Yd_i=\sum_h\left(\partial_{p_j}d_i^h+d_j^h\partial_{y^h}d_i^h\right)=\sum_h s^h_{ij}.\]</div><p>对称性与负半定性在求和下保留。若个体间接效用具有共同收入系数的形式 \(v^h(p,y^h)=\alpha^h(p)+\beta(p)y^h\)，且 \(\beta(p)&gt;0\)，由 Roy 恒等式 \(d_i^h=-\partial_{p_i}v^h/\partial_{y^h}v^h=-(\partial_{p_i}\alpha^h)/\beta-(\partial_{p_i}\beta)y^h/\beta\)，就得到上述共同斜率形式。这里的 \(\beta\) 是在特定基数效用表示下共享的函数；不能随意对每个人做不同的非线性递增变换后仍期待这个表示保留。</p></details>
+<h3>8.4 Proposition 8：固定收入份额，允许异质位似偏好</h3>
+<p>若每个消费者偏好位似（可以不相同），且 \(y^h=\theta_hY\)，\(\theta_h\ge0,\sum_h\theta_h=1\) 是固定的外生份额，则由缩放关系</p>
+<div class="eq">\[\sum_hD^h(p,\theta_hY)=Y\sum_h\theta_hD^h(p,1).\]</div>
+<p>总需求成为 p 与 Y 的函数。区别于 Proposition 7：此处没有要求总需求在改变 \(\theta\) 后仍相同；份额是模型的一部分。现在进一步假设需求单值可微，记单位收入需求 \(b^h(p)=d^h(p,1)\)，\(\bar b(p)=\sum_h\theta_hb^h(p)\)。因此聚合需求为 \(d(p,Y)=Y\bar b(p)\)。</p>
+<p>采用列索引 j 为被改变价格、行索引 i 为需求数量的 Slutsky 记号：</p>
+<div class="eq">\[\begin{aligned}S_{ij}&amp;=\partial_{p_j}d_i+d_j\partial_Yd_i=Y\sum_h\theta_h\partial_{p_j}b_i^h+Y\bar b_i\bar b_j,\\
+s^h_{ij}&amp;=\theta_hY\partial_{p_j}b_i^h+\theta_hYb_i^h b_j^h.\end{aligned}\]</div>
+<p>减去个体 Slutsky 矩阵的总和，得到</p>
+<div class="eq">\[\boxed{S=\sum_hs^h-Y\operatorname{Cov}_{\theta}(b),\qquad \operatorname{Cov}_{\theta}(b)=\sum_h\theta_h b^h(b^h)^\top-\bar b\bar b^\top.}\]</div>
+<p>这不是把个体 Slutsky 方程直接相加得到的恒等式：聚合收入效应项是 \(Y\bar b_i\bar b_j\)，而个体的收入效应项求和是 \(Y\sum_h\theta_h b_i^hb_j^h\)，二者差恰好是负的加权协方差。对于任意向量 w，</p>
+<div class="eq">\[w^\top\operatorname{Cov}_\theta(b)w=\sum_h\theta_h[w^\top(b^h-\bar b)]^2\ge0.\]</div>
+<p>所以协方差矩阵对称、正半定。个体 Slutsky 矩阵对称、负半定，且 \(Y\ge0\)，故聚合矩阵仍对称、负半定。再结合齐次性、预算恒等式等需求条件，这解释了在相应的 integrability 假设下聚合函数何以通过单个消费者的检验。</p>
+<h3>8.5 交互实验 · 重新分配收入能否改变市场需求？</h3>
+<p>两个人均为 Cobb–Douglas，第一种商品的支出份额分别是 \(a_1,a_2\)。固定价格 (1,1)、总收入 20，第一人的收入份额为 \(\theta\)。第一种商品的总需求为 \(20[\theta a_1+(1-\theta)a_2]\)。在给定份额时，这个市场可以由 Cobb–Douglas 指数 \(\bar a=\theta a_1+(1-\theta)a_2\) 表示；但如果两人指数不同，改变份额会改变 \(\bar a\)。</p>
+<figure id="aggregation-lab"><svg class="plot" viewBox="0 0 700 220" role="img" aria-label="个体需求与市场需求的堆叠比较">
+<text x="20" y="20">商品 1 总需求</text><text x="20" y="94">商品 2 总需求</text>
+<g fill="var(--line)"><rect x="20" y="32" width="620" height="25" rx="4"/><rect x="20" y="106" width="620" height="25" rx="4"/></g>
+<g fill="var(--blue)"><rect id="agg-x1-h1" x="20" y="32" width="93" height="25"/><rect id="agg-x2-h1" x="20" y="106" width="217" height="25"/></g>
+<g fill="var(--orange)"><rect id="agg-x1-h2" x="113" y="32" width="217" height="25"/><rect id="agg-x2-h2" x="237" y="106" width="93" height="25"/></g>
+<g class="quiet" text-anchor="middle"><text x="20" y="152">0</text><text x="175" y="152">5</text><text x="330" y="152">10</text><text x="485" y="152">15</text><text x="640" y="152">20</text></g><text x="350" y="189" text-anchor="middle" id="agg-svg-label">总需求 (10.00, 10.00)</text>
+</svg><div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>消费者 1</span><span><i class="swatch" style="background:var(--orange)"></i>消费者 2</span></div>
+<div class="interactive"><label for="agg-share">消费者 1 的收入份额 θ = <output id="agg-share-value">0.50</output></label><input id="agg-share" type="range" min="0" max="1" step="0.05" value="0.5"><label for="agg-a1">第一人的偏好指数 a₁ = <output id="agg-a1-value">0.30</output></label><input id="agg-a1" type="range" min="0.1" max="0.9" step="0.05" value="0.3"><label for="agg-a2">第二人的偏好指数 a₂ = <output id="agg-a2-value">0.70</output></label><input id="agg-a2" type="range" min="0.1" max="0.9" step="0.05" value="0.7">
+<div class="metrics"><div>总需求 x₁<strong id="agg-x1">10.00</strong></div><div>总需求 x₂<strong id="agg-x2">10.00</strong></div><div>代表性指数 ā<strong id="agg-average">0.50</strong></div></div><p id="agg-explain" class="muted" aria-live="polite">偏好不同：总收入不变，改变分配会改变总需求。</p><button type="button" id="agg-identical">设为相同偏好</button> <button type="button" id="agg-heterogeneous">恢复异质偏好</button></div><figcaption>横条按消费数量绘制，两种商品价格都为 1，故两个总需求相加为 20。把 a₂ 调到与 a₁ 相同，再拖动收入份额：每个人的需求变了，但市场总需求不再变动。</figcaption></figure>
+<details open><summary>教材补充 · Kreps Proposition 13.3：怎样直接构造代表性效用？</summary>
+<p>Slutsky 检验告诉我们总需求具备单一消费者的必要结构；原书还给出更直接的 Eisenberg–Chipman–Moore 构造。设每个偏好有连续、非负、一次齐次的效用表示 \(u^h\)，至少存在严格正效用束，固定正权重 \(\theta_h\) 且和为 1（零权重的消费者收入为 0，可忽略）。对总消费束 x 定义</p>
+<div class="eq">\[U(x)=\max_{\substack{x^h\ge0\\\sum_hx^h\le x}}\prod_h u^h(x^h)^{\theta_h}.\]</div>
+<p>这个 U 的自变量是总资源束 x；内层优化变量是如何在消费者之间分配这些资源，而不是市场价格。可行分配集合闭且有界，乘积目标连续，最大值存在。一次齐次性使 \(U(tx)=tU(x)\)，故表示位似的代表性偏好。</p>
+<p>为什么固定收入份额恰好是这些权重？记 \(V_h(p)=v^h(p,1)&gt;0\)。对代表性消费者可负担的任何 x，及其任一可行分配 \(x^h\)，令 \(m_h=p\cdot x^h\)，则 \(\sum_hm_h\le Y\)。由个体位似性，\(u^h(x^h)\le m_hV_h(p)\)。加权 AM–GM 不等式给</p>
+<div class="eq">\[\begin{aligned}\prod_hu^h(x^h)^{\theta_h}
+&amp;\le\prod_hV_h(p)^{\theta_h}\prod_hm_h^{\theta_h}\\
+&amp;=\prod_h[\theta_hV_h(p)]^{\theta_h}\prod_h(m_h/\theta_h)^{\theta_h}\\
+&amp;\le\prod_h[\theta_hV_h(p)]^{\theta_h}\sum_hm_h\\
+&amp;\le Y\prod_h[\theta_hV_h(p)]^{\theta_h}.
+\end{aligned}\]</div>
+<p>若每个人恰好使用收入 \(\theta_hY\) 进行效用最大化，个体上界和 AM–GM 上界都取等号，总束 \(x=\sum_hd^h\) 达到 U 的预算内最高值。这证明个体最优需求的和属于代表性消费者的最优需求集合，是 Kreps Proposition 13.3 的结论；对需求可能多值的情形，谨慎区分集合包含与完全相等。本构造依赖固定的正收入权重，并不是证明任何异质消费者市场都可用一个代表性消费者描述。</p>
+<p>这段是按照原书 §13.2 的构造重新展开的证明，不是讲义 Proposition 8 的协方差证明。它提供了两种互补视角：直接构造一个效用函数，或检验聚合需求函数的微分结构。</p>
+</details>
+</section>
+
+<section id="smd"><h2>9. Excess demand 与 Sonnenschein–Mantel–Debreu：一般均衡的转折</h2>
+<p>对应讲义 §7、Kreps §13.2 Proposition 13.4–13.8。此前的消费者问题把 y 当作给定的名义收入。现在消费者 h 持有禀赋 \(e^h\in\mathbb R^k_+\)，其收入不再外生，而是禀赋的市场价值 \(p\cdot e^h\)。为避免符号混淆，本节的 \(e^h\) 是一个禀赋向量，不是支出函数 \(e(p,\bar v)\)。</p>
+<div class="eq">\[\max_{x\ge0}u^h(x)\quad\text{s.t.}\quad p\cdot x\le p\cdot e^h.\]</div>
+<p>消费需求与净交易不同。定义超额需求对应 \(Z^h(p,e^h)=D^h(p,p\cdot e^h)-e^h\)，总超额需求对应 \(Z(p)=\sum_hZ^h(p,e^h)\)。单值时写 \(\zeta^h(p)=d^h(p,p\cdot e^h)-e^h\)，\(\zeta(p)=\sum_h\zeta^h(p)\)。正坐标表示需要净购买，负坐标表示净出售。市场出清就是 \(\zeta(p)=0\)（多值情形要求 \(0\in Z(p)\)）。</p>
+<h3>9.1 Lemma 1：哪些约束仍会继承？</h3>
+<p><strong>零次齐次：</strong> 将全部价格乘以 \(\lambda&gt;0\)，预算不等式两边同时乘以 \(\lambda\)，所以预算集和最优选择都不变，\(\zeta(\lambda p)=\zeta(p)\)。因此相对价格才重要，实际研究可以把价格归一化到单位球面或单纯形。</p>
+<p><strong>Walras' law：</strong> 局部非饱和性使每个消费者花完预算，因此 \(p\cdot d^h(p,p\cdot e^h)=p\cdot e^h\)，即 \(p\cdot\zeta^h(p)=0\)。对所有消费者求和得 \(p\cdot\zeta(p)=0\)。这只说明总超额需求的价格加权和为零，不代表所有市场已经出清。例如在两个正价格下，若一个市场净需求为正，另一个就必须净供给。</p>
+<p><strong>连续性：</strong> 若偏好连续且严格凸，正价格下需求唯一；由最大值定理，需求函数连续。将连续收入函数 \(p\cdot e^h\) 代入，再有限求和，得到 \(\zeta\) 连续。教材 Proposition 13.6 还保留多值版本：在连续局部非饱和条件下总对应上半连续、局部有界且满足齐次性与 Walras 法则；若个体偏好凸则总对应凸值。这与下一讲用 Kakutani 证明存在性直接相关。</p>
+<details><summary>推导补充 · 收入内生如何改变 Session 14 的 Slutsky 方程？</summary>
+<p>假设需求可微，令 \(y^h=p\cdot e^h\)。链式法则给</p>
+<div class="eq">\[\begin{aligned}\partial_{p_j}\zeta_i^h
+&amp;=\partial_{p_j}d_i^h+\partial_y d_i^h\,e_j^h\\
+&amp;=s^h_{ij}-\partial_y d_i^h\,(d_j^h-e_j^h)\\
+&amp;=s^h_{ij}-\partial_y d_i^h\,\zeta_j^h.
+\end{aligned}\]</div>
+<p>第二行用普通 Slutsky 方程 \(\partial_{p_j}d_i^h=s^h_{ij}-d_j^h\partial_y d_i^h\)。价格 j 上升，同时提高消费者持有的第 j 商品禀赋价值。如果原来是净买家，收入补偿不足以抵消涨价；若原来是净卖家，禀赋升值甚至可能增加购买力。因而超额需求的价格 Jacobian 不等于个体补偿需求的 Slutsky 矩阵，额外收入项不必对称。这给出从个体消费者理论到 SMD 的一个具体数学机制，而非 SMD 的证明。</p></details>
+<h3>9.2 Theorem 1：Sonnenschein–Mantel–Debreu（Debreu 1974 版本）</h3>
+<div class="theorem"><strong>SMD 定理（原书 Proposition 13.8）</strong><p>设 \(\zeta:\mathbb R^k_{++}\to\mathbb R^k\) 连续、零次齐次，且对每个 p 满足 \(p\cdot\zeta(p)=0\)。对任何 \(\epsilon&gt;0\)，存在一个由 k 个消费者组成的交换经济，他们有连续、严格凸、非递减的偏好及适当禀赋，使其总超额需求在满足下列条件的全部价格上与给定的 \(\zeta\) 完全一致：</p><div class="eq">\[\frac{p_i}{\|p\|}\ge\epsilon\quad(i=1,\ldots,k).\]</div></div>
+<p>先读量词，而不是记住一句「anything goes」。给定整个候选函数 \(\zeta\)，再给定一个离边界的距离 \(\epsilon\)，定理构造一个经济，该经济匹配这个价格区域上的函数。消费者与禀赋可以随 \(\epsilon\) 改变，不能直接交换「任意 \(\epsilon\)」和「存在一个经济」的顺序。一般也不能要求单个经济在所有严格正价格上匹配任意函数，因为每个经济的总净需求必然逐坐标有下界 \(-\sum_h e^h\)，而靠近边界时价格与需求可能不受统一约束。</p>
+<p>这个结果不否定个体效用最大化。它说明从个体理性聚合得到的超额需求函数，在远离边界的价格区域，除连续性、零次齐次与 Walras 法则外，没有普适的附加函数限制。一般均衡的唯一性或全局稳定性不能仅从这些条件推出；存在性所需的边界、总禀赋等条件仍要独立处理。教材和本讲不提供 SMD 全部证明，Problem 13.6 只验证其构造的一个关键步骤。</p>
+<h3>9.3 原创例子 · 两商品超额需求的自由度</h3>
+<p>在两个商品的经济中，归一化相对价格 \(t=p_1/p_2&gt;0\)。只要选任意连续函数 \(g(t)\)，设 \(\zeta(p)=(g(t),-tg(t))\)，就自动满足 Walras 法则且零次齐次；因为 \(p_1g(t)-p_2tg(t)=0\)。例如 \(g(t)=-(t-0.75)(t-1.5)(t-2.5)\) 在三个不同的正相对价格为零，给出三个候选均衡价格。SMD 告诉我们在包含这些根、远离边界的价格区间上，存在微观经济与这段函数一致。并不声称该多项式在全正价格域都可由同一经济实现，也不从图直接推断任意市场的实际调整过程。</p>
+<figure><svg viewBox="0 0 700 260" class="plot" role="img" aria-label="满足两商品 Walras 法则的示例净需求函数有三个零点">
+<path class="axis" d="M55 12V231H660"/><path d="M55 119H660" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.5"/><path id="smd-curve" class="curve" d="M55.00 39.00 L58.02 42.53 L61.05 45.97 L64.08 49.32 L67.10 52.60 L70.13 55.79 L73.15 58.90 L76.17 61.92 L79.20 64.87 L82.23 67.74 L85.25 70.53 L88.28 73.25 L91.30 75.89 L94.32 78.45 L97.35 80.94 L100.38 83.35 L103.40 85.69 L106.43 87.96 L109.45 90.16 L112.47 92.29 L115.50 94.35 L118.53 96.34 L121.55 98.27 L124.57 100.13 L127.60 101.92 L130.63 103.64 L133.65 105.31 L136.68 106.91 L139.70 108.45 L142.72 109.92 L145.75 111.34 L148.78 112.70 L151.80 114.00 L154.82 115.24 L157.85 116.42 L160.88 117.55 L163.90 118.62 L166.93 119.64 L169.95 120.61 L172.97 121.52 L176.00 122.38 L179.02 123.20 L182.05 123.96 L185.08 124.67 L188.10 125.34 L191.13 125.96 L194.15 126.53 L197.17 127.06 L200.20 127.54 L203.22 127.98 L206.25 128.38 L209.28 128.73 L212.30 129.04 L215.33 129.32 L218.35 129.55 L221.38 129.75 L224.40 129.91 L227.42 130.04 L230.45 130.12 L233.48 130.18 L236.50 130.20 L239.53 130.18 L242.55 130.14 L245.57 130.06 L248.60 129.96 L251.63 129.82 L254.65 129.66 L257.68 129.47 L260.70 129.25 L263.73 129.01 L266.75 128.74 L269.77 128.45 L272.80 128.13 L275.82 127.79 L278.85 127.44 L281.88 127.06 L284.90 126.66 L287.93 126.24 L290.95 125.81 L293.98 125.36 L297.00 124.89 L300.02 124.41 L303.05 123.91 L306.08 123.40 L309.10 122.88 L312.13 122.34 L315.15 121.80 L318.18 121.24 L321.20 120.68 L324.22 120.11 L327.25 119.53 L330.28 118.95 L333.30 118.36 L336.33 117.76 L339.35 117.17 L342.38 116.57 L345.40 115.96 L348.43 115.36 L351.45 114.76 L354.48 114.16 L357.50 113.56 L360.52 112.96 L363.55 112.36 L366.57 111.77 L369.60 111.19 L372.63 110.61 L375.65 110.04 L378.67 109.48 L381.70 108.93 L384.72 108.38 L387.75 107.85 L390.78 107.33 L393.80 106.82 L396.82 106.32 L399.85 105.84 L402.88 105.37 L405.90 104.92 L408.92 104.49 L411.95 104.07 L414.97 103.68 L418.00 103.30 L421.03 102.94 L424.05 102.61 L427.07 102.29 L430.10 102.00 L433.13 101.73 L436.15 101.49 L439.18 101.28 L442.20 101.09 L445.22 100.93 L448.25 100.79 L451.27 100.69 L454.30 100.61 L457.33 100.57 L460.35 100.56 L463.38 100.58 L466.40 100.64 L469.43 100.73 L472.45 100.85 L475.47 101.02 L478.50 101.22 L481.52 101.45 L484.55 101.73 L487.57 102.05 L490.60 102.41 L493.63 102.80 L496.65 103.25 L499.68 103.73 L502.70 104.26 L505.73 104.84 L508.75 105.46 L511.77 106.13 L514.80 106.84 L517.83 107.61 L520.85 108.42 L523.88 109.29 L526.90 110.21 L529.92 111.17 L532.95 112.20 L535.97 113.27 L539.00 114.41 L542.03 115.59 L545.05 116.84 L548.08 118.14 L551.10 119.50 L554.13 120.92 L557.15 122.40 L560.17 123.94 L563.20 125.55 L566.23 127.22 L569.25 128.95 L572.27 130.74 L575.30 132.60 L578.33 134.53 L581.35 136.53 L584.38 138.59 L587.40 140.73 L590.42 142.93 L593.45 145.20 L596.48 147.55 L599.50 149.97 L602.52 152.46 L605.55 155.03 L608.57 157.67 L611.60 160.39 L614.63 163.19 L617.65 166.06 L620.68 169.01 L623.70 172.05 L626.72 175.16 L629.75 178.36 L632.78 181.63 L635.80 185.00 L638.82 188.44 L641.85 191.97 L644.88 195.59 L647.90 199.30 L650.93 203.09 L653.95 206.97 L656.98 210.94 L660.00 215.00"/><g fill="var(--orange)"><circle id="smd-root-1" cx="165.00" cy="119" r="5"/><circle id="smd-root-2" cx="330.00" cy="119" r="5"/><circle id="smd-root-3" cx="550.00" cy="119" r="5"/></g><g class="quiet" text-anchor="middle"><text id="smd-label-1" x="165.00" y="246">0.75</text><text id="smd-label-2" x="330.00" y="246">1.5</text><text id="smd-label-3" x="550.00" y="246">2.5</text></g><text x="60" y="14">ζ₁</text><text x="660" y="246">t</text><text x="70" y="112" class="quiet">0</text></svg><figcaption>三个零点表示三种相对价格下两个市场可同时出清。曲线是人为选取的候选聚合函数，不是某个已明确求出的个体效用模型。</figcaption></figure>
+</section>
+
+<section id="convexification"><h2>10. Convexification：加总虽然不保留代表性，却能减轻非凸性</h2>
+<p>对应讲义 §8、Kreps §13.3。先不要把「聚合需求集合趋近凸」和「聚合需求可以被单个凸偏好消费者合理化」混为一谈。前者是给定价格下集合的几何性质；后者需要所有价格下的需求共同满足理性限制。SMD 说明后一个性质通常不成立，但前一个性质可以通过大量主体的加总近似成立。</p>
+<h3>10.1 有限人群：每个人只能选端点，但人均需求可以接近整条线段</h3>
+<p>设某价格和收入下，每个消费者的需求集合都是 \(\{A,B\}\)，A、B 为两个不同最优束。n 人中有 j 人选 A，其余选 B，则人均需求为 \((j/n)A+(1-j/n)B\)。它只能取 n+1 个离散点，而它的凸包是整条线段 \([A,B]\)。随着 n 增大，相邻点间距为 \(\|A-B\|/n\)，任一线段上的点到最近可实现点的距离至多为 \(\|A-B\|/(2n)\)。</p>
+<figure id="convex-lab"><svg class="plot" viewBox="0 0 700 165" role="img" aria-label="人均需求从离散点逐渐填满凸包">
+<path d="M80 116L620 40" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/><circle cx="80" cy="116" r="6" class="pt"/><circle cx="620" cy="40" r="6" class="pt"/><g id="convex-points" fill="var(--blue)"><circle cx="80" cy="116" r="4"/><circle cx="215" cy="97" r="4"/><circle cx="350" cy="78" r="4"/><circle cx="485" cy="59" r="4"/><circle cx="620" cy="40" r="4"/></g><text x="70" y="145">B</text><text x="620" y="25">A</text><text x="350" y="30" text-anchor="middle" class="quiet">凸包（虚线）</text><text x="350" y="151" text-anchor="middle">蓝点：实际可实现的人均消费束</text></svg>
+<div class="interactive"><label for="convex-n">消费者数量 n = <output id="convex-n-value">4</output></label><input id="convex-n" type="range" min="1" max="50" step="1" value="4"><div class="metrics"><div>离散人均需求点数<strong id="convex-count">5</strong></div><div>最大相邻间隔（相对线段长）<strong id="convex-spacing">25.0%</strong></div><div>最远点至网格（相对线段长）<strong id="convex-error">12.5%</strong></div></div></div><figcaption>非凸性没有从每个消费者的偏好中消失，而是被不同消费者的选择比例吸收。这是有限人群凸化的最直观例子。</figcaption></figure>
+<h3>10.2 Theorem 2：Shapley–Folkman</h3>
+<p>对于非空集合 \(S_1,\ldots,S_n\subseteq\mathbb R^k\)，若 \(x\in\operatorname{conv}(\sum_iS_i)\)，则存在分解 \(x=\sum_ix_i\)，每个 \(x_i\in\operatorname{conv}(S_i)\)，且至多 k 个分量 \(x_i\) 需要使用凸包中不属于原集合的点。换言之，至少 n−k 个主体仍能使用真正可行的个体选择（当 n&gt;k 时这个界才有约束力）。</p>
+<details open><summary>证明补充 · 用线性代数理解为什么界是商品数 k</summary>
+<p>第一步，\(\operatorname{conv}(\sum_iS_i)=\sum_i\operatorname{conv}(S_i)\)。一个方向把多个总和的凸组合按 i 重新分组；另一方向若每个 \(x_i=\sum_l\alpha_{il}s_{il}\) 是有限凸组合，则展开所有索引元组，系数取乘积 \(\prod_i\alpha_{il_i}\)，就得到原 Minkowski 和中向量的凸组合。因而给定 x 可以写成</p>
+<div class="eq">\[x=\sum_{i=1}^n\sum_{l=1}^{m_i}\alpha_{il}s_{il},\quad \sum_l\alpha_{il}=1\ (i=1,\ldots,n),\quad\alpha_{il}\ge0.\]</div>
+<p>固定这组有限候选向量 \(s_{il}\in S_i\)，只改变权重。这个线性系统有 n 个各组权重和约束，加上 k 个总坐标约束，即至多 n+k 个线性等式。选择一个可行权重向量，其严格正系数的数量在所有这些可行表示中最小。</p>
+<p>若正系数超过 n+k，把每个正系数对应的约束列看成 \(\mathbb R^{n+k}\) 中的向量：该列的前 n 个坐标是第 i 个单位向量，后 k 个坐标是 \(s_{il}\)。列数超过维度，必有非零线性相关向量 d，满足每组 \(\sum_l d_{il}=0\) 以及 \(\sum_{il}d_{il}s_{il}=0\)，且 d 只在原正系数位置可能非零。由于每组 d 的和是零，非零 d 必同时含正和负项。令</p>
+<div class="eq">\[t^*=\min_{(i,l):d_{il}&lt;0}\frac{\alpha_{il}}{-d_{il}}&gt;0.\]</div>
+<p>新权重 \(\alpha+t^*d\) 仍非负、保持所有线性等式，并使至少一个原正权重降到零，而不会产生原先为零的新正权重。这与最小正系数数量矛盾。所以正权重至多 n+k 个。</p>
+<p>每组权重之和必须为 1，因此 n 组至少各占一个正权重；只剩至多 k 个额外正权重。故至多 k 个组有超过一个正权重，其他组的唯一正权重必为 1，对应 \(x_i=s_{il}\in S_i\)。证毕。这是独立展开的有限线性代数证明，说明 k 来自资源等式的维度，而不是主体数量。</p></details>
+<h3>10.3 误差如何随人数消失？</h3>
+<p>假设每个 \(S_i\) 都位于以零为中心、半径 R 的球内。对任意凸化后的平均点 \(\bar x\in (1/n)\operatorname{conv}(\sum_iS_i)\)，根据定理将 \(n\bar x\) 分解为各组向量，其中至多 k 个不属于原集合。将每个例外分量换成其原集合中的任意一点，单次替换的欧氏距离不超过 2R，因为原集合和其凸包都在该球内。所得真正的平均点 \(\bar y\in (1/n)\sum_iS_i\) 满足</p>
+<div class="eq">\[\|\bar x-\bar y\|\le\frac{2kR}{n}.\]</div>
+<p>因此当 k 固定、个体非凸规模有统一界、n 增大时，人均集合逼近其凸包。总量误差不一定趋于零；消失的是按人数归一后的误差。若商品数随人数同步增加，或个别消费者的选择集合无界，这个界不能自动趋于零。</p>
+<details><summary>教材补充 · Kreps Definition 13.9、Proposition 13.10 与 Corollary 13.11</summary><p>原书的更精细度量是 inner radius：一个凸包中的点能够由原集合中距该点不超过 r 的点作凸组合时，满足全体凸包点的最小统一半径 r 衡量非凸程度；凸集的 inner radius 为 0。Shapley–Folkman–Starr 定理还给出 Minkowski 和的 inner radius 不超过各集合中 k 个最大的 inner radii 之和。若每个集合的 inner radius 至多 B，人均集合的 inner radius 至多 \(kB/n\)。这是比使用球半径的粗界更细致的结论。它解释了个体可能非凸、但大量小主体参与时人均市场出清误差可以很小。</p></details>
+<details><summary>教材补充 · 从有限人群到 continuum</summary><p>有限 Minkowski 和是从每个消费者的选择集合选一点再加总；连续主体模型把这一操作替换为 Aumann integral（对应的积分）：收集所有可测选择函数的积分。对无原子测度（nonatomic measure）及适当可测、有界条件下的对应，Aumann 积分是凸集，即便每个个体集合都不凸。原因不是个体进行随机化后自己消费凸组合，而是连续人群可以分成任意比例的子群体。原书 §13.3 将这个结果作为通向大型经济模型的补充，并不要求本课证明这一测度论定理。</p></details>
+</section>
+
+<section id="problems"><h2>11. 原讲义三道教材习题：重建证明</h2>
+<p>课程 syllabus 对 optional session 特别建议阅读 Kreps 13.2 与 13.6。下面保留讲义 §9 的三个问题对应的数学任务，并重建关键论证。若想先独立尝试，可以不展开解答。</p>
+<details><summary>Problem 13.2 · Gorman form</summary><p>从共同边际收入需求的仿射表达式出发，证明聚合需求通过齐次性、Walras 法则及 Slutsky 检验；再从共同收入系数的间接效用表示用 Roy 恒等式推出该形式。完整推导已在 <a href="#consumers">§8.3 的 Gorman 补充</a> 展开。口头重建时要指出为什么 \(\sum_h d_j^h b_i=d_jb_i\)，以及这一步为什么要求共同 b；否则个体收入效应项的求和不等于聚合收入效应项。</p></details>
+<details><summary>Problem 13.3 · 每个人都合理化，市场却违反显示偏好</summary>
+<p>教材中的两人两商品数据（每人的收入都为 20）：</p>
+<div class="tablewrap"><table><thead><tr><th>价格</th><th>消费者 1</th><th>消费者 2</th><th>总消费</th></tr></thead><tbody><tr><td>(1,2)</td><td>(7,6.5)</td><td>(6,7)</td><td>(13,13.5)</td></tr><tr><td>(2,1)</td><td>(7,6)</td><td>(6.5,7)</td><td>(13.5,13)</td></tr></tbody></table></div>
+<p>个体 1：在第一价格下，第二个消费束成本 19，小于 20；反方向第一消费束成本 20.5，大于 20，所以无循环。个体 2：在第一价格下，第二个消费束成本 20.5；在第二价格下，第一消费束成本 19，方向相反但仍无循环。两人的各自数据满足 GARP，可用 Afriat 定理分别合理化。</p>
+<p>聚合消费者收入为 40。第一价格下选择 (13,13.5)，另一个总消费束 (13.5,13) 的成本为 39.5；第二价格下则反过来，另一个总消费束的成本也为 39.5。因此总消费束间出现双向严格直接显示偏好，违反 GARP，不能被局部非饱和的单一消费者合理化。这里每人的收入份额在两个观察中都固定为 1/2，所以固定份额本身不足以保证可合理化。</p>
+<p>额外检验位似性：若消费者 1 位似，那么将第二观察的束 \((7,6)\) 与收入同时放大为 \(t(7,6)\)、20t，t 可任选。要制造严格循环，要求第一价格下 \(19t&lt;20\)，第二价格下原第一束支出 \(20.5&lt;20t\)，即 \(1.025&lt;t&lt;20/19\)。这个区间非空，例如 t=1.04。由此与局部非饱和的显示偏好条件矛盾，消费者 1 的两次观察不能来自这种位似偏好。这是讲义末尾练习的展开，并说明 Proposition 8 中位似性为何重要。</p>
+</details>
+<details open><summary>Problem 13.6 · Debreu 的分解：SMD 构造的第一步</summary>
+<p>令 \(Q=\{p:\|p\|=1,\ p_i\ge\epsilon\ \forall i\}\)，假设 Q 非空，\(\zeta\) 在 Q 连续且满足 \(p\cdot\zeta(p)=0\)。取 k 个主体，\(\iota^h\) 为第 h 个单位向量。选择连续 \(\lambda(p)\) 使每个 \(\zeta_h(p)+\lambda(p)p_h&gt;0\)，定义</p>
+<div class="eq">\[\zeta^h(p)=[\zeta_h(p)+\lambda(p)p_h](\iota^h-p_h p),\qquad p\in Q.\]</div>
+<p>这里 \(\zeta_h(p)\) 是给定聚合函数的第 h 个商品坐标（标量），\(\zeta^h(p)\) 是第 h 个候选消费者的完整 k 维净交易向量。下标与上标不能混淆。构造可沿正射线做零次齐次延拓。</p>
+<h3>为什么这样的 \(\lambda\) 存在？</h3><p>Q 紧且 \(\zeta\) 连续，故 \(M=\max_{p\in Q,h}|\zeta_h(p)|&lt;\infty\)。任取常数 \(\lambda&gt;M/\epsilon\)，则 \(\zeta_h+\lambda p_h\ge-M+\lambda\epsilon&gt;0\)。远离价格边界的假设在这里保证统一正下界。</p>
+<h3>为什么选择向量 \(\iota^h-p_hp\)？</h3><p>它是单位向量 \(\iota^h\) 向价格正交空间的投影，因为 \(\|p\|=1\) 且 \(p\cdot\iota^h=p_h\)。于是 \(p\cdot(\iota^h-p_hp)=0\)，每个 \(\zeta^h\) 自动满足 Walras 法则。加总时</p>
+<div class="eq">\[\begin{aligned}\sum_h\zeta^h
+&amp;=(\zeta+\lambda p)-p\sum_h(\zeta_h+\lambda p_h)p_h\\
+&amp;=\zeta+\lambda p-p[p\cdot\zeta+\lambda\|p\|^2]=\zeta.
+\end{aligned}\]</div>
+<p>所以它们连续、零次齐次，且分解为所需聚合函数。</p>
+<h3>最关键的一步：验证候选个体满足两价格的 WARP 条件</h3>
+<p>任取 p,p′，由齐次性可只看 Q 上的单位向量。若 p=p′，净交易相同，不触发不同选择的 WARP 条件。若 p≠p′，Cauchy–Schwarz 给 \(p\cdot p'&lt;1\)。由于构造的标量系数为正，若 \(p'\cdot\zeta^h(p)\le0\)，就有</p>
+<div class="eq">\[p'_h-p_h(p'\cdot p)\le0\ \Longrightarrow\ p'_h\le p_h(p'\cdot p)&lt;p_h.\]</div>
+<p>反之，若 \(p\cdot\zeta^h(p')\le0\)，同理推出 \(p_h&lt;p'_h\)。两者不可能同时成立。因此当 p 与 p′ 不同、且 \(p\cdot\zeta^h(p')\le0\) 时，必有 \(p'\cdot\zeta^h(p)&gt;0\)。这就是所需的两观察显示偏好条件。</p>
+<p>为什么验证这个条件不等于证明完整 SMD？这些向量目前只是人工构造的候选净交易，并没有建立某一禀赋与偏好，使它们在所有价格下真的由最优化产生。满足 Walras 法则和加总等式的平凡分解 \(\zeta/k\) 不一定满足个体 WARP；Debreu 的分解恰好额外控制了这个条件。将候选个体函数进一步转化为效用最大化行为需要后续理论，教材明确没有在这里证明。也不能把本习题的两价格 WARP 检验自动提升为对任意长循环的 SARP 结论。</p>
+<details><summary>两商品的具体化（练习补充）</summary><p>当 k=2，\(p\cdot\zeta=0\) 意味着 \(\zeta=c(p)(p_2,-p_1)\)，取 \(c=\zeta_1/p_2\) 连续，因为 \(p_2\ge\epsilon\)。又 \(\iota^1-p_1p=p_2(p_2,-p_1)\)，\(\iota^2-p_2p=-p_1(p_2,-p_1)\)，故</p><div class="eq">\[\zeta^1=(c p_2+\lambda p_1)p_2(p_2,-p_1),\qquad \zeta^2=-(-c p_1+\lambda p_2)p_1(p_2,-p_1).\]</div><p>两标量系数相加化简为 \(c(p_1^2+p_2^2)=c\)，所以总和正确。两个向量分别是价格正交方向上大小受控的净交易。这也说明构造的单位向量投影并不是随意选择。</p></details>
+</details>
+</section>
+
+<section id="review"><h2>12. 自测：不要只记住结论</h2>
+<p>以下问题是独立整理的复习检验，部分对应原讲义末尾练习。先尝试用定义和证明路线回答，再展开答案。数学工具可回到 <a href="../psets/ps1/q2.html">PS1 Q2（Berge）</a>、<a href="../psets/ps1/q4.html">PS1 Q4（支撑平面、有限性与可数性）</a>。</p>
+<details><summary>1. 供给对应在折点含两个产出，为什么积分仍然有唯一含义？</summary><p>固定其他价格的供给满足强单调次序，非单点价格的辅助开区间互不相交，故该价格集合可数。在正价格紧区间上供给有界，改变可数点的取值不改变 Lebesgue 积分；任意单调选择也 Riemann 可积。最优计划本身不必唯一，只需被积分的第一坐标几乎处处唯一。</p></details>
+<details><summary>2. 价格上涨时为什么 CV ≤ CS ≤ EV 仍成立（正常品）？</summary><p>新效用低于旧效用，因此被积函数满足 \(h(\cdot,v^n)\le d\le h(\cdot,v^o)\)。积分方向由高价到低价，三个不等式方向反转，所以 \(EV\ge CS\ge CV\)。三者都非正；这与价格下跌的正面积排序不矛盾。</p></details>
+<details><summary>3. 如果所有消费者都位似，但偏好不相同，是否必然存在同一个代表性消费者？</summary><p>若固定收入份额，则在讲义 Proposition 8 / Kreps Proposition 13.3 的条件下有代表性构造；若允许份额随意变化，市场需求通常会改变。共同单位收入需求斜率才可保证所有收入分配下的总需求都不变。更不能用代表性效用直接作为规范意义上的社会福利函数。</p></details>
+<details><summary>4. 为什么不能把 SMD 理解成「个体需求也只需满足三条性质」？</summary><p>个体净交易由同一偏好在多个预算下最大化产生，受显示偏好及适当的可微条件限制。SMD 是关于聚合函数的存在性结果，构造 k 个消费者去匹配远离边界的价格区域。它不保证候选函数在全正价格域由同一经济实现，也不使个体约束失效。</p></details>
+<details><summary>5. Shapley–Folkman 的结论是否说明只要有很多消费者，市场需求就连续、且存在唯一均衡？</summary><p>否。它控制固定价格下 Minkowski 和偏离凸包的程度；需要固定商品维度和统一非凸规模才得到人均误差趋零。它不建立所有价格下的需求连续性，更不建立均衡唯一性。下一讲会额外讨论存在性条件。</p></details>
+<div class="theorem"><strong>复习结束时应能在黑板上独立重建</strong><p>一维单调对应 → 可数多值点 → 价值函数积分；EV/CV 的支出定义 → Hicksian 面积 → normal/inferior sandwich；Minkowski 和 → 独立厂商加总；位似性 → 线性 Engel 需求 → 共同斜率与固定份额的不同条件；禀赋收入 → 零次齐次与 Walras 法则 → SMD 的准确量词；固定维度下的有限和凸化。</p></div>
+</section>
+<p class="source">资料定位：MGTECON 600 Session 15 optional lecture note（§1–10，16 页）；David M. Kreps, <em>Microeconomic Foundations I: Choice and Competitive Markets</em> (2013), Ch. 12 §12.1–12.2（Prop. 12.2–12.3, Cor. 12.4, Def. 12.8, Lemma 12.14, Prop. 12.15）、Ch. 13 §13.1–13.3（Prop. 13.1–13.8, 13.10, Cor. 13.11；Problems 13.2–13.6）。教材扩展和独立推导已在正文标注；图形、交互及组织为个人学习笔记，不是课程原始讲义或官方答案的转载。</p>
+<nav class="nextprev"><a href="index.html">← Lecture notes 目录</a><a href="../index.html">Micro 1 课程目录 →</a></nav><footer>Microeconomics · Micro 1 · Session 15</footer>
+
+</article></main></div></body></html>

@@ -33,9 +33,9 @@
 <p>递归评价（folding back）将第二阶段彩票替换为其确定性等价，再评价外层彩票；reduction 则展开最终概率分布，不依赖个人偏好。由递归规则 \(V(D_p)=V(p)\)。</p>
 <h3>PORU 与 NCI</h3>
 <div class="eq">\[\begin{aligned}
-\mathrm{PORU}:&\quad V(\zeta(Q))\ge V(Q)\quad\forall Q\in L^2,\\
-\mathrm{NCI}:&\quad V(p)\ge V(\delta_x)\\
-&\quad\Longrightarrow V(\alpha p+(1-\alpha)q)\ge V(\alpha\delta_x+(1-\alpha)q).
+\mathrm{PORU}:&amp;\quad V(\zeta(Q))\ge V(Q)\quad\forall Q\in L^2,\\
+\mathrm{NCI}:&amp;\quad V(p)\ge V(\delta_x)\\
+&amp;\quad\Longrightarrow V(\alpha p+(1-\alpha)q)\ge V(\alpha\delta_x+(1-\alpha)q).
 \end{aligned}\]</div>
 <p>NCI 是完整独立性的弱化：只要求彩票弱优于确定金额时，共同混合不逆转这个弱排序。它不是双向蕴含，也不保证无差异在混合后仍然无差异。PORU 比较的是最终分布相同的不同开奖过程，而非通常的风险厌恶。</p>
 <details><summary>补充：FOSD 与比较风险厌恶</summary>
@@ -45,17 +45,17 @@
 <section id="a"><h2>2. (a) Expected utility benchmark</h2>
 <p>令 \(V(p)=\mathbb E_p u\)，其中 \(u\) 连续严格递增。因为 \(V(\delta_x)=u(x)\)，条件 (i) 成立；FOSD 的定义直接给出条件 (ii)。由 CE 定义 \(u(c(q))=\sum_xq(x)u(x)\)。记 \(r=\zeta(Q)\)，则</p>
 <div class="eq">\[\begin{aligned}
-V(Q)&=\sum_q Q(q)u(c(q))\\
-&=\sum_qQ(q)\sum_xq(x)u(x)\\
-&=\sum_x\left[\sum_qQ(q)q(x)\right]u(x)\\
-&=\sum_xr(x)u(x)=V(r).
+V(Q)&amp;=\sum_q Q(q)u(c(q))\\
+&amp;=\sum_qQ(q)\sum_xq(x)u(x)\\
+&amp;=\sum_x\left[\sum_qQ(q)q(x)\right]u(x)\\
+&amp;=\sum_xr(x)u(x)=V(r).
 \end{aligned}\]</div>
 <p>故两种开奖过程无差异。若 \(V(p)\ge V(\delta_x)\)，由期望效用关于混合的线性，</p>
 <div class="eq">\[\begin{aligned}
 V(\alpha p+(1-\alpha)q)
-&=\alpha V(p)+(1-\alpha)V(q)\\
-&\ge\alpha V(\delta_x)+(1-\alpha)V(q)\\
-&=V(\alpha\delta_x+(1-\alpha)q).
+&amp;=\alpha V(p)+(1-\alpha)V(q)\\
+&amp;\ge\alpha V(\delta_x)+(1-\alpha)V(q)\\
+&amp;=V(\alpha\delta_x+(1-\alpha)q).
 \end{aligned}\]</div>
 <p>NCI 成立。两处证明依靠的都是关于彩票概率的线性，而非奖品效用 \(u\) 关于金额的线性。</p></section>
 
@@ -65,7 +65,7 @@ V(\alpha p+(1-\alpha)q)
 <p><strong>(i)</strong> Expected utility 下 \(V(C)-V(D)=\frac14[V(A)-V(B)]\)，因此两组排序完全一致。<strong>(ii)</strong> 由于 A 是确定金额，NCI 要求 \(V(B)\ge V(A)\Rightarrow V(D)\ge V(C)\)。<strong>(iii)</strong> 典型 Allais 模式 A 严格优于 B、D 严格优于 C，被完整独立性排除，却不被 NCI 排除；B 弱优于 A 而 C 严格优于 D 则违反 NCI。下一节的构造以及 (f) 将展示这些约束的实质含义。</p></section>
 
 <section id="c"><h2>4. (c) 构造偏好逐步开奖的例子</h2>
-<p>假设 \(V(B)\ge V(A)\) 但 \(V(C)>V(D)\)。由于 \(A=\delta_{3000}\) 且确定金额的评价严格递增，\(c(B)\ge3000\)。构造两阶段彩票 \(Q\)：以 \(1/4\) 概率得到 B，以 \(3/4\) 概率得到 \(\delta_0\)。</p>
+<p>假设 \(V(B)\ge V(A)\) 但 \(V(C)&gt;V(D)\)。由于 \(A=\delta_{3000}\) 且确定金额的评价严格递增，\(c(B)\ge3000\)。构造两阶段彩票 \(Q\)：以 \(1/4\) 概率得到 B，以 \(3/4\) 概率得到 \(\delta_0\)。</p>
 <figure>
 <svg viewBox="0 0 680 230" role="img" aria-label="两阶段彩票 Q 概率树" class="plot">
 <g class="axis"><path d="M35 118 L250 55 M35 118 L250 190 M250 55 L545 26 M250 55 L545 100 M250 190 L545 190"/></g>
@@ -73,16 +73,16 @@ V(\alpha p+(1-\alpha)q)
 <text x="100" y="70">1/4</text><text x="110" y="170">3/4</text><text x="235" y="39">B</text><text x="235" y="214">δ₀</text><text x="390" y="31">0.8</text><text x="390" y="93">0.2</text><text x="400" y="182">1</text><text x="562" y="31">4000</text><text x="562" y="105">0</text><text x="562" y="195">0</text>
 </svg><figcaption>第一阶段揭晓是否得到 B。最终赢得 4000 的概率仍然是 0.2，约化彩票为 D。</figcaption></figure>
 <p>\(\zeta(Q)=D\)。但递归评价给出 \(V(Q)=V(\frac14\delta_{c(B)}+\frac34\delta_0)\)，括号内的彩票一阶随机占优 C，因为中奖概率相同而中奖金额不低于 3000。于是</p>
-<div class="eq">\[V(Q)\ge V(C)>V(D)=V(\zeta(Q)).\]</div>
+<div class="eq">\[V(Q)\ge V(C)&gt;V(D)=V(\zeta(Q)).\]</div>
 <p>这违反 PORU。获得参与 B 的机会本身已经被评价为至少 3000；递归评价先转换这个机会，再评价外层风险。不是最终分布改变，而是评价过程改变。</p></section>
 
 <section id="d"><h2>5. (d) NCI ⇒ PORU：逐项替换</h2>
 <p>设 Q 的支撑集为 \(q_1,\ldots,q_l\)，\(\pi_i=Q(q_i)\)。要比较折叠后的彩票与约化彩票，NCI 一次只能处理一个彩票与确定奖品的差别。因此构造</p>
-<div class="eq">\[r_k=\sum_{i\le k}\pi_iq_i+\sum_{i>k}\pi_i\delta_{c(q_i)},\quad k=0,\ldots,l.\]</div>
-<p>其中 \(V(r_0)=V(Q)\)，\(r_l=\zeta(Q)\)。相邻 \(r_{k-1},r_k\) 只有第 k 项不同。若 \(\pi_k<1\)，将其余成分的权重除以 \(1-\pi_k\)，得到相同的共同彩票 \(s\)：</p>
+<div class="eq">\[r_k=\sum_{i\le k}\pi_iq_i+\sum_{i&gt;k}\pi_i\delta_{c(q_i)},\quad k=0,\ldots,l.\]</div>
+<p>其中 \(V(r_0)=V(Q)\)，\(r_l=\zeta(Q)\)。相邻 \(r_{k-1},r_k\) 只有第 k 项不同。若 \(\pi_k&lt;1\)，将其余成分的权重除以 \(1-\pi_k\)，得到相同的共同彩票 \(s\)：</p>
 <div class="eq">\[\begin{aligned}
-r_{k-1}&=\pi_k\delta_{c(q_k)}+(1-\pi_k)s,\\
-r_k&=\pi_kq_k+(1-\pi_k)s.
+r_{k-1}&amp;=\pi_k\delta_{c(q_k)}+(1-\pi_k)s,\\
+r_k&amp;=\pi_kq_k+(1-\pi_k)s.
 \end{aligned}\]</div>
 <p>由于 \(V(q_k)=V(\delta_{c(q_k)})\)，NCI 给出 \(V(r_k)\ge V(r_{k-1})\)。若 \(\pi_k=1\)，则直接由 CE 的无差异关系得到相同结论。串联可得</p>
 <div class="eq">\[V(\zeta(Q))=V(r_l)\ge\cdots\ge V(r_0)=V(Q).\]</div>
@@ -92,14 +92,14 @@ r_k&=\pi_kq_k+(1-\pi_k)s.
 <p>假设 PORU，并且 \(V(p)\ge V(\delta_x)\)。构造 Q：第一阶段以 \(\alpha\) 概率抽到尚待开奖的 p，其余概率直接揭晓确定奖品，即以 \((1-\alpha)q(y)\) 的概率抽到 \(\delta_y\)。若分支对象重合，合并相应概率。</p>
 <p>关键在于后一类分支<strong>不是未开奖的 q</strong>，否则递归评价还会将 q 替换为 CE。由构造，</p>
 <div class="eq">\[\begin{aligned}
-\zeta(Q)&=\alpha p+(1-\alpha)q,\\
-V(Q)&=V(\alpha\delta_{c(p)}+(1-\alpha)q).
+\zeta(Q)&amp;=\alpha p+(1-\alpha)q,\\
+V(Q)&amp;=V(\alpha\delta_{c(p)}+(1-\alpha)q).
 \end{aligned}\]</div>
 <p>由 PORU，第一行彩票的评价不低于第二行。又因为 \(g(c(p))=V(p)\ge g(x)\)，严格单调性给出 \(c(p)\ge x\)。保留同一概率和共同成分，替换为更高的确定奖品产生 FOSD。于是</p>
 <div class="eq">\[\begin{aligned}
 V(\alpha p+(1-\alpha)q)
-&\ge V(\alpha\delta_{c(p)}+(1-\alpha)q)\\
-&\ge V(\alpha\delta_x+(1-\alpha)q).
+&amp;\ge V(\alpha\delta_{c(p)}+(1-\alpha)q)\\
+&amp;\ge V(\alpha\delta_x+(1-\alpha)q).
 \end{aligned}\]</div>
 <p>即 NCI。第一处不等式用 PORU，第二处用 FOSD；(i) 的严格递增性负责把效用比较转换为金额比较；(i) 的连续性与 (ii) 共同保证 CE 存在。主定理证明完成。</p></section>
 
@@ -111,15 +111,15 @@ V(\alpha p+(1-\alpha)q)
 <p>确定奖品满足 \(c_j(\delta_x)=x\)，因此 \(V(\delta_x)=x\)。将 \(x\) 替换为 \(V(p)\)，得到 \(V(\delta_{V(p)})=V(p)\)，由 CE 的唯一性，\(c(p)=V(p)\)。FOSD 下两个 \(\mathbb E_pu_j\) 均不下降，严格递增的逆函数保留排序，因此两个 CE 取最小值后也不下降。</p>
 <p><strong>NCI 的关键推导。</strong> 假设 \(V(p)\ge V(\delta_x)=x\)。最小值至少为 x，意味着每个 \(c_j(p)\ge x\)。先将金额比较转换成期望效用比较：</p>
 <div class="eq">\[\begin{aligned}
-c_j(p)\ge x&\iff u_j(c_j(p))\ge u_j(x)\\
-&\iff \mathbb E_pu_j\ge u_j(x).
+c_j(p)\ge x&amp;\iff u_j(c_j(p))\ge u_j(x)\\
+&amp;\iff \mathbb E_pu_j\ge u_j(x).
 \end{aligned}\]</div>
 <p>令 \(r=\alpha p+(1-\alpha)q\)，\(s=\alpha\delta_x+(1-\alpha)q\)。此时才能应用期望算子的线性，而不是假设 CE 自身线性：</p>
 <div class="eq">\[\begin{aligned}
 \mathbb E_ru_j
-&=\alpha\mathbb E_pu_j+(1-\alpha)\mathbb E_qu_j\\
-&\ge\alpha u_j(x)+(1-\alpha)\mathbb E_qu_j\\
-&=\mathbb E_su_j.
+&amp;=\alpha\mathbb E_pu_j+(1-\alpha)\mathbb E_qu_j\\
+&amp;\ge\alpha u_j(x)+(1-\alpha)\mathbb E_qu_j\\
+&amp;=\mathbb E_su_j.
 \end{aligned}\]</div>
 <p>再通过严格递增的 \(u_j^{-1}\) 转换回金额，得到 \(c_j(r)\ge c_j(s)\)。对 j 取最小值，得 \(V(r)\ge V(s)\)，即 NCI。由 (d)，该决策者满足 PORU。独立性是排序的性质，线性是特定效用表示的性质，不能混为一谈。</p>
 <h3>(ii) 比较风险厌恶与期望效用的退化</h3>
@@ -130,9 +130,9 @@ c_j(p)\ge x&\iff u_j(c_j(p))\ge u_j(x)\\
 <p>给定 \(u_1(x)=x\)，因此 \(c_1(p)=\mathbb E_px\)。若 \(u_2\) 凹，Jensen 不等式给出 \(u_2(\mathbb E_px)\ge\mathbb E_pu_2=u_2(c_2(p))\)，所以 \(c_2(p)\le c_1(p)\) 对每张彩票成立。整体 V 始终等于 \(c_2\)，仍是期望效用偏好。</p>
 <p>为了得到 A 严格优于 B、D 严格优于 C，需要让两套标准在不同彩票上分别成为较谨慎的标准。一个独立构造是用分段线性函数连接四个点 \((0,0),(1000,1),(3000,9),(4000,10)\)：</p>
 <div class="eq">\[u_2(x)=\begin{cases}
-x/1000,&0\le x\le1000,\\
-1+(x-1000)/250,&1000<x\le3000,\\
-9+(x-3000)/1000,&3000<x\le4000.
+x/1000,&amp;0\le x\le1000,\\
+1+(x-1000)/250,&amp;1000&lt;x\le3000,\\
+9+(x-3000)/1000,&amp;3000&lt;x\le4000.
 \end{cases}\]</div>
 <p>斜率先增大再减小，所以连续严格递增但并非凹函数。计算 CE 必须先求期望效用，再用逆函数转换为金额。例如 B 的 \(c_1(B)=3200\)，\(\mathbb E_Bu_2=0.8(10)+0.2(0)=8\)。8 位于效用 1 和 9 之间，因而用中间段解 \(1+(c_2(B)-1000)/250=8\)，得到 \(c_2(B)=2750\)。C 的期望效用为 \(0.25(9)=2.25\)，故 \(c_2(C)=1000+250(2.25-1)=1312.5\)。D 的期望效用为 \(0.2(10)=2\)，故 \(c_2(D)=1250\)。</p>
 <div class="tablewrap"><table class="numeric"><thead><tr><th>彩票</th><th>\(c_1(p)\)</th><th>\(\mathbb E_pu_2\)</th><th>\(c_2(p)\)</th><th>\(V(p)\)</th></tr></thead><tbody><tr><td>A</td><td>3000</td><td>9</td><td>3000</td><td><strong>3000</strong></td></tr><tr><td>B</td><td>3200</td><td>8</td><td>2750</td><td><strong>2750</strong></td></tr><tr><td>C</td><td>750</td><td>2.25</td><td>1312.5</td><td><strong>750</strong></td></tr><tr><td>D</td><td>800</td><td>2</td><td>1250</td><td><strong>800</strong></td></tr></tbody></table></div>
@@ -162,11 +162,11 @@ x/1000,&0\le x\le1000,\\
 <label for="prob">中奖概率 <output id="probLabel">80%</output></label><input id="prob" type="range" min="0" max="100" value="80" step="1">
 <div class="metrics"><div>c₁：期望金额<strong id="ce1">3200</strong></div><div>c₂：第二套 CE<strong id="ce2">2750</strong></div><div>V：较小的 CE<strong id="mince">2750</strong></div></div><p id="which" class="muted" style="font-size:12px;margin:8px 0 0" aria-live="polite">第二套标准更谨慎</p>
 </div></figure>
-<p>以 B 为例，\(P_B=(3200,8)\)。确定获得 3200 的效用 \(u_2(3200)=9.2>8=u_2(c_2(B))\)，由严格单调性 \(3200>c_2(B)\)，而 3200 正好是 \(c_1(B)\)。这才是“向左移动，因此第二套 CE 更小”的数学逻辑。</p>
-<p>C 的点为 \((750,2.25)\)，而 \(u_2(750)=0.75<2.25=u_2(c_2(C))\)，因此 \(750<c_2(C)\)。D 同理，\(u_2(800)=0.8<2=u_2(c_2(D))\)。一般地，</p>
+<p>以 B 为例，\(P_B=(3200,8)\)。确定获得 3200 的效用 \(u_2(3200)=9.2&gt;8=u_2(c_2(B))\)，由严格单调性 \(3200&gt;c_2(B)\)，而 3200 正好是 \(c_1(B)\)。这才是“向左移动，因此第二套 CE 更小”的数学逻辑。</p>
+<p>C 的点为 \((750,2.25)\)，而 \(u_2(750)=0.75&lt;2.25=u_2(c_2(C))\)，因此 \(750&lt;c_2(C)\)。D 同理，\(u_2(800)=0.8&lt;2=u_2(c_2(D))\)。一般地，</p>
 <div class="eq">\[c_1(p)\ge c_2(p)\iff u_2(\mathbb E_p x)\ge\mathbb E_pu_2.\]</div>
 <p>点在蓝色曲线下方，水平向左得到第二套较低的 CE；点在曲线上方，水平向右得到较高的 CE。这实际上是在判断针对某张彩票的 Jensen 方向，而不是直接比较两条效用曲线的数值。</p>
-<p>最终 \(V(A)=3000>2750=V(B)\)，\(V(D)=800>750=V(C)\)。B 由第二套标准决定，C、D 由第一套决定，因此整体偏好违反完整独立性，不是期望效用偏好，但仍满足 NCI 与 PORU。</p></div></section>
+<p>最终 \(V(A)=3000&gt;2750=V(B)\)，\(V(D)=800&gt;750=V(C)\)。B 由第二套标准决定，C、D 由第一套决定，因此整体偏好违反完整独立性，不是期望效用偏好，但仍满足 NCI 与 PORU。</p></div></section>
 
 <section id="oral"><h2>8. 口试时的证明路线</h2>
 <p>(a) 用期望算子的线性建立 benchmark；(b) 识别共同混合成分及 NCI 的方向；(c) 构造违反 PORU 的开奖树；(d) 逐项替换，把局部的 NCI 推至全局 PORU；(e) 构造仅一个未开奖分支的 Q，将 PORU 转回 NCI；(f) 用取最小 CE 的结构建立 NCI，并构造非凹效用让评价标准发生切换。</p>

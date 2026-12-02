@@ -17,28 +17,28 @@
 <div class="eq">\[G_1(W,M)=\frac23U(W)+\frac13U(W+M),\qquad G_2(W)=U(W+75).\]</div>
 </section>
 <section id="recurrence"><h2>2. 主问题：从固定步长递推得到上界</h2>
-<p>关键是不要直接猜测 \(U\) 的函数形式，而要将式 (1) 改写成相邻财富区间上效用增量之间的递推关系。定义 \(D(W):=U(W+50)-U(W)>0\)。重新整理式 (1)，</p>
+<p>关键是不要直接猜测 \(U\) 的函数形式，而要将式 (1) 改写成相邻财富区间上效用增量之间的递推关系。定义 \(D(W):=U(W+50)-U(W)&gt;0\)。重新整理式 (1)，</p>
 <div class="eq">\[\begin{aligned}
-0.6[U(W+100)-U(W+50)]&=0.4[U(W+50)-U(W)],\\
-D(W+50)&=\frac23D(W).
+0.6[U(W+100)-U(W+50)]&amp;=0.4[U(W+50)-U(W)],\\
+D(W+50)&amp;=\frac23D(W).
 \end{aligned}\]</div>
 <p>令 \(r=2/3\)。由于原条件对所有 \(W\) 成立，递推式可以反复应用，得到 \(D(W+50n)=r^nD(W)\) 对每个整数 \(n\ge0\) 成立。于是将从 \(W\) 到 \(W+50n\) 的效用差拆成 n 段：</p>
 <div class="eq">\[\begin{aligned}
 U(W+50n)-U(W)
-&=\sum_{k=0}^{n-1}[U(W+50(k+1))-U(W+50k)]\\
-&=\sum_{k=0}^{n-1}D(W+50k)\\
-&=D(W)\sum_{k=0}^{n-1}r^k\\
-&=3D(W)(1-r^n).
+&amp;=\sum_{k=0}^{n-1}[U(W+50(k+1))-U(W+50k)]\\
+&amp;=\sum_{k=0}^{n-1}D(W+50k)\\
+&amp;=D(W)\sum_{k=0}^{n-1}r^k\\
+&amp;=3D(W)(1-r^n).
 \end{aligned}\]</div>
-<p>让 \(n\to\infty\)，因为 \(0<r<1\)，得到一个有限的极限 \(U(W)+3D(W)\)。又由于 \(U\) 严格递增，序列 \(W+50n\) 可以超过任何给定财富，所以这个极限就是 \(U\) 在整个实数轴上的上确界：</p>
+<p>让 \(n\to\infty\)，因为 \(0&lt;r&lt;1\)，得到一个有限的极限 \(U(W)+3D(W)\)。又由于 \(U\) 严格递增，序列 \(W+50n\) 可以超过任何给定财富，所以这个极限就是 \(U\) 在整个实数轴上的上确界：</p>
 <div class="eq">\[L:=\sup_{z\in\mathbb R}U(z)=\lim_{z\to\infty}U(z)=U(W)+3D(W).\]</div>
 <p>这个 \(L\) 是同一个全局上界，与我们选择哪个初始财富 \(W\) 无关。它未必在有限财富处取到；事实上严格递增意味着任意有限财富的效用都严格小于 \(L\)。代回 \(D(W)=U(W+50)-U(W)\)，</p>
 <div class="eq">\[U(W+50)=\frac23U(W)+\frac13L.\tag{2}\]</div>
 <p>式 (2) 的经济含义：在最好的极限意义下，即使以 \(1/3\) 概率得到无限大的财富，这张彩票也只与确定增加 50 元无差异。由于实际的 \(M\) 有限，且 75 严格大于 50，</p>
 <div class="eq">\[\begin{aligned}
-G_1(W,M)&=\frac23U(W)+\frac13U(W+M)\\
-&<\frac23U(W)+\frac13L\\
-&=U(W+50)<U(W+75)=G_2(W).
+G_1(W,M)&amp;=\frac23U(W)+\frac13U(W+M)\\
+&amp;&lt;\frac23U(W)+\frac13L\\
+&amp;=U(W+50)&lt;U(W+75)=G_2(W).
 \end{aligned}\]</div>
 <p><strong>因此，任意大的有限大奖都无法改变选择。</strong> 甚至将大奖推向无穷大，第一张彩票的极限期望效用仍低于确定获得 75 的效用。这不是根据猜出的指数效用进行计算，而是从题目给定的函数方程推出的结论。</p>
 <figure><div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>效用增量的累计</span><span><i class="swatch" style="background:var(--orange)"></i>极限上界</span></div>
@@ -50,14 +50,14 @@ G_1(W,M)&=\frac23U(W)+\frac13U(W+M)\\
 <g class="quiet"><text x="50" y="288" text-anchor="end">0</text><text x="50" y="208" text-anchor="end">1</text><text x="50" y="128" text-anchor="end">2</text><text x="50" y="48" text-anchor="end">3</text><text x="62" y="306" text-anchor="middle">W</text><text x="152" y="306" text-anchor="middle">W+50</text><text x="242" y="306" text-anchor="middle">W+100</text><text x="332" y="306" text-anchor="middle">W+150</text><text x="422" y="306" text-anchor="middle">W+200</text><text x="512" y="306" text-anchor="middle">W+250</text><text x="602" y="306" text-anchor="middle">W+300</text><text x="365" y="331" text-anchor="middle">Wealth</text><text x="62" y="15">Normalized utility gain</text></g>
 <g class="bl"><text x="99" y="233">1</text><text x="180" y="165">2/3</text><text x="260" y="121">4/9</text><text x="352" y="84">8/27</text></g><text class="or" x="652" y="36" text-anchor="end">L: total normalized gain = 3</text>
 </svg><figcaption>为了清晰比较，将初始效用归一为 0，首个 50 元效用增量归一为 1。已知的网格点趋近于总增量 3；连接线仅作示意，并非在主问题中假设效用分段线性。</figcaption></figure>
-<details><summary>口试补充：哪些假设实际被使用？</summary><p>严格递增使 \(D(W)>0\)，保证任意有限 \(U(W+M)<L\) 以及 \(U(W+50)<U(W+75)\)。单调性和网格序列无界保证网格极限就是全局上确界。固定步长递推来自对每个 \(W\) 都成立的等式。主证明并不需要连续性、凹性或可微性；连续性是题目维护的假设，并在额外问题与效用函数构造中自然出现。</p></details>
+<details><summary>口试补充：哪些假设实际被使用？</summary><p>严格递增使 \(D(W)&gt;0\)，保证任意有限 \(U(W+M)&lt;L\) 以及 \(U(W+50)&lt;U(W+75)\)。单调性和网格序列无界保证网格极限就是全局上确界。固定步长递推来自对每个 \(W\) 都成立的等式。主证明并不需要连续性、凹性或可微性；连续性是题目维护的假设，并在额外问题与效用函数构造中自然出现。</p></details>
 </section>
 <section id="cara"><h2>3. Extra credit：为什么题设不足以推出 CARA？</h2>
-<p>Session 7 Proposition 3 的 CARA 指财富增加任意金额 \(h\) 时，对所有固定金额收益彩票的偏好排序都不变。在期望效用框架下，由线性表示在正仿射变换意义下的唯一性，对于每个 \(h\) 应存在 \(a(h)>0\)、\(b(h)\) 使</p>
+<p>Session 7 Proposition 3 的 CARA 指财富增加任意金额 \(h\) 时，对所有固定金额收益彩票的偏好排序都不变。在期望效用框架下，由线性表示在正仿射变换意义下的唯一性，对于每个 \(h\) 应存在 \(a(h)&gt;0\)、\(b(h)\) 使</p>
 <div class="eq">\[U(W+h)=a(h)U(W)+b(h)\qquad\forall W.\]</div>
 <p>注意，这不是说每一个步长的效用增量衰减比例都等于 \(2/3\)，而是说任意步长都具有一个与起始财富无关的仿射关系。</p>
 <h3>3.1 CARA 的确与题设相容</h3>
-<p>取 \(U(W)=-e^{-\lambda W}\)，其中 \(\lambda=\log(3/2)/50>0\)。则 \(e^{-50\lambda}=2/3=r\)，有 \(U(W+50)=rU(W)\)、\(U(W+100)=r^2U(W)\)。因为 \(0.4+0.6r^2=r\)，式 (1) 成立。该函数确实具有常数绝对风险厌恶系数 \(\lambda\)。但这只证明了存在一个 CARA 解，未证明所有解都是 CARA。</p>
+<p>取 \(U(W)=-e^{-\lambda W}\)，其中 \(\lambda=\log(3/2)/50&gt;0\)。则 \(e^{-50\lambda}=2/3=r\)，有 \(U(W+50)=rU(W)\)、\(U(W+100)=r^2U(W)\)。因为 \(0.4+0.6r^2=r\)，式 (1) 成立。该函数确实具有常数绝对风险厌恶系数 \(\lambda\)。但这只证明了存在一个 CARA 解，未证明所有解都是 CARA。</p>
 <h3>3.2 固定步长约束没有确定区间内部的形状</h3>
 <p>由式 (2)，\(L-U(W+50)=r[L-U(W)]\)。将上界平移归一为零后，固定步长关系变为 \(U(W+50)=rU(W)\)。这迫使同一模 50 的所有财富序列具有一致的比例结构，却并不规定 \(U(W+25)\) 和 \(U(W)\) 必须具有统一的比例。连续、严格递增限制了网格点之间的形状，但仍然允许非指数解。</p>
 <figure><div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>从 0 出发的网格</span><span><i class="swatch" style="background:var(--orange)"></i>从 25 出发的网格</span></div>
@@ -68,7 +68,7 @@ G_1(W,M)&=\frac23U(W)+\frac13U(W+M)\\
 <h3>3.3 严格反例：对指数函数进行线性插值</h3>
 <p>对于任意 \(W\in\mathbb R\)，唯一地写成 \(W=50(n+t)\)，其中 \(n=\lfloor W/50\rfloor\in\mathbb Z\)，\(t\in[0,1)\)。令</p>
 <div class="eq">\[\widetilde U(W)=-r^n[(1-t)+tr],\qquad r=\frac23.\]</div>
-<p>它在 \(50n\) 处等于 \(-r^n\)，在每两个相邻节点之间线性插值。每段斜率为 \(r^n(1-r)/50>0\)，各段端点相接，因此在整个实数轴上连续、严格递增（也确实是凹函数）。注意负财富也由整数 \(n\) 的定义覆盖。</p>
+<p>它在 \(50n\) 处等于 \(-r^n\)，在每两个相邻节点之间线性插值。每段斜率为 \(r^n(1-r)/50&gt;0\)，各段端点相接，因此在整个实数轴上连续、严格递增（也确实是凹函数）。注意负财富也由整数 \(n\) 的定义覆盖。</p>
 <p>财富增加 50 后，\(n\) 增加 1 而 \(t\) 不变，所以 \(\widetilde U(W+50)=r\widetilde U(W)\)，进一步 \(\widetilde U(W+100)=r^2\widetilde U(W)\)。因此对每个实数 \(W\) 都满足原方程，并非只在 50 的整数倍处满足。</p>
 <p>但它不是 CARA。若 CARA 成立，取 \(h=25\)，应有 \(\widetilde U(W+25)=a\widetilde U(W)+b\) 对所有 \(W\) 成立。两边在 \(W\to\infty\) 时都趋于 0，所以 \(b=0\)。然而</p>
 <div class="eq">\[\widetilde U(0)=-1,\quad \widetilde U(25)=-\frac56,\quad \widetilde U(50)=-\frac23,\]</div>
@@ -84,7 +84,7 @@ G_1(W,M)&=\frac23U(W)+\frac13U(W+M)\\
 <g class="quiet" text-anchor="end"><text x="54" y="30">0</text><text x="54" y="96">−0.25</text><text x="54" y="162">−0.50</text><text x="54" y="228">−0.75</text><text x="54" y="294">−1</text></g><g class="quiet" text-anchor="middle"><text x="65" y="310">0</text><text x="185" y="310">50</text><text x="305" y="310">100</text><text x="425" y="310">150</text><text x="545" y="310">200</text><text x="665" y="310">250</text><text x="365" y="338">Wealth W</text></g><text x="65" y="17">U(W)</text></svg><figcaption>两种效用在网格节点完全重合；在每段内部，指数函数与线性插值不同。分段线性反例仍然满足任意起点的 50 元平移关系。</figcaption></figure>
 </section>
 <section id="oral"><h2>4. 口试时的证明路线</h2>
-<p>先写出比较的两张彩票，说明 \(U\) 定义在净财富上。将题设等式改写为 \(D(W+50)=rD(W)\)；迭代后用望远镜求和和几何级数得到有限上确界 \(L\)，再利用单调性得到 \(G_1<U(W+50)<U(W+75)\)。额外问先给出指数效用的相容例子，再给出同一缩放规律下的分段线性反例，并用 25 元平移的两个比例排除 CARA。</p>
+<p>先写出比较的两张彩票，说明 \(U\) 定义在净财富上。将题设等式改写为 \(D(W+50)=rD(W)\)；迭代后用望远镜求和和几何级数得到有限上确界 \(L\)，再利用单调性得到 \(G_1&lt;U(W+50)&lt;U(W+75)\)。额外问先给出指数效用的相容例子，再给出同一缩放规律下的分段线性反例，并用 25 元平移的两个比例排除 CARA。</p>
 <p class="note">与 Q1 的联系：CARA 的财富平移性质来自期望效用表示的正仿射唯一性，而本题主证明并不需要该性质。不要将某一个固定赌博的财富不变性误当作全部赌博的财富不变性。</p></section>
 <p class="source">资料定位：MGTECON 600 Problem Set 2, Problem 2（含 extra credit）；Session 7 §2–5，尤其是 Proposition 3。上面的分段线性函数、证明细节与图形为个人复习讲解。</p>
 <nav class="nextprev"><a href="q1.html">← Q1 · Resolution of uncertainty</a><a href="index.html">Problem Set 2 目录 →</a></nav>

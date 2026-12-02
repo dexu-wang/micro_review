@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q3 · Lagrange conditions | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps1" data-question="q3">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a><span>›</span><span>Q3</span></nav><article id="top">
+<div class="eyebrow">Micro 1 / Problem Set 1 / Question 3</div>
+<h1>Lagrange multipliers through Motzkin’s alternative</h1>
+<p class="lede">从最优点不存在可行的严格改善方向，推导消费者问题的乘子条件，并识别非线性约束下的失败机制。</p>
+<div class="meta"><span class="tag">Session 4</span><span class="tag">Optimization</span><span class="tag">Motzkin</span></div>
+
+<div class="theorem"><strong>证明路线</strong><p>最优性排除满足活动约束的严格改善方向；Motzkin 择一定理将线性不等式系统的不可解性变成梯度的非负线性组合；归一化系数得到 Lagrange 条件。反例说明第一步依赖约束的线性，而不是择一定理失效。</p></div>
+<section id="setup"><h2>1. 消费者问题、活动约束与择一定理</h2>
+<p>有 \(k\) 种商品，\(p\gg0\)、\(y\ge0\)，\(u\) 在包含 \(\mathbb R_+^k\) 的开集上可微。考虑 \(\max u(x)\) s.t. \(p\cdot x\le y,\ x\ge0\)。给定最优解 \(x^*\)，记 \(J_0=\{j:x_j^*=0\}\)。约束在最优点取等号称为活动（binding）；严格不等号则有 slack。需要证明的条件是可行性、存在 \(\lambda\ge0\) 使 \(\partial_j u(x^*)\le\lambda p_j\)（若 \(x_j^*&gt;0\) 则取等号），以及预算不绑定时 \(\lambda=0\)。</p>
+<h3>Motzkin’s theorem of the alternative</h3>
+<p>设矩阵 \(B\) 的每一行 \(B_i\) 都是 \(\mathbb R^k\) 中的向量；分为 \(M_1\) 个弱不等式行和 \(M_2\ge1\) 个严格不等式行。恰有下列两个系统之一可解：</p>
+<div class="eq">\[\begin{aligned}
+&amp;\text{System 1: } B_i\cdot d\ge0\ (i\le M_1),\quad B_i\cdot d&gt;0\ (i&gt;M_1);\\
+&amp;\text{System 2: } \sum_i\eta_i B_i=0,\quad\eta_i\ge0,\quad
+\exists i&gt;M_1:\eta_i&gt;0.
+\end{aligned}\]</div>
+<p>第一个系统的未知量是方向 \(d\)，第二个系统的未知量是各行的组合权重 \(\eta_i\)。两者互斥的理由：若二者都存在，将第二个系统与 \(d\) 点乘得到 0，但非负项之和中至少有一项严格为正。题目直接允许使用更强的结论，即两个系统不可能同时无解。</p>
+</section>
+<section id="a"><h2>2. (a) 最优性排除严格改善方向</h2>
+<p>反设存在 \(d\) 满足 \(\nabla u(x^*)\cdot d&gt;0\)、\(d_j\ge0\) 对所有 \(j\in J_0\)；预算绑定时还满足 \(p\cdot d\le0\)。考察 \(x^*+td\)（\(t&gt;0\) 足够小）。</p>
+<p>对 \(j\in J_0\)，\(x_j^*+td_j=td_j\ge0\)。对 \(j\notin J_0\)，原消费严格为正，即使 \(d_j&lt;0\)，也能选足够小的 \(t\) 保持非负；商品数有限，故可以统一选择 \(t\)。预算绑定时，\(p\cdot(x^*+td)=y+t\,p\cdot d\le y\)；预算有 slack 时，足够小的 \(t\) 也能保持预算可行。因此 \(x^*+td\) 真正可行。</p>
+<div class="eq">\[u(x^*+td)-u(x^*)=t\nabla u(x^*)\cdot d+o(t).\]</div>
+<p>因为 \(o(t)/t\to0\)，而 \(\nabla u(x^*)\cdot d\) 是固定的正数，右侧在足够小的正 \(t\) 下严格为正，违反 \(x^*\) 的最优性。所以这样的方向不存在。</p>
+<p>注意两种“足够小”使用的理由不同：线性约束的活动部分由精确等式保证可行，非活动部分由原有 slack 保证；目标函数则用一阶近似中的严格正项压过余项。</p>
+</section>
+<section id="b"><h2>3. (b) 用 Motzkin 将不存在方向改写为乘子条件</h2>
+<p>对每个 \(j\in J_0\)，令 \(e_j\) 为第 \(j\) 个单位向量。构造矩阵 B 的行：</p>
+<div class="tablewrap"><table><thead><tr><th>行向量</th><th>条件</th><th>解释</th></tr></thead><tbody><tr><td>\(e_j,\ j\in J_0\)</td><td>\(e_j\cdot d\ge0\)</td><td>零消费坐标不能继续降低</td></tr><tr><td>\(-p\)，仅预算绑定时</td><td>\(-p\cdot d\ge0\)</td><td>活动预算不允许增加总支出</td></tr><tr><td>\(\nabla u(x^*)\)</td><td>\(\nabla u(x^*)\cdot d&gt;0\)</td><td>目标严格改善，唯一严格行</td></tr></tbody></table></div>
+<p>根据 (a)，System 1 无解，所以 System 2 有解。预算绑定时存在 \(\eta_j\ge0,\eta_p\ge0,\eta_s&gt;0\) 使</p>
+<div class="eq">\[\sum_{j\in J_0}\eta_j e_j-\eta_p p+\eta_s\nabla u(x^*)=0.\]</div>
+<p>唯一严格行的权重必须正，因此可以除以 \(\eta_s\)。定义 \(\lambda=\eta_p/\eta_s\) 和 \(\mu_j=\eta_j/\eta_s\)，得到</p>
+<div class="eq">\[\boxed{\nabla u(x^*)=\lambda p-\sum_{j\in J_0}\mu_j e_j,\qquad \lambda,\mu_j\ge0.}\]</div>
+<p>当预算不绑定时，矩阵中没有 \(-p\) 这一行，System 2 中也没有预算乘子项；把 \(\lambda\) 定义为 0 即得到同一表达式，并自动满足 slackness 条件。即使 \(J_0=\varnothing\) 且预算不绑定，唯一一行就是目标梯度，择一定理直接给出 \(\nabla u(x^*)=0\)。</p>
+<p>读取第 \(j\) 个坐标：若 \(x_j^*&gt;0\)，求和项没有第 j 个单位向量，于是 \(\partial_j u(x^*)=\lambda p_j\)。若 \(x_j^*=0\)，则 \(\partial_j u(x^*)=\lambda p_j-\mu_j\le\lambda p_j\)。这就是所需条件。非负性约束的乘子并没有消失，只是在按坐标读取时表现为不等号。</p>
+<details><summary>与 KKT 一般写法的对应</summary><p>把约束统一写成 \(g_0(x)=p\cdot x-y\le0\) 和 \(g_j(x)=-x_j\le0\)，Lagrangian 为 \(u-\lambda g_0-\sum_j\mu_jg_j\)。Stationarity 是 \(\nabla u=\lambda p-\sum_j\mu_je_j\)，非活动约束乘子为零。两种记号是同一组必要条件；本题并未假设效用凹，也没有证明这些条件足以推出最优性。</p></details>
+</section>
+<section id="c"><h2>4. (c) 非线性约束下的反例</h2>
+<p>考察最大化 \(x_1\)，约束为 \(g_1(x)=x_2-(1-x_1)^3\le0\)、\(g_2(x)=-x_2\le0\)。可行性给出 \(0\le x_2\le(1-x_1)^3\)，所以 \(x_1\le1\)，且 \((1,0)\) 可行，故它最优。</p>
+<div class="eq">\[\nabla f(x^*)=(1,0),\quad\nabla g_1(x^*)=(0,1),\quad\nabla g_2(x^*)=(0,-1).\]</div>
+<p>任意两个约束梯度的非负线性组合的第一坐标都为零，所以不可能等于目标梯度 \((1,0)\)。乘子必要条件失败。</p>
+<figure><svg viewBox="0 0 690 320" class="plot" role="img" aria-label="立方约束在最优点处的水平切线与不可行的向右方向">
+<path class="axis" d="M60 35V247H645"/><path d="M70 40C190 185 290 238 420 247L70 247Z" fill="var(--soft)" stroke="none"/><path class="curve" d="M70 40C190 185 290 238 420 247C482 251 544 269 620 306"/><path d="M70 247H620" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="420" cy="247" r="6" class="ce"/><path d="M427 247H553L541 239M553 247L541 255" stroke="var(--orange)" stroke-width="3" fill="none"/><text x="478" y="230" class="or">d=(1,0)</text><text x="420" y="270" text-anchor="middle">x*=(1,0)</text><text x="160" y="182" class="bl">可行区域</text><text x="110" y="32" class="bl">x₂=(1−x₁)³</text><text x="650" y="248">x₁</text><text x="48" y="22">x₂</text></svg><figcaption>曲线在最优点的切线水平。右向方向满足两个线性化约束，但向右移动任何正距离都会违反真实的立方约束。图形仅用于表示局部形状。</figcaption></figure>
+<p>究竟是哪一步失败？令 \(d=(1,0)\)。它满足 \(\nabla g_i(x^*)\cdot d=0\) 对两个约束都成立，并使 \(\nabla f(x^*)\cdot d=1&gt;0\)。但是实际移动 \(x^*+td=(1+t,0)\) 时，\(g_1(1+t,0)=t^3&gt;0\)，所以任何 \(t&gt;0\) 都不可行。</p>
+<p>一般可微非线性约束满足 \(g(x^*+td)=g(x^*)+t\nabla g(x^*)\cdot d+o(t)\)。对于活动约束且线性项恰为零的方向，余项的正负决定实际可行性，不能只用线性化不等式判断。消费者问题的仿射约束没有余项，因此那一步有效。这里 Motzkin 仍然成立；实际是 System 1 有解，所以 System 2 无解。要恢复一般非线性问题的 KKT 必要性，需要适当的约束资格（constraint qualification）。</p>
+</section>
+<section id="oral"><h2>5. 口试重建</h2>
+<p>先说明 d 的三个条件及活动集合，逐项验证小步长可行性和目标改善；再明确 B 的弱行、唯一严格行和权重，除以严格行的正系数；最后读坐标及预算 slack 情况。反例必须指出失败的是“满足线性化活动约束 ⇒ 沿 d 移动可行”，而不是“Motzkin 不适用于非线性目标”。</p>
+</section>
+<p class="source">资料定位：MGTECON 600 Problem Set 1, Problem 3；Kreps, Ch. 3、Appendix 5；Session 4。此页为独立整理的个人复习讲解与证明推导，不是课程官方解答；原始材料留在私人课程资料库。</p>
+<nav class="nextprev"><a href="q2.html">← Q2 · Berge’s theorem</a><a href="q4.html">Q4 · Revealed preference →</a></nav><footer>Microeconomics · Micro 1 · PS1</footer>
+</article></main></div></body></html>

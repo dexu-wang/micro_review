@@ -11,8 +11,33 @@ window.MICRO_CATALOG = {
           "id": "ps1",
           "title": "Problem Set 1",
           "description": "Choice, preference, consumer theory",
-          "status": "待迁移",
-          "questions": []
+          "questions": [
+            {
+              "id": "q1",
+              "title": "Q1 · Continuous choice",
+              "description": "Hausdorff 距离、局部常值、连通性与唯一最优选择",
+              "path": "courses/micro-1/psets/ps1/q1.html"
+            },
+            {
+              "id": "q2",
+              "title": "Q2 · Berge’s theorem",
+              "description": "空集、对应的半连续性、局部有界性与连通性",
+              "path": "courses/micro-1/psets/ps1/q2.html"
+            },
+            {
+              "id": "q3",
+              "title": "Q3 · Lagrange conditions",
+              "description": "可行改善方向、择一定理、边界条件与约束资格",
+              "path": "courses/micro-1/psets/ps1/q3.html"
+            },
+            {
+              "id": "q4",
+              "title": "Q4 · Revealed preference",
+              "description": "严格 Afriat、无限观察、超梯度与实值表示的不可能性",
+              "path": "courses/micro-1/psets/ps1/q4.html"
+            }
+          ],
+          "path": "courses/micro-1/psets/ps1/index.html"
         },
         {
           "id": "ps2",

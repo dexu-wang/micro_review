@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q4 · Revealed preference | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps1" data-question="q4">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a><span>›</span><span>Q4</span></nav><article id="top">
+<div class="eyebrow">Micro 1 / Problem Set 1 / Question 4</div>
+<h1>Unique choice and the limits of finite-data rationalisation</h1>
+<p class="lede">有限数据中从唯一选择构造严格凹效用；无限数据中分别检查连续性、凹性及实值强合理化能否保留。</p>
+<div class="meta"><span class="tag">Sessions 2 & 4</span><span class="tag">Afriat / Reny</span><span class="tag">Proof toolkit</span></div>
+
+<div class="theorem"><strong>三部分的关系</strong><p>有限数据中：强合理化偏好 ⇔ WARP（Kreps 的约定）⇔ 严格 Afriat 不等式 ⇔ 连续、严格递增、严格凹的强合理化效用。无限数据中，普通 GARP 仍保证合理化，却不保证连续性或凹性；WARP 甚至不能保证实值强合理化效用存在。Part III 仍可存在完整传递的强合理化偏好。</p></div>
+<section id="setup"><h2>1. 共同符号与有限数据的基准</h2>
+<p>有限观察 \(i=1,\ldots,K\) 包含严格正价格 \(p^i\) 与消费束 \(x^i\in\mathbb R_+^n\)，\(n\ge2\)，预算花完。定义</p>
+<div class="eq">\[B^i=\{x\ge0:p^i\cdot x\le p^i\cdot x^i\},\qquad a_{ij}=p^i\cdot(x^j-x^i).\]</div>
+<p>行 \(i\) 固定价格及实际选择，列 \(j\) 是比较对象。\(a_{ij}\le0\) 表示 \(x^j\) 当时可负担，即 \(x^i\succeq_d x^j\)；若严格小于零则记 \(x^i\succ_d x^j\)。\(\succeq_r\) 是 \(\succeq_d\) 的传递闭包。</p>
+<p>GARP 排除包含严格直接显示偏好边的循环，而本题称为 WARP 的条件排除经过不同消费束的任何弱直接显示偏好循环；这个较强版本在其他文献称 SARP。强合理化要求每个 \(x^i\) 是 \(B^i\) 的唯一最优选择，即每个不同的可负担束 \(x\) 都满足 \(x^i\succ x\)。无需局部非饱和性来把严格可负担转化为严格偏好。</p>
+<h3>普通 Afriat 的构造为什么取最小值？</h3>
+<p>Afriat 不等式寻找实数 \(U^i\) 和正数 \(\lambda^i\)使 \(U^j\le U^i+\lambda^ia_{ij}\)。令 \(L_i(x)=U^i+\lambda^ip^i\cdot(x-x^i)\)。右侧是从观察 \(i\) 构造的仿射效用上界，而不是已知的效用函数；\(\lambda^i\) 是构造出的系数，不需要真实效用可微或消费束内点。</p>
+<div class="eq">\[u_A(x)=\min_i L_i(x).\]</div>
+<p>所有 \(L_i(x^j)\ge U^j\)，且 \(L_j(x^j)=U^j\)，所以 \(u_A(x^j)=U^j\)。对于任何 \(x\in B^i\)，\(u_A(x)\le L_i(x)\le U^i\)。这解释了取最小值的必要性：满足每个预算提供的上界，特别是未观察到的可负担消费束也不能超过实际选择。有限最小值是同时满足所有这些上界的最大点值，而不是随意把效用压低。</p>
+</section>
+<section id="a"><h2>2. Part I (a)：强合理化 ⇒ WARP</h2>
+<p>若某完整传递偏好强合理化数据，则每条显示偏好边 \(x^i\succeq_d x^j\) 对应 \(x^i=x^j\) 或 \(x^i\succ x^j\)。任何经过不同消费束的循环至少包含一条严格真实偏好，沿循环使用传递性产生 \(x\succ x\) 的矛盾。因此 WARP 必须成立。这里不使用局部非饱和性。</p>
+<p>同一个价格 \(p=(1,1)\)、收入 2 下分别观察到 \((2,0)\) 和 \((0,2)\) 时，两束互相可负担且没有严格支出差。GARP 允许这个全弱循环，WARP 不允许；任何普通合理化偏好都必须使二者无差异，因而无法把两次选择都解释成唯一最优解。</p>
+</section>
+<section id="b"><h2>3. Part I (b)：严格 Afriat 不等式的构造</h2>
+<p>目标是找到 \(U^i\in\mathbb R,\lambda^i&gt;0\)，使</p>
+<div class="eq">\[U^j\le U^i+\lambda^i a_{ij},\quad\text{若 }x^i\ne x^j\text{ 则严格成立}.\]</div>
+<h3>(i) Rank：等价类的结构</h3>
+<p>违反 GARP 的循环含严格支出边，因而包含不同消费束，也违反 WARP。所以 WARP 蕴含 GARP。按照 Session 4 Lemma 2，将互相可通过显示偏好链到达的观察划为等价类。把类之间的显示偏好关系看成有向无环图，选一个从高到低的拓扑排序 \(C_1,\ldots,C_N\)，它不必是唯一的。</p>
+<p>排序保证 R1：当 k 比 l 位于更高的类时，\(a_{lk}&gt;0\)，否则存在从低类到高类的边，与排序矛盾。在 WARP 下，若 k 与 l 同类，互相可到达的两条链拼成循环，只有 \(x^k=x^l\) 才不违反 WARP。反过来，相同消费束必然互相可负担。因此</p>
+<div class="eq">\[k,l\text{ 同类}\iff x^k=x^l,\qquad a_{kl}=a_{lk}=0\ \text{（同类）}.\]</div>
+<h3>(ii) Strict Push–Tilt：递归指定效用值和斜率</h3>
+<p>最高类取 \(U^i=0,\lambda^i=1\)。处理第 n 类时，较高类中所有 \(U^k,\lambda^k\) 都已经确定。对当前 l 与任何较高 k，需要同时满足</p>
+<div class="eq">\[U^l&lt;U^k+\lambda^ka_{kl},\qquad U^k&lt;U^l+\lambda^la_{lk}.\]</div>
+<p>先 push：令所有当前类的 \(U^l=\bar U_n\)，取 \(\bar U_n\) 严格低于所有 \(U^k+\lambda^k a_{kl}\)（l 在当前类、k 在较高类）。由于约束数量有限，存在这样的共同实数。再 tilt：对当前类每个 l 单独选择</p>
+<div class="eq">\[\lambda^l=1+\max\left\{0,\max_{k\text{ 较高}}\frac{U^k-U^l}{a_{lk}}\right\}.\]</div>
+<p>由 R1 分母严格为正，所以除法不反转不等号，且可以满足第二组严格约束。处理后续类时不需要重新改变已选值。对任意 i,j，若 j 较高，用处理 i 时的 tilt；若 j 较低，用处理 j 时的 push；若同类则 \(U^i=U^j,a_{ij}=0\)，等式满足弱条件。不同束必在不同类，故严格不等式覆盖所有需要严格的有序对。</p>
+<details><summary>有限性到底用在哪里？</summary><p>共同 push 要压在有限多个实数上界之下，tilt 要超过有限多个阈值。若有无限约束，上界的下确界可能是负无穷，阈值的上确界可能是正无穷。这不是仅把有限指标换成无限指标就可以推广的构造。</p></details>
+</section>
+<section id="c"><h2>4. Part I (c)：从严格不等式到严格凹强合理化</h2>
+<h3>(i) 为什么原始取最小值构造不够？</h3>
+<p>最简单的例子是一次两商品观察，价格 \(p=(1,1)\)、收入为正、取 \(\lambda=1\)。仿射效用 \(u_A=p\cdot(x-x^1)+U^1\) 在预算线上为常数，故有很多最优点。严格 Afriat 对不同已观察束的要求此时甚至是空真的。</p>
+<p>更一般地，假设 \(x^k\ne0\) 且没有其他观察选择同一束，则 \(L_k(x^k)=U^k&lt;L_i(x^k)\) 对 \(i\ne k\) 成立。有限个严格差距加连续性，保证 \(x^k\) 的某个邻域中 k 仍是唯一达到最小值的函数。于是局部 \(u_A=L_k\)，预算超平面 \(p^k\cdot(x-x^k)=0\) 上的值全等于 \(U^k\)。因为有至少两种商品、某个坐标为正，可以从正消费商品转移少量支出到另一商品而保持非负及总支出，故存在任意接近的其他最优点。</p>
+<p>若相同束在多个价格下被观察，多个仿射函数可能同时达到最小值，此时未必有局部平坦最优方向。因此结论是“不能保证”唯一，而不是“永远不能”唯一。</p>
+<h3>(ii) 构造扣减项</h3>
+<p>要保留 \(x^i\) 的效用并严格降低其余可负担束，在每个仿射函数中加入以自己的观察束为中心的曲率：</p>
+<div class="eq">\[\psi_i(x)=L_i(x)-\epsilon h(x-x^i),\qquad u(x)=\min_i\psi_i(x).\]</div>
+<p>希望 \(h(0)=0\)、其他点 \(h(z)&gt;0\)，且 \(h\) 严格凸；还需控制所有偏导的绝对值，使扣减项不能让原来正的边际效用在无界消费空间的远处变负。平方范数满足前三项，但斜率不受界。把 h 写成可分形式 \(\sum_g f(z_g)\)，只需构造一维严格凸函数，满足 \(f(0)=0\) 为唯一最小值且 \(|f'|&lt;1\)。从导数出发：\(t/\sqrt{1+t^2}\) 符号与 t 相同、严格递增且绝对值小于 1；从 0 积分得到</p>
+<div class="eq">\[h(z)=\sum_{g=1}^n\left(\sqrt{1+z_g^2}-1\right),\qquad \partial_gh=\frac{z_g}{\sqrt{1+z_g^2}}.\]</div>
+<p>Hessian 是对角矩阵，对角元素 \((1+z_g^2)^{-3/2}&gt;0\)，因此正定、h 严格凸。其余三个性质直接从表达式得到。</p>
+<figure><svg viewBox="0 0 700 270" class="plot" role="img" aria-label="一维有界斜率的严格凸函数与其导数示意">
+<g class="axis"><path d="M30 214H332M181 21V234 M380 133H674M527 20V245"/></g>
+<path d="M30 45L67 90L105 142L143 193Q181 240 219 193L257 142L295 90L332 45" class="curve"/>
+<path d="M380 219C425 216 465 204 492 179C518 153 536 108 562 85C591 59 632 49 674 46" class="curve"/>
+<path d="M380 30H674M380 236H674" class="guide"/>
+<text x="181" y="254" text-anchor="middle">t=0</text><text x="527" y="258" text-anchor="middle">t=0</text><text x="31" y="18">f(t)=√(1+t²)−1</text><text x="382" y="18">f′(t)=t/√(1+t²)</text><text x="666" y="27" text-anchor="end" class="or">1</text><text x="666" y="231" text-anchor="end" class="or">−1</text></svg><figcaption>形状示意：左图严格凸、在零处取最小值；右图导数单调且被 ±1 约束。此图不是精确数值绘图。</figcaption></figure>
+<h3>如何确定扰动足够小</h3>
+<p>令 \(s_{ij}=U^i+\lambda^ia_{ij}-U^j\)。对不同束有 \(s_{ij}&gt;0\)。选择</p>
+<div class="eq">\[\epsilon_1=\min_{i,g}\lambda^ip^i_g,\qquad
+\epsilon_2=\min_{i,j:x^i\ne x^j}\frac{s_{ij}}{h(x^j-x^i)},\qquad
+0&lt;\epsilon&lt;\min(\epsilon_1,\epsilon_2).\]</div>
+<p>若没有不同束，将第二项视为 \(+\infty\)。第一项严格正来自有限性和正价格、正乘子；第二项严格正来自有限性、严格 Afriat slack 及 h 在非零处为正。第一项保证全局边际效用为正，第二项保证其他观察点原来的严格上界不会被扰动破坏。它们是两种不同约束，不可互相代替。</p>
+<h3>验证四组结论</h3>
+<p><strong>连续性与严格凹性。</strong> \(\psi_i\) 连续且严格凹（仿射减去正倍数严格凸函数），有限最小值连续。给定 \(x\ne y,\alpha\in(0,1)\)，令 \(w=\alpha x+(1-\alpha)y\)，选 k 使 \(u(w)=\psi_k(w)\)。</p>
+<div class="eq">\[u(w)=\psi_k(w)&gt;\alpha\psi_k(x)+(1-\alpha)\psi_k(y)\ge\alpha u(x)+(1-\alpha)u(y).\]</div>
+<p>所以 u 严格凹。关键是选择在混合点 w 达到最小值的函数，而不是先选在 x 或 y 达到最小值的函数。</p>
+<p><strong>严格递增。</strong> 由偏导界 \(\partial_g\psi_i=\lambda^ip_g^i-\epsilon\partial_gh&gt;\lambda^ip_g^i-\epsilon&gt;0\)。任取 \(x\ge y,x\ne y\)，选 k 在 x 达到最小值，有 \(u(x)=\psi_k(x)&gt;\psi_k(y)\ge u(y)\)。</p>
+<p><strong>保留观察值。</strong> \(\psi_j(x^j)=U^j\)。当 \(x^i\ne x^j\)，由 \(\epsilon_2\) 得 \(\psi_i(x^j)=U^j+s_{ij}-\epsilon h(x^j-x^i)&gt;U^j\)。相同束时两向弱 Afriat 不等式给 \(U^i=U^j\)，扣减项为零，仍为等号。因此 \(u(x^j)=U^j\)。</p>
+<p><strong>强合理化。</strong> 对 \(x\in B^i,x\ne x^i\)，有</p>
+<div class="eq">\[u(x)\le\psi_i(x)\le U^i-\epsilon h(x-x^i)&lt;U^i=u(x^i).\]</div>
+<p>这验证了所有可负担束，不仅是有限个被观察的消费束。扣减项必须分别以 \(x^i\) 为中心；在原来的 u 上添加同一个严格凹项通常会改变最优点。</p>
+</section>
+<section id="d"><h2>5. Part I (d)：闭合等价性与有限数据的含义</h2>
+<p>实值效用所表示的偏好完整、传递。由 (c) 所得效用强合理化数据，自然得到最初命题，完成循环。普通 Afriat 中，在有限正价格、预算花完的设定下，GARP 已足以保证存在凹的合理化效用；这里 WARP 已足以保证存在严格凹的强合理化效用。这是对有限观察的存在性结论，不是说真实偏好一定严格凸或每一个合理化函数都严格凹。</p>
+</section>
+<section id="e"><h2>6. Part II (e)：连续性不能推广到无限观察</h2>
+<p>Part II 允许任意数据集 \(D\)（价格非负、非零向量），并规定合理化必须满足 \(p\cdot y\le p\cdot x\Rightarrow v(y)\le v(x)\)，以及严格可负担时 \(v(y)&lt;v(x)\)。Reny (2015) 定理说明 GARP 等价于存在这样的效用函数，而且可以选择拟凹、非递减、在所有坐标都严格增加时严格递增的函数；但不保证连续或凹。</p>
+<h3>(i) 检查 GARP</h3>
+<p>数据仅有两种实际选择：\(x^0=(1,0)\) 在 \(p^m=(1-1/m,1)\)（整数 \(m\ge2\)）下被选；\(x^1=(0,1)\) 在 \(q=(1,2)\) 下被选。收入各为实际选择的支出。在 q 下，\(q\cdot x^0=1&lt;2=q\cdot x^1\)，所以 \(x^1\succ_d x^0\)。在任意 \(p^m\) 下，\(p^m\cdot x^1=1&gt;1-1/m=p^m\cdot x^0\)，不存在从 \(x^0\) 返回 \(x^1\) 的边。GARP 成立。</p>
+<h3>(ii) 固定上界与下半连续性</h3>
+<p>假设 v 合理化 D。从 q 的观察有 \(v(x^0)&lt;v(x^1)\)。构造 \(z^k=(0,1-1/k)\)，\(k\ge2\)，则 \(z^k\to x^1\)。对每个 k 选择 m&gt;k，得</p>
+<div class="eq">\[p^m\cdot z^k=1-1/k&lt;1-1/m=p^m\cdot x^0\quad\Longrightarrow\quad v(z^k)&lt;v(x^0)&lt;v(x^1).\]</div>
+<p>于是 \(\liminf_k v(z^k)\le v(x^0)&lt;v(x^1)\)，违反下半连续性。即使取 m=k 只得到弱不等号 \(v(z^k)\le v(x^0)\)，也足够证明矛盾。</p>
+<figure><svg class="plot" viewBox="0 0 680 280" role="img" aria-label="一系列预算线经过 x0，纵截距逐渐逼近 x1">
+<path class="axis" d="M72 28V233H627"/><g stroke="var(--blue)" stroke-width="1.6" opacity=".62"><path d="M72 133L542 233 M72 100L542 233 M72 73L542 233 M72 51L542 233 M72 43L542 233"/></g><path d="M72 33L542 233" stroke="var(--muted)" stroke-dasharray="5 4" fill="none"/><circle cx="542" cy="233" r="6" class="ce"/><circle cx="72" cy="33" r="6" class="pt"/><g fill="var(--blue)"><circle cx="72" cy="133" r="3"/><circle cx="72" cy="100" r="3"/><circle cx="72" cy="73" r="3"/><circle cx="72" cy="51" r="3"/></g><text x="85" y="27" class="or">x¹=(0,1)</text><text x="546" y="218" class="bl">x⁰=(1,0)</text><text x="84" y="145" class="bl">z²</text><text x="89" y="102" class="bl">z³</text><text x="334" y="177">预算线逐渐旋转</text><text x="625" y="250">a</text><text x="57" y="23">b</text></svg><figcaption>第一类价格下的预算线都通过 x⁰；纵截距趋近 x¹，却始终没有包含 x¹。每个 zᵏ 可由某条这样的预算线包含，故效用被同一个固定值 v(x⁰) 约束。</figcaption></figure>
+<p>为什么不能直接用 q 得 \(v(z^k)&lt;v(x^1)\)？因为一列严格不等式取极限可能变成等式，例如 \(1-1/k&lt;1\) 而极限为 1。证明不连续要求效用差距不趋于零；固定中间值 \(v(x^0)\) 正是提供统一正差距的工具。</p>
+</section>
+<section id="f"><h2>7. Part II (f)：拟凹性不能加强为凹性</h2>
+<p>对每个 \(c&gt;0\)，考虑预算边界 \(L_c=\{(a,b)\ge0:a+2cb=c^2\}\)，价格 \(p^c=(1,2c)\)，数据中该线段上的每个点都曾被选择。两个轴截距是 \((c^2,0)\) 和 \((0,c/2)\)。</p>
+<h3>(i) 构造拟凹合理化函数</h3>
+<p>设 \(u(a,b)=b+\sqrt{a+b^2}\)。直接变形：</p>
+<div class="eq">\[\begin{aligned}
+u(a,b)\le c
+&amp;\iff \sqrt{a+b^2}\le c-b\\
+&amp;\iff b\le c,\ a+2cb\le c^2\\
+&amp;\iff a+2cb\le c^2.
+\end{aligned}\]</div>
+<p>最后一步成立因为 \(a\ge0\) 使第二个条件自动蕴含 \(b\le c/2\)。严格不等式同样等价。因此 \(u=c\) 恰好在 \(L_c\) 上，预算的弱/严格支出比较与效用的弱/严格比较一致，u 合理化数据。上水平集 \(\{u\ge c\}=\{a+2cb\ge c^2\}\cap\mathbb R_+^2\) 为凸集（\(c\le0\) 时上水平集为整个定义域），故 u 拟凹。效用合理化立即排除严格显示偏好循环，故 GARP 成立。</p>
+<figure><svg class="plot" viewBox="0 0 680 310" role="img" aria-label="不同效用水平的直线无差异曲线">
+<path class="axis" d="M60 25V265H645"/><g stroke="var(--blue)" fill="none" stroke-width="2.5"><path d="M60 215L95 265" opacity=".48"/><path d="M60 165L200 265" opacity=".65"/><path d="M60 115L375 265" opacity=".82"/><path d="M60 65L620 265"/></g><g class="bl"><text x="75" y="209">L₁</text><text x="143" y="204">L₂</text><text x="247" y="184">L₃</text><text x="427" y="177">L₄</text></g><g text-anchor="middle"><text x="95" y="286">1</text><text x="200" y="286">4</text><text x="375" y="286">9</text><text x="620" y="286">16</text></g><g text-anchor="end"><text x="50" y="219">0.5</text><text x="50" y="169">1</text><text x="50" y="119">1.5</text><text x="50" y="69">2</text></g><text x="650" y="280">a</text><text x="45" y="20">b</text></svg><figcaption>相同水平线段是直线，但不同水平的斜率不同。坐标轴分别按固定比例绘制，展示实际截距。</figcaption></figure>
+<h3>(ii) 为什么任意合理化 v 只能重新标记这些水平集？</h3>
+<p>同一 \(L_c\) 中任意 x、x′ 互相可负担且都被选择，所以 \(v(x)\ge v(x')\) 且反向成立，因而 v 在该线段上为常数。每个非零束恰在某个 \(L_c\) 中（\(c=u(x)&gt;0\)），所以定义 \(\phi(c)=v(x)\) 对 \(x\in L_c\) 良定义，且 \(v=\phi\circ u\) 在非零束上成立。</p>
+<p>若 \(0&lt;c&lt;r\)，任取 \(x=(a,b)\in L_c\)，则 \(b\le c/2\)，所以 \(p^r\cdot x=c^2+2(r-c)b\le cr&lt;r^2\)。因此 x 在 \(L_r\) 的观察中严格可负担，\(\phi(c)&lt;\phi(r)\)。这证明 \(\phi\) 严格递增。此时任务不再是寻找另一个不同的偏好，而是检验是否存在保留所有水平集顺序的凹效用表示。</p>
+<h3>(iii) 反证：先确定超梯度，再建立系数之间的限制</h3>
+<p>假设某个合理化 v 是凹函数。给定 \(c&gt;0\)，在 \(L_c\) 选一个 \(x\gg0\)，例如 \((c^2/2,c/4)\)。实值凹函数在定义域内点存在超梯度 \(s\)，即</p>
+<div class="eq">\[v(z)\le v(x)+s\cdot(z-x)\quad\text{对所有 }z\in\mathbb R_+^2.\]</div>
+<p>超梯度并不是要求普通导数存在。它给出穿过 \((x,v(x))\) 且在整个定义域上方的仿射支撑平面。沿线段方向 \(d=(2c,-1)\)，\(p^c\cdot d=0\)，足够小的 t&gt;0 使 \(x\pm td\in L_c\)。由于 v 沿线段为常数，代入两个方向分别得到 \(ts\cdot d\ge0\) 与 \(-ts\cdot d\ge0\)，故 \(s\cdot d=0\)。所以</p>
+<div class="eq">\[s=\gamma_c(1,2c).\]</div>
+<p>v 在非零束上是严格递增 \(\phi\) 与 u 的复合，增加第一商品会提高 v。将 \(z=x+(t,0)\) 代入支撑不等式得 \(0&lt;v(z)-v(x)\le t\gamma_c\)，所以 \(\gamma_c&gt;0\)。又 \(v(x)=\phi(c)\)、\(p^c\cdot x=c^2\)，支撑不等式化为</p>
+<div class="eq">\[\boxed{v(a,b)\le \phi(c)+\gamma_c(a+2cb-c^2).}\tag{1}\]</div>
+<p>为什么比较轴截距？所有 \(L_r\) 上的束具有相同的 v 值。为了得到尽可能强的上界，选择在价格 \(p^c\) 下支出最低的束。两个截距的支出分别为 \(r^2\) 与 \(cr\)，故 r&gt;c 时选 b 轴，r&lt;c 时选 a 轴。</p>
+<h3>替代证明：不需要单侧导数</h3>
+<p>固定 \(0&lt;c&lt;r\)。以 (1) 在 c 处的支撑不等式评价 \(L_r\) 的 b 轴端点 \((0,r/2)\)，并除以 \(r-c&gt;0\)：</p>
+<div class="eq">\[\frac{\phi(r)-\phi(c)}{r-c}\le c\gamma_c.\]</div>
+<p>反过来，以 r 处的支撑不等式评价 \(L_c\) 的 a 轴端点 \((c^2,0)\)，得到 \(\phi(c)\le\phi(r)+\gamma_r(c^2-r^2)\)，所以</p>
+<div class="eq">\[\frac{\phi(r)-\phi(c)}{r-c}\ge(c+r)\gamma_r.\]</div>
+<p>同一个平均效用变化率受到两侧限制，故 \(c\gamma_c\ge(c+r)\gamma_r\)。利用 r&gt;c 与 \(\gamma_r&gt;0\)，得到 \(\gamma_c&gt;2\gamma_r\)。注意这对任意两个不同水平都成立，不要求它们相隔一定距离。</p>
+<p>固定水平 1、2 及其两个有限正超梯度系数。任取正整数 N，选择 \(c_j=1+j/N\)，\(j=0,\ldots,N\)，固定中间点处的任一超梯度系数。逐对应用不等式得 \(\gamma_1&gt;2^N\gamma_2\)。两个端点的系数不随 N 改变；由于 \(\gamma_2&gt;0\)，右侧随 N 增大无界。矛盾。故没有任何凹效用函数能合理化这些数据。</p>
+<details open><summary>原题的单侧导数路线（与上面的替代证明比较）</summary>
+<p>沿 b 轴有 \(u(0,b)=2b\)，所以 \(\phi(c)=v(0,c/2)\)，假设 v 凹就蕴含 \(\phi\) 凹。对一维实值凹函数，内点的左右导数存在且有限，定义为</p>
+<div class="eq">\[\phi'_-(c)=\lim_{h\uparrow0}\frac{\phi(c+h)-\phi(c)}h,\qquad
+\phi'_+(c)=\lim_{h\downarrow0}\frac{\phi(c+h)-\phi(c)}h.\]</div>
+<p>凹性保证割线斜率随位置向右移动而弱下降；固定 c 左右各一点，两侧差商均被有限割线斜率约束，且各自单调，故单侧极限存在。对 \(s&lt;t\)，有 \(\phi'_+(s)\ge\phi'_-(t)\ge\phi'_+(t)\)。严格递增且凹意味着右导数处处严格正：任取 r&gt;c，右导数不小于正割线斜率 \((\phi(r)-\phi(c))/(r-c)\)。</p>
+<p>固定 c，评价较高水平 r 的 b 轴端点并令 \(r\downarrow c\)，得到 \(\phi'_+(c)\le c\gamma_c\)。评价较低水平 r 的 a 轴端点，除以负数 \(r-c\) 时翻转不等号，再令 \(r\uparrow c\)，得到 \(\phi'_-(c)\ge2c\gamma_c\)。所以</p>
+<div class="eq">\[\phi'_-(c)\ge2\phi'_+(c)&gt;0\quad\forall c&gt;0.\]</div>
+<p>固定 \(0&lt;\alpha&lt;\beta\) 并插入任意 N 个内部点 \(c_1&lt;\cdots&lt;c_N\)。交替用不同点的凹性斜率排序和同一点的倍数不等式：</p>
+<div class="eq">\[\phi'_+(\alpha)\ge\phi'_-(c_1)\ge2\phi'_+(c_1)\ge2\phi'_-(c_2)\ge\cdots\ge2^N\phi'_+(\beta).\]</div>
+<p>端点固定且右导数有限、严格正，不可能对任意 N 成立。这是参考答案路线。替代证明保留有限距离而直接比较超梯度系数，避免在口试中额外依赖单侧导数定理。</p></details>
+</section>
+<section id="g"><h2>8. Part III (g)：无限数据下的强合理化与实值表示</h2>
+<p>记 \(A_\alpha=(2\alpha,\alpha)\)、\(B_\alpha=(\alpha,2\alpha)\)，每个 \(\alpha&gt;0\)。A 类在 \(q=(1,1)\) 下被选；B 类在 \(p^m=(1+1/m,1)\)、每个整数 \(m\ge2\) 下被选。两个束的坐标和均为 \(3\alpha\)。这里恢复强合理化：只要 \(y\ne x\) 且可负担，就要求 \(v(y)&lt;v(x)\)，不论支出是否严格较低。</p>
+<h3>(i) 检查 WARP：沿显示偏好链追踪坐标和</h3>
+<div class="tablewrap"><table><thead><tr><th>实际选择</th><th>不同的可负担束</th><th>可负担条件</th><th>参数关系</th></tr></thead><tbody>
+<tr><td>\(A_\alpha\)</td><td>\(A_\beta\)</td><td>\(3\beta\le3\alpha\)</td><td>\(\beta&lt;\alpha\)</td></tr>
+<tr><td>\(A_\alpha\)</td><td>\(B_\beta\)</td><td>\(3\beta\le3\alpha\)</td><td>\(\beta\le\alpha\)</td></tr>
+<tr><td>\(B_\alpha\)</td><td>\(A_\beta\)</td><td>\(\beta(3+2/m)\le\alpha(3+1/m)\)</td><td>\(\beta&lt;\alpha\)</td></tr>
+<tr><td>\(B_\alpha\)</td><td>\(B_\beta\)</td><td>\(\beta(3+1/m)\le\alpha(3+1/m)\)</td><td>\(\beta&lt;\alpha\)</td></tr>
+</tbody></table></div>
+<p>沿显示偏好边，坐标和不增加。不同束中唯一保留相同坐标和的边是 \(A_\alpha\to B_\alpha\)。如果有经过不同束的循环，坐标和必须始终相等，否则无法回到起点。但从 B 类束再前往不同束，必然严格降低坐标和。因此不存在这样的循环，WARP 成立。</p>
+<h3>(ii) 强合理化要求不可数多个分离的效用区间</h3>
+<p>假设存在实值强合理化 v，定义 \(G(\alpha)=v(A_\alpha)\)。当 \(\beta&lt;\alpha\)，由 q 下的可负担性，\(G(\beta)&lt;G(\alpha)\)。同一参数的 B 束恰好在 A 的预算边界上，故强合理化要求 \(v(B_\alpha)&lt;G(\alpha)\)。</p>
+<p>再固定 \(0&lt;\beta&lt;\alpha\)。当 Bα 被选时，Aβ 的支出与 Bα 的支出分别是 \(\beta(3+2/m)\) 和 \(\alpha(3+1/m)\)。当 m 趋于无穷，两者极限分别为 \(3\beta&lt;3\alpha\)，所以足够大的有限 m 就使 Aβ 可负担，强合理化给 \(G(\beta)&lt;v(B_\alpha)\)。因此</p>
+<div class="eq">\[\boxed{G(\beta)&lt;v(B_\alpha)&lt;G(\alpha),\quad 0&lt;\beta&lt;\alpha.}\]</div>
+<p>对每个 \(\alpha&gt;0\)，在效用的实数轴上定义 \(J_\alpha=(v(B_\alpha),G(\alpha))\)。每个区间非空，并且当 \(\alpha_1&lt;\alpha_2\) 时，有 \(v(B_{\alpha_1})&lt;G(\alpha_1)&lt;v(B_{\alpha_2})&lt;G(\alpha_2)\)，所以这些开区间两两不相交。</p>
+<figure><svg class="plot" viewBox="0 0 680 165" role="img" aria-label="相互分离的效用数值区间，各区间含不同有理数">
+<path class="axis" d="M30 90H650"/><g stroke="var(--blue)" stroke-width="5"><path d="M55 90H195 M265 90H405 M475 90H615"/></g><g fill="var(--paper)" stroke="var(--blue)" stroke-width="2"><circle cx="55" cy="90" r="5"/><circle cx="195" cy="90" r="5"/><circle cx="265" cy="90" r="5"/><circle cx="405" cy="90" r="5"/><circle cx="475" cy="90" r="5"/><circle cx="615" cy="90" r="5"/></g><g fill="var(--orange)"><circle cx="125" cy="90" r="5"/><circle cx="335" cy="90" r="5"/><circle cx="545" cy="90" r="5"/></g><g text-anchor="middle"><text x="125" y="66">Jα₁</text><text x="335" y="66">Jα₂</text><text x="545" y="66">Jα₃</text><text x="125" y="117" class="or">q₁</text><text x="335" y="117" class="or">q₂</text><text x="545" y="117" class="or">q₃</text><text x="340" y="25">实值效用轴（不是消费空间）</text></g></svg><figcaption>任取有限个参数的示意。每个非空开区间至少含一个有理数，互不相交保证这些有理数必不相同。</figcaption></figure>
+<p>这里用到两个基本事实：有理数集合 \(\mathbb Q\) 可数，而且在实数轴中稠密。为避免任意选择的问题，将全部有理数预先枚举为 \(q_1,q_2,\ldots\)。对每个区间选出枚举中第一个落入它的有理数；稠密性保证存在，区间不相交保证不同参数选择不同编号。因此就构造出从不可数集合 \((0,\infty)\) 到可数集合 \(\mathbb N\) 的单射，这是不可能的。故假设的实值 v 不存在。</p>
+<details><summary>与上确界和字典序证明的联系</summary><p>参考答案先由 \(G(\beta)&lt;v(B_\alpha)&lt;G(\alpha)\) 得到 \(\sup_{\beta&lt;\alpha}G(\beta)\le v(B_\alpha)&lt;G(\alpha)\)，因此 G 在每个正实数处都出现向上跳跃，并取跳跃区间作为不相交开区间。这里直接取 \(J_\alpha\) 省去上确界。两种方法都与 Kreps Problem 1.10 的核心论证相同：实数轴不可能包含不可数多个互不相交的非空开区间。实数不可数不意味着能容纳不可数多个具有正长度且互不相交的区间；正长度区间必含可数稠密集中的至少一个点。</p></details>
+<h3>(iii) 强合理化偏好是否仍能存在？</h3>
+<p>可以。构造完整传递偏好：将所有曾被选中的束排在所有未被选中束之上；未被选中束相互无差异；对曾被选中束先按 \(\alpha\) 排序，参数相同则 \(A_\alpha\succ B_\alpha\)。这是字典序式比较，不依赖存在实数表示。</p>
+<p>由 (i)，Aα 的预算内所有不同的已观察束要么参数更小，要么是同参数 Bα；Bα 的预算内所有不同的已观察束参数严格更小。按构造它们都劣于实际选择，未观察束也排在实际选择之后。因此每个实际选择都是唯一最优。必须区分完整传递的二元关系存在与实值效用表示存在：无限情形中前者并不自动保证后者。</p>
+</section>
+<section id="oral"><h2>9. 口试重建：按证明所需数学工具组织</h2>
+<div class="tablewrap"><table><thead><tr><th>部分</th><th>要重建的论证</th></tr></thead><tbody>
+<tr><td>(a)</td><td>唯一选择 ⇒ 循环中出现严格真实偏好</td></tr><tr><td>(b)</td><td>同类 iff 同束；先 push 后 tilt；按类关系验证</td></tr><tr><td>(c)(i)</td><td>有限严格 slack + 连续性 ⇒ 唯一活跃仿射片局部保持</td></tr><tr><td>(c)(ii)</td><td>从有界递增导数构造 h；两种 ε 界；有限 min 的性质；强合理化</td></tr><tr><td>(d)</td><td>效用诱导完整传递偏好，闭合证明</td></tr><tr><td>(e)</td><td>严格显示排序；构造趋近序列；固定中间效用上界</td></tr><tr><td>(f)</td><td>水平集 → 严格递增变换 → 超梯度方向 → 两点系数不等式 → 区间细分矛盾</td></tr><tr><td>(g)</td><td>单调量排除循环；严格效用间隔与可数性矛盾；构造字典序式偏好</td></tr></tbody></table></div>
+<p>数学训练重点：有限多个条件的统一界；保持性质的函数扰动；超梯度全局支撑不等式；固定端点与任意数量的区间细分；由有理数稠密性和可数性排除实值表示。不要将“每个 k 的严格不等式”误读成“极限仍严格”，也不要将“偏好存在”误读成“实值效用存在”。</p>
+</section>
+<p class="source">资料定位：MGTECON 600 Problem Set 1, Problem 4；Kreps, Ch. 1–4，尤其 Problem 1.10；Session 2、4；Reny (2015), Econometrica 83, 175–192。此页为独立整理的个人复习讲解与证明推导，不是课程官方解答；原始材料留在私人课程资料库。</p>
+<nav class="nextprev"><a href="q3.html">← Q3 · Lagrange conditions</a><a href="../ps2/index.html">Problem Set 2 →</a></nav><footer>Microeconomics · Micro 1 · PS1</footer>
+</article></main></div></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q2 · Berge’s theorem | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps1" data-question="q2">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a><span>›</span><span>Q2</span></nav><article id="top">
+<div class="eyebrow">Micro 1 / Problem Set 1 / Question 2</div>
+<h1>Berge’s theorem and non-emptiness</h1>
+<p class="lede">追踪最大值定理中非空性假设的作用，并用开闭集论证说明何时一点非空推出处处非空。</p>
+<div class="meta"><span class="tag">Session 3</span><span class="tag">Correspondences</span><span class="tag">Berge</span></div>
+
+<div class="theorem"><strong>结论</strong><p>若只删除 Berge 定理的可行集非空性，而保留本题其余条件，则结论并不成立。但在连通参数空间上，一旦某个参数的可行集非空，就能推出所有参数的可行集非空。</p></div>
+<section id="setup"><h2>1. 定理的对象与条件</h2>
+<p>参数 \(\theta\in\Theta\subseteq\mathbb R^j\)，\(\Theta\) 凸；行动空间 \(X\subseteq\mathbb R^k\) 闭。可行集对应 \(A:\Theta\rightrightarrows X\)，目标 \(F:X\times\Theta\to\mathbb R\) 联合连续。定义值函数和最优解对应</p>
+<div class="eq">\[f(\theta)=\sup_{x\in A(\theta)}F(x,\theta),\qquad Z(\theta)=\{x\in A(\theta):F(x,\theta)=f(\theta)\}.\]</div>
+<p>允许 \(\sup\varnothing=-\infty\)。\(A\) 下半连续。另有辅助对应 \(B\)，用于将优化限制在更容易控制的子集上：</p>
+<div class="tablewrap"><table><thead><tr><th>条件</th><th>含义</th></tr></thead><tbody><tr><td>\(B(\theta)\subseteq A(\theta)\)</td><td>限制后的行动仍可行</td></tr><tr><td>\(Z(\theta)\subseteq B(\theta)\)</td><td>不能丢掉原问题的最优点</td></tr><tr><td>\(\sup_{B(\theta)}F=f(\theta)\)</td><td>不能降低原问题的上确界</td></tr><tr><td>\(B\) 上半连续且局部有界</td><td>限制参数附近的可行点，并保留收敛极限</td></tr></tbody></table></div>
+<p>课程使用 Appendix 4 的序列表述。下半连续性：若 \(\theta_n\to\theta\) 且 \(x\in A(\theta)\)，可从足够后面的 \(A(\theta_n)\) 中选点 \(x_n\to x\)。上半连续性在本题使用的意义下保证：若 \(\theta_n\to\theta\)、\(x_n\in B(\theta_n)\) 且 \(x_n\to x\in X\)，则 \(x\in B(\theta)\)。局部有界性保证参数在 \(\theta\) 附近时，所有 \(B(\theta')\) 中的点落在同一有界区域内。它不等于所有参数的可行集全局有界。</p>
+<p>正常的最大值定理还要求每个 \(A(\theta)\) 非空；本题专门去掉这一条件。预期结论是 \(Z(\theta)\ne\varnothing\)、\(f\) 实值连续、\(Z\) 上半连续且局部有界。</p>
+</section>
+<section id="a"><h2>2. (a) 两个约束问题具有同一最优解集合</h2>
+<p>固定任意 \(\theta\)，定义 \(Z_B(\theta)=\{x\in B(\theta):F(x,\theta)=\sup_{z\in B(\theta)}F(z,\theta)\}\)。要证明集合相等，分别证明包含关系。</p>
+<p>若 \(x\in Z(\theta)\)，由 \(Z\subseteq B\)，有 \(x\in B(\theta)\)；同时 \(F(x,\theta)=f(\theta)=\sup_BF\)，故 \(x\in Z_B(\theta)\)。反过来，若 \(x\in Z_B(\theta)\)，由 \(B\subseteq A\)，有 \(x\in A(\theta)\)，且 \(F(x,\theta)=\sup_BF=f(\theta)\)，故 \(x\in Z(\theta)\)。因此 \(Z_B(\theta)=Z(\theta)\)。</p>
+<p>这个证明只使用前三个集合/值函数条件，不使用连续性、局部有界性或凸性。空集也不构成例外：若 \(A(\theta)=\varnothing\)，则 \(B(\theta)=\varnothing\)，两个 argmax 集合都是空集。</p></section>
+<section id="b"><h2>3. (b) 删除非空性后的反例</h2>
+<p>取非空凸参数集 \(\Theta=[0,1]\)、闭行动空间 \(X=\mathbb R\)、\(F(x,\theta)=0\)，令所有参数处 \(A(\theta)=B(\theta)=\varnothing\)。目标连续；\(A\) 的下半连续性要求对 \(x\in A(\theta)\) 寻找逼近序列，但不存在这样的 \(x\)，所以条件空真；\(B\) 的图为空且闭，局部有界性也成立。包含关系和上确界等式全部成立。</p>
+<p>然而 \(Z(\theta)=\varnothing\)，且 \(f(\theta)=-\infty\)，不存在实值连续的值函数。最大值存在性定理需要非空紧集；空集本身虽是紧集，却不含任何能够达到最大值的点。</p>
+</section>
+<section id="c"><h2>4. (c) 一点非空为何推出处处非空？</h2>
+<p>假定至少存在一个参数使 \(A(\theta)\ne\varnothing\)。将问题改写为关于参数子集的命题：</p>
+<div class="eq">\[E:=\{\theta\in\Theta:A(\theta)\ne\varnothing\}.\]</div>
+<p>我们知道 \(E\ne\varnothing\)，目标是证明 \(E=\Theta\)。之所以引入 \(E\)，是因为各处可行集是否为空已经变成参数空间中的成员资格，而连通性能够排除非平凡的既开又闭子集。</p>
+<h3>第一步：\(E\) 在 \(\Theta\) 中相对开</h3>
+<p>固定 \(\theta\in E\)，选 \(x\in A(\theta)\)。对任意 \(\theta_n\to\theta\)，下半连续性提供足够后面的 \(x_n\in A(\theta_n)\)，因而这些 \(A(\theta_n)\) 非空，即 \(\theta_n\in E\)。如果 \(\theta\) 不是 \(E\) 的相对内点，就能对每个 \(n\) 在 \(\Theta\setminus E\) 中选择距离 \(\theta\) 不足 \(1/n\) 的参数，构造一条违反上述性质的序列。因此 \(E\) 开。</p>
+<h3>第二步：\(E\) 在 \(\Theta\) 中相对闭</h3>
+<p>设 \(\theta_n\in E\) 且 \(\theta_n\to\theta\in\Theta\)。我们想证明 \(A(\theta)\ne\varnothing\)。对每个 \(n\)，\(A(\theta_n)\ne\varnothing\)，且 \(F\) 实值，所以 \(f(\theta_n)&gt;-\infty\)。由于 \(B\) 的上确界也等于 \(f(\theta_n)\)，\(B(\theta_n)\) 不可能为空。选择 \(x_n\in B(\theta_n)\)。</p>
+<p>由 \(B\) 在 \(\theta\) 附近的局部有界性，序列尾部有界。Bolzano–Weierstrass 定理给出收敛子列 \(x_{n_k}\to x\)。由于 \(X\) 闭，极限 \(x\in X\)。而 \(\theta_{n_k}\to\theta\)，由 \(B\) 的上半连续性，\(x\in B(\theta)\subseteq A(\theta)\)。于是 \(\theta\in E\)。这证明 \(E\) 闭。</p>
+<div class="theorem"><strong>为什么必须用辅助对应 B？</strong><p>对 \(A\) 仅假设下半连续性，既不能保证任取的一列可行点有收敛子列，也不能保证极限仍可行。上确界相等先将非空性从 A 传给 B；B 的局部有界性与上半连续性负责将它传回极限处的 A。</p></div>
+<h3>第三步：利用连通性</h3>
+<p>凸集必连通。非空 \(E\) 既相对开又相对闭；若 \(E\ne\Theta\)，则 \(E\) 与 \(\Theta\setminus E\) 是将 \(\Theta\) 分割为两个非空互不相交相对开集的分割，与连通性矛盾。因此 \(E=\Theta\)。凸性只在此处使用，连通性本身就足够。</p>
+<figure><svg viewBox="0 0 680 182" class="plot" role="img" aria-label="连通参数区间与不连通参数空间的区别">
+<text x="40" y="22">连通参数区间</text><path d="M40 55H630" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/><text x="335" y="83" text-anchor="middle">E 非空且相对开闭，只能覆盖整个区间</text>
+<text x="40" y="122">不连通参数空间</text><path d="M40 149H290" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/><path d="M380 149H630" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/><text x="165" y="173" text-anchor="middle">E = [0,1]</text><text x="505" y="173" text-anchor="middle">补集 = [2,3]</text>
+</svg><figcaption>相对拓扑依赖参数空间本身。右下两个分量在各自的相对拓扑中都开且闭。</figcaption></figure>
+<p>若放弃连通性，取 \(\Theta=[0,1]\cup[2,3]\)，\(A=B=\{0\}\) 在第一分量，\(A=B=\varnothing\) 在第二分量，\(F\equiv0\)。所有其他条件保持，但只有第一分量非空。</p>
+</section>
+<section id="oral"><h2>5. 口试重建与依赖关系</h2>
+<p>(a) 双向包含关系；(b) 处处为空的对应；(c) 定义 E，分别用 A 的 LSC 证明开，用 sup 相等将非空性传给 B，再用局部有界、收敛子列、X 闭与 B 的 USC 证明闭，最后调用连通性。任何时候都应明确是在 \(\Theta\) 的相对拓扑中讨论开闭，而不是在整个 \(\mathbb R^j\) 中讨论。Q1 的标签函数证明与这里共享连通性工具。</p>
+<details><summary>进一步理解：紧性与存在性</summary><p>若 \(A(\theta)\ne\varnothing\)，上确界相等迫使 \(B(\theta)\ne\varnothing\)；上半连续性使其在 X 中闭，局部有界性使其有界。X 本身闭，因此 \(B(\theta)\) 是非空紧集，连续 \(F(\cdot,\theta)\) 可以在其上达到最大值。再由 (a) 转回原问题。</p></details>
+</section>
+<p class="source">资料定位：MGTECON 600 Problem Set 1, Problem 2；Kreps, Appendix 4、Ch. 3；Session 3。此页为独立整理的个人复习讲解与证明推导，不是课程官方解答；原始材料留在私人课程资料库。</p>
+<nav class="nextprev"><a href="q1.html">← Q1 · Continuous choice</a><a href="q3.html">Q3 · Lagrange conditions →</a></nav><footer>Microeconomics · Micro 1 · PS1</footer>
+</article></main></div></body></html>

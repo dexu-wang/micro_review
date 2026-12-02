@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q1 · Continuous choice | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps1" data-question="q1">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../../courses/micro-1/psets/ps1/index.html">Problem Set 1</a><span>›</span><span>Q1</span></nav><article id="top">
+<div class="eyebrow">Micro 1 / Problem Set 1 / Question 1</div>
+<h1>Continuous selection and antipodal pairs</h1>
+<p class="lede">在集合本身连续变化时，为什么无法在整个圆盘上的有限菜单中连续选择一个元素？</p>
+<div class="meta"><span class="tag">Session 1</span><span class="tag">Topology</span><span class="tag">Continuity</span></div>
+
+<div class="theorem"><strong>结论与证明结构</strong><p>对于圆盘的非空有限子集，不存在处处连续的单值选择规则。证明不需要效用函数：先让两个对径点连续旋转，再证明连续选择必须保持点的标签不变，而旋转半周会交换标签。区间上的最大值规则则是连续的。最后将选择规则的不可能性转化为连续效用函数必有某个对径平局。</p></div>
+<section id="setup"><h2>1. 对象与距离：选择规则的定义域不是消费束</h2>
+<p>设 \(X=\{x\in\mathbb R^2:\|x\|\le1\}\)，\(\mathcal F\) 是 \(X\) 的非空有限子集构成的集合。单值规则 \(c:\mathcal F\to X\) 满足 \(c(A)\in A\)；它与一般的集合值选择函数不同。要讨论 \(c\) 的连续性，首先需要定义两个菜单之间的距离，而不是只定义两点之间的距离。</p>
+<div class="eq">\[d_H(A,A')=\max\left\{\max_{a\in A}\min_{a'\in A'}\|a-a'\|,\ \max_{a'\in A'}\min_{a\in A}\|a-a'\|\right\}.\]</div>
+<p>第一项要求每个旧元素附近都存在新元素，第二项要求每个新元素附近都存在旧元素。两项同时成立，才保证集合彼此接近；不要求逐一匹配，也不要求两个有限集合基数相同。连续性是在这个 Hausdorff 度量下定义的：对每个 \(A\) 和每个 \(\epsilon&gt;0\)，存在 \(\delta&gt;0\)，使 \(d_H(A,A')&lt;\delta\) 蕴含 \(\|c(A)-c(A')\|&lt;\epsilon\)。</p>
+<p>考虑特殊的二元素菜单 \(A_\theta=\{a_\theta^1,a_\theta^2\}\)，其中 \(a_\theta^1=(\cos\theta,\sin\theta)\)、\(a_\theta^2=-a_\theta^1\)，\(\theta\in[0,\pi]\)。假设连续选择存在，交换初始标签后可设 \(c(A_0)=a_0^1\)。令 \(\hat c(\theta)=i\) 当 \(c(A_\theta)=a_\theta^i\)。注意 \(\hat c\) 是标签函数，而 \(c\) 返回实际向量。</p>
+<figure><svg viewBox="0 0 690 230" class="plot" role="img" aria-label="两个对径点在圆周旋转半圈并交换标签">
+<g class="axis"><circle cx="110" cy="107" r="75"/><circle cx="345" cy="107" r="75"/><circle cx="580" cy="107" r="75"/></g>
+<g class="linear"><path d="M35 107H185 M345 32V182 M505 107H655"/></g>
+<g fill="var(--blue)"><circle cx="185" cy="107" r="6"/><circle cx="345" cy="32" r="6"/><circle cx="505" cy="107" r="6"/></g>
+<g fill="var(--orange)"><circle cx="35" cy="107" r="6"/><circle cx="345" cy="182" r="6"/><circle cx="655" cy="107" r="6"/></g>
+<g class="bl"><text x="185" y="94" text-anchor="middle">1</text><text x="345" y="18" text-anchor="middle">1</text><text x="505" y="94" text-anchor="middle">1</text></g><g class="or"><text x="35" y="94" text-anchor="middle">2</text><text x="345" y="204" text-anchor="middle">2</text><text x="655" y="94" text-anchor="middle">2</text></g>
+<g text-anchor="middle"><text x="110" y="220">θ=0</text><text x="345" y="220">θ=π/2</text><text x="580" y="220">θ=π</text></g>
+</svg><figcaption>颜色标记沿路径追踪的两个点。起始与结束的无标签集合完全相同，但标签互换。</figcaption></figure>
+</section>
+<section id="a"><h2>2. (a) 参数路径在 Hausdorff 距离下连续</h2>
+<p>比较同一标签的两个点，利用三角恒等式：</p>
+<div class="eq">\[\|a_\theta^1-a_{\theta'}^1\|^2=2-2\cos(\theta-\theta')=4\sin^2((\theta-\theta')/2).\]</div>
+<p>所以 \(\|a_\theta^1-a_{\theta'}^1\|\le|\theta-\theta'|\)，由取负向量，同样适用于标签 2。每个菜单中的点都可以用另一个菜单中的同标签点作为最近距离的一个候选，故两个方向的最大最小距离都不超过 \(|\theta-\theta'|\)，即 \(d_H(A_\theta,A_{\theta'})\le|\theta-\theta'|\)。这里只需要上界，并不要求同标签点一定是最近点。</p></section>
+<section id="b"><h2>3. (b) 连续选择迫使标签局部不变</h2>
+<p>固定 \(\theta\)，令 \(i=\hat c(\theta)\)，\(j\) 是另一标签。连续性取 \(\epsilon=1\)，得到 \(\delta&gt;0\)，当集合距离小于 \(\delta\) 时，所选点离原选点不足 1。取 \(\eta=\min\{1,\delta\}\)。若 \(|\theta'-\theta|&lt;\eta\)，由 (a) 得</p>
+<div class="eq">\[\|c(A_{\theta'})-a_\theta^i\|&lt;1.\]</div>
+<p>另一方面，另一标签的新点与原选点的距离至少为</p>
+<div class="eq">\[\begin{aligned}
+\|a_{\theta'}^j-a_\theta^i\|
+&amp;=\|a_{\theta'}^i+a_\theta^i\|\\
+&amp;\ge 2\|a_\theta^i\|-\|a_{\theta'}^i-a_\theta^i\|\\
+&amp;\ge2-|\theta'-\theta|&gt;1.
+\end{aligned}\]</div>
+<p>于是不能选择标签 \(j\)，只能选择标签 \(i\)。这证明 \(\hat c\) 局部常值。取 1 的原因是两个对径点距离为 2；只要允许的移动小于分离距离的一半，原来选中的点与另一点就不会被混淆。</p>
+</section>
+<section id="cd"><h2>4. (c)–(d) 标签交换与连通性矛盾</h2>
+<p>\(A_\pi=A_0\) 是集合相等，所以单值函数必须返回相同的实际点：\(c(A_\pi)=c(A_0)=a_0^1=a_\pi^2\)。故 \(\hat c(0)=1,\hat c(\pi)=2\)。</p>
+<p>局部常值蕴含 \(\hat c:[0,\pi]\to\mathbb R\) 连续：在每个点附近函数的变化为零。中间值定理要求它取到 1 和 2 之间的每个值，尤其是 \(3/2\)，但它的值域只有 \(\{1,2\}\)。矛盾。</p>
+<details><summary>连通性的等价说法</summary><p>令 \(E=\{\theta:\hat c(\theta)=1\}\)。局部常值使 \(E\) 和其补集都相对开，因此 \(E\) 既开又闭。区间连通，非空的既开又闭子集只能是整个区间；但 \(\pi\notin E\)。这个证明与 Q2(c) 的 clopen argument 属于同一种方法。</p></details>
+</section>
+<section id="e"><h2>5. (e) 为什么区间上可以连续选择？</h2>
+<p>改为 \(X=[0,1]\)，定义 \(c(A)=\max A\)。记 \(m=\max A\)、\(m'=\max A'\)、\(r=d_H(A,A')\)。由 Hausdorff 距离，\(A'\) 中存在一点 \(a'\) 满足 \(|m-a'|\le r\)，所以 \(m'\ge a'\ge m-r\)。对换两个集合得到 \(m\ge m'-r\)，因此 \(|m-m'|\le r\)。最大值规则是 1-Lipschitz 的，当然连续。</p>
+<p>圆盘反例依赖两个不同点沿连续路径交换位置而不碰撞；在实线上，两点如果持续保持不同，就不能从左侧越到右侧而不经过相等的时刻。缺失的是 (c) 的标签交换，而不是距离估计或中间值定理。</p>
+</section>
+<section id="f"><h2>6. (f) 连续效用为什么无法排除所有平局？</h2>
+<h3>(i) 直接使用中间值定理</h3>
+<p>给定连续 \(u:X\to\mathbb R\)，令 \(g(\theta)=u(a_\theta^1)-u(a_\theta^2)\)。这是连续实函数，且 \(g(\pi)=-g(0)\)。若 \(g(0)=0\)，已经找到平局；否则两端符号相反，由中间值定理存在 \(\theta^*\) 使 \(g(\theta^*)=0\)。这个两元素菜单的两个元素都最大化效用。</p>
+<h3>(ii) 从唯一最优性推出选择连续，再利用前面的不可能性</h3>
+<p>只考虑所有对径菜单组成的子空间 \(\mathcal P\)。反设每个菜单的效用最大值唯一，令 \(c(A)\) 是其唯一最优点。固定 \(A=\{a^*,b\}\)，其中 \(a^*=c(A)\)，效用差 \(\Delta=u(a^*)-u(b)&gt;0\)。给定 \(\epsilon&gt;0\)，由紧圆盘上的连续函数一致连续，存在 \(\rho&gt;0\)，点间距离小于 \(\rho\) 时效用变化不足 \(\Delta/3\)。取 \(\delta=\min\{\rho,\epsilon,1\}\)。</p>
+<p>若 \(d_H(A,A')&lt;\delta\)，新菜单中有一个 \(a'\) 距 \(a^*\) 不足 \(\delta\)，故 \(u(a')&gt;u(a^*)-\Delta/3\)。如果新最优点 \(c(A')\) 距 \(a^*\) 不小于 \(\delta\)，Hausdorff 距离保证它距 \(b\) 不足 \(\delta\)，故</p>
+<div class="eq">\[u(c(A'))&lt;u(b)+\Delta/3=u(a^*)-2\Delta/3&lt;u(a').\]</div>
+<p>这违反最优化，所以 \(\|c(A')-a^*\|&lt;\delta\le\epsilon\)。由于原菜单任意，选择规则在 \(\mathcal P\) 上连续，而 (a)–(d) 只用到这条路径上的菜单，已经排除了这样的规则。故必有平局。</p>
+</section>
+<section id="oral"><h2>7. 口试重建与数学工具</h2>
+<p>先定义菜单空间与 Hausdorff 距离，再证明路径 Lipschitz、标签局部常值、半周后标签交换，最后用 IVT 或连通性。区间上的最大值证明必须分别利用 Hausdorff 距离的两个方向。(f)(ii) 的关键是固定正效用差：连续性保证扰动不能消除这个差距。这是最大值定理单值情形的一个具体证明。</p>
+<details><summary>常见错误</summary><p>不能把集合 \(A_\theta\) 当成带有固定标签的有序对；否则 \(A_0=A_\pi\) 将不成立。不能从连续效用直接推出最大值选择唯一。也不能仅证明 \(a^*\) 附近存在可行点，就断言该点是最优；必须通过正效用差排除另一分支。</p></details>
+</section>
+<p class="source">资料定位：MGTECON 600 Problem Set 1, Problem 1；Kreps, Ch. 1、Appendix 4；Session 1。此页为独立整理的个人复习讲解与证明推导，不是课程官方解答；原始材料留在私人课程资料库。</p>
+<nav class="nextprev"><a href="index.html">← Problem Set 1 目录</a><a href="q2.html">Q2 · Berge’s theorem →</a></nav><footer>Microeconomics · Micro 1 · PS1</footer>
+</article></main></div></body></html>

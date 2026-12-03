@@ -8,81 +8,6 @@ window.MICRO_CATALOG = {
       "path": "courses/micro-1/index.html",
       "groups": [
         {
-          "id": "ps1",
-          "title": "Problem Set 1",
-          "description": "Choice, preference, consumer theory",
-          "questions": [
-            {
-              "id": "q1",
-              "title": "Q1 · Continuous choice",
-              "description": "Hausdorff 距离、局部常值、连通性与唯一最优选择",
-              "path": "courses/micro-1/psets/ps1/q1.html"
-            },
-            {
-              "id": "q2",
-              "title": "Q2 · Berge’s theorem",
-              "description": "空集、对应的半连续性、局部有界性与连通性",
-              "path": "courses/micro-1/psets/ps1/q2.html"
-            },
-            {
-              "id": "q3",
-              "title": "Q3 · Lagrange conditions",
-              "description": "可行改善方向、择一定理、边界条件与约束资格",
-              "path": "courses/micro-1/psets/ps1/q3.html"
-            },
-            {
-              "id": "q4",
-              "title": "Q4 · Revealed preference",
-              "description": "严格 Afriat、无限观察、超梯度与实值表示的不可能性",
-              "path": "courses/micro-1/psets/ps1/q4.html"
-            }
-          ],
-          "path": "courses/micro-1/psets/ps1/index.html"
-        },
-        {
-          "id": "ps2",
-          "title": "Problem Set 2",
-          "description": "Choice under uncertainty, dynamic choice and social choice",
-          "path": "courses/micro-1/psets/ps2/index.html",
-          "questions": [
-            {
-              "id": "q1",
-              "title": "Q1 · Resolution of uncertainty",
-              "description": "PORU、NCI 与确定性等价",
-              "path": "courses/micro-1/psets/ps2/q1.html"
-            },
-            {
-              "id": "q2",
-              "title": "Q2 · A modest gamble",
-              "description": "固定步长的函数方程、大额风险与 CARA",
-              "path": "courses/micro-1/psets/ps2/q2.html"
-            },
-            {
-              "id": "q3",
-              "title": "Q3 · Capital accumulation",
-              "status": "待复习"
-            },
-            {
-              "id": "q4",
-              "title": "Q4 · Risk sharing",
-              "description": "帕累托效率、正权重、CARA 风险分担、集体 CE、信念差异与保险检验",
-              "path": "courses/micro-1/psets/ps2/q4.html"
-            },
-            {
-              "id": "q5",
-              "title": "Q5 · Dynamic programming",
-              "status": "待复习"
-            }
-          ]
-        },
-        {
-          "id": "ps3",
-          "title": "Problem Set 3",
-          "description": "Firm, demand and equilibrium",
-          "status": "待迁移",
-          "questions": []
-        },
-        {
           "id": "lectures",
           "title": "Lecture notes",
           "description": "逐讲增强版讲义：原讲义主线、教材补充、证明与交互实验",
@@ -95,6 +20,89 @@ window.MICRO_CATALOG = {
             }
           ],
           "path": "courses/micro-1/lectures/index.html"
+        },
+        {
+          "id": "psets",
+          "title": "Problem Sets",
+          "description": "按作业组织的逐题讲解、证明与口试复习",
+          "path": "courses/micro-1/psets/index.html",
+          "groups": [
+            {
+              "id": "ps1",
+              "title": "Problem Set 1",
+              "description": "Choice, preference, consumer theory",
+              "questions": [
+                {
+                  "id": "q1",
+                  "title": "Q1 · Continuous choice",
+                  "description": "Hausdorff 距离、局部常值、连通性与唯一最优选择",
+                  "path": "courses/micro-1/psets/ps1/q1.html"
+                },
+                {
+                  "id": "q2",
+                  "title": "Q2 · Berge’s theorem",
+                  "description": "空集、对应的半连续性、局部有界性与连通性",
+                  "path": "courses/micro-1/psets/ps1/q2.html"
+                },
+                {
+                  "id": "q3",
+                  "title": "Q3 · Lagrange conditions",
+                  "description": "可行改善方向、择一定理、边界条件与约束资格",
+                  "path": "courses/micro-1/psets/ps1/q3.html"
+                },
+                {
+                  "id": "q4",
+                  "title": "Q4 · Revealed preference",
+                  "description": "严格 Afriat、无限观察、超梯度与实值表示的不可能性",
+                  "path": "courses/micro-1/psets/ps1/q4.html"
+                }
+              ],
+              "path": "courses/micro-1/psets/ps1/index.html"
+            },
+            {
+              "id": "ps2",
+              "title": "Problem Set 2",
+              "description": "Choice under uncertainty, dynamic choice and social choice",
+              "path": "courses/micro-1/psets/ps2/index.html",
+              "questions": [
+                {
+                  "id": "q1",
+                  "title": "Q1 · Resolution of uncertainty",
+                  "description": "PORU、NCI 与确定性等价",
+                  "path": "courses/micro-1/psets/ps2/q1.html"
+                },
+                {
+                  "id": "q2",
+                  "title": "Q2 · A modest gamble",
+                  "description": "固定步长的函数方程、大额风险与 CARA",
+                  "path": "courses/micro-1/psets/ps2/q2.html"
+                },
+                {
+                  "id": "q3",
+                  "title": "Q3 · Capital accumulation",
+                  "status": "待复习"
+                },
+                {
+                  "id": "q4",
+                  "title": "Q4 · Risk sharing",
+                  "description": "帕累托效率、正权重、CARA 风险分担、集体 CE、信念差异与保险检验",
+                  "path": "courses/micro-1/psets/ps2/q4.html"
+                },
+                {
+                  "id": "q5",
+                  "title": "Q5 · Dynamic programming",
+                  "status": "待复习"
+                }
+              ]
+            },
+            {
+              "id": "ps3",
+              "title": "Problem Set 3",
+              "description": "Firm, demand and equilibrium",
+              "status": "待迁移",
+              "questions": []
+            }
+          ]
         },
         {
           "id": "tools",

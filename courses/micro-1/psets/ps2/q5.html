@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q5 · Dynamic programming | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps2" data-question="q5">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../index.html">Problem Sets</a><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../index.html">Problem Sets</a><span>›</span><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a><span>›</span><span>Q5</span></nav><article id="top">
+
+<div class="eyebrow">Micro 1 / Problem Set 2 / Question 5</div>
+<h1>When a one-period certificate is not enough</h1>
+<p class="lede">Conserving 与 unimprovability 为什么不足以保证无限期最优性？从反例的设计、最差与最好延续，到单侧收益界和折现如何控制末端价值。</p>
+<div class="meta"><span class="tag">Session 8</span><span class="tag">Conserving</span><span class="tag">Unimprovability</span><span class="tag">Transience</span></div>
+<div class="theorem"><strong>核心结论</strong><p>不折现时，即使每期收益与总效用均有界，两种单期检验也可能失败。折现且即时收益统一有上界时，conserving 足以保证最优；折现且即时收益统一有下界时，unimprovability 足以保证最优。将单次支付按 \(\delta^{-t}\) 缩放，可以恢复原反例而仍然保持总效用有界。</p></div>
+<section id="setup"><h2>1. 题目设定与前置知识</h2>
+<p>日期 \(t=0,1,2,\ldots\)，每期行动 \(a_t\in\{0,1\}\)，没有不确定性。\(h_t=(a_0,\ldots,a_{t-1})\) 表示第 \(t\) 期行动之前的历史，\(h=(a_0,a_1,\ldots)\) 表示完整路径。策略 \(\sigma\) 为每一个历史规定行动 \(\sigma(h_t)\)。即时收益为 \(\rho_t(h_t,a_t)\)，完整路径价值为</p>
+<div class="eq">\[u(h)=\sum_{t\ge0}\delta^t\rho_t(h_t,a_t),\qquad\delta\in(0,1].\]</div>
+<p>从任意历史 \(h_t\) 开始执行策略 \(\sigma\)，得到未来路径。它的<strong>延续价值</strong>不包括已经发生的收益，且以第 \(t\) 期为折现基准：</p>
+<div class="eq">\[v_t^\sigma(h_t):=\sum_{s=t}^{\infty}\delta^{s-t}\rho_s(h_s,a_s),\quad a_s=\sigma(h_s),\qquad v_t^*(h_t):=\sup_\sigma v_t^\sigma(h_t).\]</div>
+<p>记 \((h_t,a)\) 为将行动 \(a\) 接在历史 \(h_t\) 后形成的下一期历史；沿实际路径，\(h_{t+1}=(h_t,a_t)\)。注意 \(u(h)\) 从日期 0 衡量完整路径，而 \(v_t^\sigma(h_t)\) 从日期 \(t\) 衡量尚未发生的收益。这个折现基准的区别将在 (c) 中发挥作用。</p>
+<h3>1.1 两种单期检验比较的对象不同</h3>
+<div class="eq">\[\begin{aligned}
+\text{Conserving:}\quad v_t^*(h_t)&amp;=\rho_t(h_t,\hat\sigma(h_t))+\delta v_{t+1}^*(h_t,\hat\sigma(h_t)),\\
+\text{Unimprovable:}\quad v_t^{\hat\sigma}(h_t)&amp;\ge \rho_t(h_t,a)+\delta v_{t+1}^{\hat\sigma}(h_t,a),\qquad\forall a\in\{0,1\}.
+\end{aligned}\]</div>
+<p>上述条件必须对<strong>每一个历史</strong>成立，而不只是策略从初始历史出发实际经过的历史。Optimality 要求 \(v_t^{\hat\sigma}(h_t)=v_t^*(h_t)\) 对所有历史成立。</p>
+<table><thead><tr><th></th><th>Conserving</th><th>Unimprovable</th></tr></thead><tbody>
+<tr><td>延续价值</td><td>最优延续价值 \(v^*\)</td><td>候选策略自身的真实价值 \(v^{\hat\sigma}\)</td></tr>
+<tr><td>检验内容</td><td>今天遵循候选策略，是否仍保留全部最优价值</td><td>仅改变今天、明天恢复候选策略，是否有利</td></tr>
+<tr><td>可能的失败机制</td><td>永远可以兑现收益，但永远没有兑现</td><td>任何有限期偏离都不改善，永久偏离却能改善</td></tr>
+<tr><td>Session 8 Theorem 1 的条件</td><td>候选策略 upper transient；整个问题 upper convergent 是充分条件</td><td>足够好的竞争策略 lower transient；整个问题 lower convergent 是充分条件</td></tr>
+</tbody></table>
+<h3>1.2 Convergence 与 transience</h3>
+<p>固定一条完整路径 \(h\)，只保留其截至日期 \(t\) 之前的行动历史。所有与此历史相容的完整路径中，最好、最差的总效用分别为</p>
+<div class="eq">\[\bar u_t(h):=\sup_{h':\,h'_t=h_t}u(h'),\qquad \underline u_t(h):=\inf_{h':\,h'_t=h_t}u(h').\]</div>
+<p>随 \(t\) 增大，相容路径集合不断缩小，因此 \(\bar u_t(h)\) 单调不增、\(\underline u_t(h)\) 单调不减，而且 \(\underline u_t(h)\le u(h)\le\bar u_t(h)\)。但集合不断缩小并不自动保证两端逼近真实效用。Upper convergence 要求每条路径的上端逼近 \(u(h)\)；lower convergence 要求每条路径的下端逼近 \(u(h)\)。在本题的有界总效用反例中，upper/lower transience 则要求相应极限对某个策略从每一个历史出发产生的完整路径成立，所需单侧效用界已自动满足。</p>
+<p class="note">本题的两个反例将沿用参考答案的行动编号：候选策略在 (a) 和 (b) 中都是 always 0。(a) 的奖励由第一次 1 触发；(b) 的损失由第一次 0 触发。</p>
+</section>
+<section id="a"><h2>2. (a) Conserving 但不 optimal</h2>
+<h3>2.1 如何构造反例？</h3>
+<p>要让 conserving 与最优性分离，必须让每期选择保留最优机会，但整条路径并没有实现它。不折现时，推迟一次收益不降低其价值，因此可以设计一个永远有机会领取、却可能永远不领取的奖励。为满足总效用不超过 1 的限制，将奖励设为一次性支付。按照参考答案，行动 1 触发领奖，行动 0 表示等待。</p>
+<div class="eq">\[
+\rho_t(h_t,a_t)=
+\begin{cases}
+1,&amp;a_t=1,\ h_t\text{ 不包含 }1,\\
+0,&amp;\text{其他情况}.
+\end{cases}
+\qquad
+u(h)=
+\begin{cases}
+1,&amp;h\text{ 包含 }1,\\
+0,&amp;\text{否则}.
+\end{cases}
+\]</div>
+<p>这保证每期收益属于 \(\{0,1\}\)，每条路径至多领取一次奖励，且 \(0\le u(h)\le1\)。取候选策略 \(\hat\sigma(h_t)=0\) 对所有历史成立。</p>
+<h3>2.2 验证 conserving 与非最优性</h3>
+<p>Conserving 必须使用最优延续价值 \(v_t^*(h_t)\)，不能仅计算 always 0 自己的价值。因为奖励是否仍可获得完全取决于过去是否出现过 1，所以按这个性质划分所有历史：</p>
+<div class="eq">\[
+v_t^*(h_t)=
+\begin{cases}
+1,&amp;h_t\text{ 不包含 }1,\\
+0,&amp;h_t\text{ 包含 }1.
+\end{cases}
+\]</div>
+<p>在没有 1 的历史中，现在领取或以后领取都能获得 1；在已有 1 的历史中，奖励已经计入过去，未来价值为 0。执行候选策略的行动 0，不会改变奖励是否已经领取的状态。因此在前一类历史中，</p>
+<div class="eq">\[\rho_t(h_t,0)+v_{t+1}^*(h_t,0)=0+1=1=v_t^*(h_t).\]</div>
+<p>后一类历史中，两边均为 0。于是每一个历史都满足 conserving。然而从空历史 \(h_0\) 开始，always 0 的实际路径永远没有 1，故 \(v_0^{\hat\sigma}(h_0)=0&lt;1=v_0^*(h_0)\)。每一次等待都不损害未来的机会，但永远等待最终什么也得不到。</p>
+<h3>2.3 哪个极限条件失效？问题是否 lower convergent？</h3>
+<p>对于任意 \(h,t\)，最好延续总是能够实现 1：若已经领取，过去收益已经为 1；若尚未领取，未来还可以选择 1。故 \(\bar u_t(h)=1\) 对所有路径与日期成立。</p>
+<div class="eq">\[\bar u_t(h)=1,\qquad h=(0,0,\ldots)\text{ 时 }u(h)=0.\]</div>
+<p>沿候选策略从空历史出发的路径，上端始终与真实效用相差 1，故候选策略不是 upper transient，问题不是 upper convergent。注意这是<strong>候选策略自身的路径</strong>导致 Theorem 1(a) 的条件失效。</p>
+<p>最差延续则不同：如果奖励已领取，总效用无法再下降；如果尚未领取，可以一直不领取。因此</p>
+<div class="eq">\[
+\underline u_t(h)=
+\begin{cases}
+1,&amp;h_t\text{ 包含 }1,\\
+0,&amp;\text{否则}.
+\end{cases}
+\]</div>
+<p>最终领取的路径，其下端从领取后的日期起为 1；永不领取的路径，其下端恒为 0。两类都收敛到各自的 \(u(h)\)，所以问题 lower convergent。候选策略并非 unimprovable：在尚未领取时，仅今天改为 1、以后恢复 always 0，就能将收益由 0 提高为 1。本题的每个 unimprovable strategy 都是最优的（Theorem 1(b)）。</p>
+<figure>
+<svg class="plot" viewBox="0 0 640 220" role="img" aria-label="候选策略永远等待，最好的可能总效用为一，实际总效用和最差延续均为零">
+<path class="axis" d="M55 18V175H600"/><path d="M55 42H580" stroke="var(--blue)" stroke-width="3"/><path d="M55 175H580" stroke="var(--orange)" stroke-width="3"/>
+<g text-anchor="end"><text x="47" y="46">1</text><text x="47" y="179">0</text></g>
+<text x="570" y="32" class="bl" text-anchor="end">最好延续 ūₜ(h) = 1</text><text x="570" y="163" class="or" text-anchor="end">实际效用 u(h) = 最差延续 = 0</text>
+<path d="M320 52V165M315 59L320 52 325 59M315 158L320 165 325 158" stroke="currentColor" fill="none"/><text x="335" y="111">差额不消失</text><text x="590" y="197">t</text>
+</svg><figcaption>沿永远等待的路径，已经确定的历史可以任意长，但仍无法排除未来领取奖励的可能性。</figcaption></figure>
+</section>
+<section id="b"><h2>3. (b) Unimprovable 但不 optimal</h2>
+<h3>3.1 如何构造反例？</h3>
+<p>Unimprovability 检查的是仅偏离一期再恢复候选策略的效用。为了让这种检验失灵，需要一个只有永久改变行为才能避免的损失：有限期改变只会推迟损失，不会消除损失。不折现时，推迟损失没有收益。参考答案保持候选策略为 always 0，因此规定<strong>第一次选择 0 时支付一次惩罚</strong>，而行动 1 可以将惩罚推迟。</p>
+<div class="eq">\[
+\rho_t(h_t,a_t)=
+\begin{cases}
+-1,&amp;a_t=0,\ h_t\text{ 不包含 }0,\\
+0,&amp;\text{其他情况}.
+\end{cases}
+\qquad
+u(h)=
+\begin{cases}
+-1,&amp;h\text{ 包含 }0,\\
+0,&amp;\text{否则}.
+\end{cases}
+\]</div>
+<p>即时收益属于 \(\{-1,0\}\)，损失只发生一次，故 \(-1\le u(h)\le0\)。</p>
+<h3>3.2 验证 unimprovability 与非最优性</h3>
+<p>这里所需的价值函数是 always 0 的实际延续价值。若尚未出现 0，它下一步立即触发损失；若已经出现 0，之后再无损失：</p>
+<div class="eq">\[
+v_t^{\hat\sigma}(h_t)=
+\begin{cases}
+-1,&amp;h_t\text{ 不包含 }0,\\
+0,&amp;h_t\text{ 包含 }0.
+\end{cases}
+\]</div>
+<p>对于没有 0 的历史，逐一比较两种当期行动（均假设下一期起恢复 always 0）：</p>
+<div class="eq">\[
+\begin{aligned}
+a=0:&amp;\quad -1+v_{t+1}^{\hat\sigma}(h_t,0)=-1+0=-1,\\
+a=1:&amp;\quad 0+v_{t+1}^{\hat\sigma}(h_t,1)=0+(-1)=-1.
+\end{aligned}
+\]</div>
+<p>两种行动的价值均等于候选策略的价值 \(-1\)。对于已有 0 的历史，一切未来收益为 0，同样不存在有利偏离。故 always 0 在所有历史下都是 unimprovable。但从空历史出发它获得 \(-1\)，而 always 1 永远不触发损失，获得最优值 0。</p>
+<figure>
+<table><thead><tr><th>完整行为</th><th>\(a_0\)</th><th>\(a_1\)</th><th>\(a_2\)</th><th>后续</th><th>总效用</th></tr></thead><tbody>
+<tr><td>候选策略</td><td>0（−1）</td><td>0</td><td>0</td><td>全部 0</td><td>−1</td></tr>
+<tr><td>单期偏离</td><td>1</td><td>0（−1）</td><td>0</td><td>全部 0</td><td>−1</td></tr>
+<tr><td>永久偏离</td><td>1</td><td>1</td><td>1</td><td>全部 1</td><td>0</td></tr>
+</tbody></table><figcaption>括号标出第一次 0 的即时惩罚；任何有限期推迟后只要恢复候选策略，惩罚终究会发生。</figcaption></figure>
+<h3>3.3 为什么 lower convergence 失败？</h3>
+<p>任意有限历史下都可以使完整路径总效用为 \(-1\)：要么过去已经发生惩罚，要么未来选择 0。因此 \(\underline u_t(h)=-1\) 对任意 \(h,t\) 成立。但 always 1 的路径总效用为 0，故问题不是 lower convergent。</p>
+<p>反之，该问题是 upper convergent。若历史中已经出现 0，则最好延续也只能给完整路径总效用 \(-1\)；若历史中还没有 0，则可以永远选择 1、取得 0。故 \(\bar u_t(h)=-1\) 或 0，视历史是否包含 0 而定，并收敛到每条路径的 \(u(h)\)。因此 conserving 在本题中足以保证最优性：没有 0 的历史下 \(v_t^*=0\)，选择 0 的即时损失为 −1，破坏了 conserving 等式；conserving 策略必须选择 1，已出现 0 的历史中则没有额外限制。</p>
+<h3>3.4 哪些策略 lower transient？为什么候选策略自己满足也没用？</h3>
+<p>本题的最差延续恒为 \(-1\)，所以一条路径满足下端极限条件，当且仅当其总效用也是 \(-1\)。但是 lower transience 是对策略从<strong>每一个历史</strong>出发产生的路径的要求。若历史中尚无 0，该策略必须最终在某个有限日期选择 0；若历史已含 0，路径总效用已经是 −1，不再有额外限制。这正是参考答案对全部 lower-transient 策略的刻画。</p>
+<p>候选策略 always 0 自己就是 lower transient。每个 lower-transient 策略从没有 0 的历史出发的未来价值都是 \(-1\)，从已含 0 的历史出发的未来价值都是 0；因此候选策略与每个这样的策略在每一个历史的延续价值都相等，符合 Theorem 1(b) 的比较结论。</p>
+<div class="eq">\[
+\sup_{\sigma\text{ lower transient}}v_t^\sigma(h_t)=-1
+&lt;0=v_t^*(h_t),\quad h_t\text{ 不包含 }0.
+\]</div>
+<p>真正失败的是能够用 lower-transient 策略逼近最优价值的条件：最优策略在所有尚未触发损失的历史必须选择 1，因而无法满足 lower transience。Theorem 1(b) 没有要求候选策略本身 lower transient，而是限制了可以用来进行比较的竞争策略。这个方向上的不对称是 (a)、(b) 最值得区分的地方。</p>
+</section>
+<section id="ci"><h2>4. (c)(i) 折现与单侧收益界如何保证最优性？</h2>
+<p>现在 \(\delta\in(0,1)\)，\(\bar r\ge0\) 有限。参考答案先证明级数存在及延续价值的单侧界，再固定任意历史 \(h_t\)，而不是只证明初始历史的最优性。下面始终保留原答案的记号：\(t\) 是固定出发日期，\(s\) 是未来日期索引，\(k\) 是从日期 \(t\) 起考察的期数，因此 \(h_{t+k}\) 是前 \(k\) 个行动执行完毕后的历史。</p>
+<h3>4.1 Conserving：先建立价值上界</h3>
+<p>假设所有即时收益 \(\rho_s(h_s,a_s)\le\bar r\)。因为每项折现收益的正部 \(\max\{\delta^{s-t}\rho_s,0\}\le\bar r\delta^{s-t}\)，全部正项的和有限；负项的绝对值之和可能有限，也可能无限大。因此每条延续路径的效用存在于 \([-\infty,\infty)\)，不会有正负两部分都发散所导致的未定义问题。每条路径价值最多是 \(\bar r/(1-\delta)\)，对所有策略取上确界后仍有</p>
+<div class="eq">\[v_t^*(h_t)\le\frac{\bar r}{1-\delta}\qquad\forall h_t.\tag{1}\]</div>
+<p>固定任意历史 \(h_t\)。若 \(v_t^*(h_t)=-\infty\)，根据上确界的定义，所有策略价值都是 \(-\infty\)，最优性自动成立。否则最优价值有限；从 \(h_t\) 开始沿候选 conserving 策略 \(\hat\sigma\) 生成路径，记 \(a_s=\hat\sigma(h_s)\)。由于即时收益有限，且每一步 conserving 等式都保持价值，所以沿这条路径的后续最优价值也都有限。</p>
+<h3>4.2 Conserving：为什么要连续应用等式 \(k\) 次？</h3>
+<p>要证明 \(v_t^*(h_t)\le v_t^{\hat\sigma}(h_t)\)。左侧是最优价值，右侧是候选策略实际获得的无限期收益。单期 conserving 等式只能把最优价值分为当前的实际收益与下一期的最优价值，并没有把未来的最优机会兑现为候选策略的实际收益。因此需要让已兑现的实际收益越来越长，同时把尚未兑现的最优价值集中到一个可以控制的项上。</p>
+<p>具体地，在日期 \(t\) 和 \(t+1\) 处分别应用 conserving：</p>
+<div class="eq">\[
+\begin{aligned}
+v_t^*(h_t)&amp;=\rho_t(h_t,a_t)+\delta v_{t+1}^*(h_{t+1}),\\
+v_{t+1}^*(h_{t+1})&amp;=\rho_{t+1}(h_{t+1},a_{t+1})+\delta v_{t+2}^*(h_{t+2}).
+\end{aligned}
+\]</div>
+<p>用第二个等式替换第一个等式中的 \(v_{t+1}^*\)，可以将日期 \(t+1\) 的真实收益也纳入比较。这说明每沿候选策略多走一步，最优价值就被进一步拆为一项真实收益和一项更远的最优延续价值。或者等价地，将每个日期 \(s\) 的等式乘上 \(\delta^{s-t}\)，将其换算成同一日期 \(t\) 的价值单位，然后加总；相邻等式中的延续价值一正一负抵消。参考答案一般形式为</p>
+<div class="eq">\[
+v_t^*(h_t)=
+\underbrace{\sum_{s=t}^{t+k-1}\delta^{s-t}\rho_s(h_s,a_s)}_{\text{沿 }\hat\sigma\text{ 已经获得的前 }k\text{ 期收益}}
++\underbrace{\delta^kv_{t+k}^*(h_{t+k})}_{\text{尚未兑现的最优机会，换算为日期 }t\text{ 的价值}}.
+\tag{2}
+\]</div>
+<p>这不是一个新的最优性假设，而是 conserving 在连续 \(k\) 期上的累积含义。它把待证明的两个不同对象（最优价值与实际无限期收益）联系了起来。尚未兑现的价值可能正也可能负；我们需要排除的是它让最优价值持续高于候选策略实际收益的情形。因此只需给末端项一个趋零的上界，不必先证明它本身收敛到零。</p>
+<p>利用式 (1)，</p>
+<div class="eq">\[
+v_t^*(h_t)\le
+\sum_{s=t}^{t+k-1}\delta^{s-t}\rho_s(h_s,a_s)
++\delta^k\frac{\bar r}{1-\delta}.
+\]</div>
+<p>让 \(k\to\infty\)，第一项按候选策略真实价值的定义趋于 \(v_t^{\hat\sigma}(h_t)\)，第二项因 \(0&lt;\delta&lt;1\) 趋于零。于是 \(v_t^*(h_t)\le v_t^{\hat\sigma}(h_t)\)。反向不等式来自 \(v_t^*\) 的定义，所以相等。由于初始固定的历史 \(h_t\) 任意，\(\hat\sigma\) 最优。</p>
+<h3>4.3 Unimprovable：先建立价值下界</h3>
+<p>假设每期收益 \(\rho_s(h_s,a_s)\ge-\bar r\)。与上一部分相反，折现收益的负部 \(\max\{-\delta^{s-t}\rho_s,0\}\le\bar r\delta^{s-t}\) 可求和，所以每条延续路径价值存在于 \((-\infty,\infty]\)。任何策略的价值都不小于 \(-\bar r/(1-\delta)\)，尤其</p>
+<div class="eq">\[v_t^{\hat\sigma}(h_t)\ge-\frac{\bar r}{1-\delta}\qquad\forall h_t.\tag{3}\]</div>
+<p>固定任意历史 \(h_t\) 和任意竞争策略 \(\sigma\)。若候选策略在此处的价值为 \(+\infty\)，就已经最优。否则该价值有限。令 \(h\) 为竞争策略从这个历史出发产生的路径，故 \(a_s=\sigma(h_s)\)，而不是 \(\hat\sigma(h_s)\)。这一区别不能被相同的历史记号掩盖：我们现在要证明候选策略不劣于竞争策略，必须在竞争策略访问的历史上应用条件。</p>
+<h3>4.4 Unimprovable：从单期偏离到有限期偏离，再到无限期偏离</h3>
+<p>Unimprovability 给出 \(v_s^{\hat\sigma}(h_s)\ge\rho_s(h_s,a_s)+\delta v_{s+1}^{\hat\sigma}(h_{s+1})\)。它在单个历史上只比较今天执行竞争行动、下一期恢复候选策略的价值。为了与持续执行竞争策略的真实价值比较，需要把连续多期的竞争收益集中在一个表达式中。</p>
+<p>第一次应用不等式得到日期 \(t\) 的竞争收益与恢复候选策略的价值。第二次在竞争策略实际到达的 \(h_{t+1}\) 处应用不等式，便能进一步以竞争策略下一期的收益及更晚恢复候选策略的价值，替代原来的延续价值下界。例如</p>
+<div class="eq">\[
+\begin{aligned}
+v_t^{\hat\sigma}(h_t)&amp;\ge\rho_t(h_t,a_t)+\delta v_{t+1}^{\hat\sigma}(h_{t+1})\\
+&amp;\ge\rho_t(h_t,a_t)+\delta\rho_{t+1}(h_{t+1},a_{t+1})+\delta^2v_{t+2}^{\hat\sigma}(h_{t+2}).
+\end{aligned}
+\]</div>
+<p>由于候选价值初始有限且有统一下界，上述比较沿竞争路径也不会引入 \(+\infty\) 或 \(-\infty\) 的中间价值。连续应用 \(k\) 次，得到参考答案的一般不等式：</p>
+<div class="eq">\[
+v_t^{\hat\sigma}(h_t)\ge
+\underbrace{\sum_{s=t}^{t+k-1}\delta^{s-t}\rho_s(h_s,a_s)}_{\text{前 }k\text{ 期执行 }\sigma}
++\underbrace{\delta^kv_{t+k}^{\hat\sigma}(h_{t+k})}_{\text{此后恢复 }\hat\sigma}.
+\tag{4}
+\]</div>
+<figure>
+<svg class="plot" viewBox="0 0 660 185" role="img" aria-label="有限期偏离先执行竞争策略再恢复候选策略，候选策略价值至少与此一样高">
+<g text-anchor="middle"><text x="80" y="17">日期 t</text><text x="365" y="17">日期 t+k</text><text x="580" y="17">未来</text></g>
+<rect x="75" y="31" width="570" height="40" rx="5" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<text x="360" y="56" text-anchor="middle" class="bl">始终执行候选策略 σ̂</text>
+<text x="360" y="90" text-anchor="middle" font-size="22">≥</text>
+<rect x="75" y="104" width="290" height="40" rx="5" fill="none" stroke="var(--orange)" stroke-width="2"/>
+<rect x="365" y="104" width="280" height="40" rx="5" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<text x="220" y="128" text-anchor="middle" class="or">执行竞争策略 σ</text>
+<text x="505" y="128" text-anchor="middle" class="bl">恢复候选策略 σ̂</text>
+<path d="M365 24V155" stroke="currentColor" stroke-dasharray="3 4" opacity=".5"/>
+<text x="365" y="175" text-anchor="middle">让 k 增大：把恢复候选策略的日期推向无穷远</text>
+</svg><figcaption>式 (4) 首先比较有限期偏离。只有控制恢复候选策略的折现价值，才可以进一步与永远执行竞争策略的价值比较。</figcaption></figure>
+<p>真正的竞争策略可能永远不恢复候选策略。为了让式 (4) 给出无限期比较，我们必须处理右侧的末端项。由于不等式方向是候选价值大于等于右侧，我们担心的是恢复候选策略产生巨大损失，让右侧低估了竞争策略的实际价值。因此使用的是式 (3) 的<strong>下界</strong>：</p>
+<div class="eq">\[
+v_t^{\hat\sigma}(h_t)\ge
+\sum_{s=t}^{t+k-1}\delta^{s-t}\rho_s(h_s,a_s)
+-\delta^k\frac{\bar r}{1-\delta}.
+\]</div>
+<p>取 \(k\to\infty\)，竞争收益部分和趋于 \(v_t^\sigma(h_t)\)，下界项趋于零。故 \(v_t^{\hat\sigma}(h_t)\ge v_t^\sigma(h_t)\)。\(\sigma\) 与 \(h_t\) 都任意，所以候选策略最优。这一步与 Q3(c) 的有限期比较机制一致，但 Q3 没有统一即时收益下界，必须用有限效用和资源约束对每条竞争路径单独控制末端项。</p>
+<h3>4.5 两个证明为什么分别需要单侧界？</h3>
+<table><thead><tr><th></th><th>Conserving</th><th>Unimprovable</th></tr></thead><tbody>
+<tr><td>沿哪条路径应用条件？</td><td>候选策略 \(\hat\sigma\)</td><td>任意竞争策略 \(\sigma\)</td></tr>
+<tr><td>末端价值是谁的？</td><td>\(v_{t+k}^*\)</td><td>\(v_{t+k}^{\hat\sigma}\)</td></tr>
+<tr><td>证明所需方向</td><td>最优价值不超过候选实际价值</td><td>候选实际价值不小于竞争价值</td></tr>
+<tr><td>消除哪种障碍？</td><td>未兑现的最优机会过大</td><td>恢复候选策略的损失过大</td></tr>
+<tr><td>单侧条件</td><td>\(\rho_s\le\bar r\)</td><td>\(\rho_s\ge-\bar r\)</td></tr>
+</tbody></table>
+<p>对应 Session 8 的定理，在折现条件下，统一的收益上界让任何未来延续可增加的收益至多为一个趋零的几何尾和，因此问题 upper convergent；统一的收益下界同理保证 lower convergence。参考答案要求在本小问直接展开单期条件来证明，不仅引用这条定理。</p>
+<p>例如 (a) 的原始奖励固定为 1 时，折现后继续等待的价值为 \(\delta\cdot1&lt;1=v_t^*(h_t)\)，因此 always 0 已经不 conserving。类似地，(b) 的固定惩罚在折现后推迟一期就能将损失由 \(-1\) 改善为 \(-\delta\)，所以 always 0 不再 unimprovable。</p>
+</section>
+<section id="cii"><h2>5. (c)(ii) 如何在折现下恢复两个反例？</h2>
+<h3>5.1 构造方法：让名义支付恰好抵消折现</h3>
+<p>(a)、(b) 的共同机制在于推迟支付不改变现值。一旦 \(\delta&lt;1\)，固定支付的现值会随日期减小，原来的机制失效。因此我们不是随意让收益变成无界，而是选择一种时间增长方式，使任何支付日期的现值都保持为原来的 1 或 −1。若首次支付发生在日期 \(s\)，希望 \(\delta^s|\rho_s|=1\)，就应设置 \(|\rho_s|=\delta^{-s}\)。</p>
+<figure>
+<div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>即时支付大小 \(\delta^{-s}\)</span><span><i class="swatch" style="background:var(--orange)"></i>日期 0 的折现价值</span></div>
+<svg class="plot" viewBox="0 0 640 285" role="img" aria-label="折现因子为零点八时即时支付指数增长而折现价值恒为一">
+<path class="axis" d="M58 15V235H610"/><g class="grid"><path d="M58 202H600 M58 169H600 M58 136H600 M58 103H600 M58 70H600 M58 37H600"/></g>
+<path d="M58 202 L125 193.75 L192 183.4375 L259 170.546875 L326 154.433594 L393 134.291992 L460 109.11499 L527 77.643738 L594 38.304672" stroke="var(--blue)" stroke-width="2.5" fill="none"/>
+<path d="M58 202H594" stroke="var(--orange)" stroke-width="2.5" stroke-dasharray="6 4"/>
+<g fill="var(--blue)"><circle cx="58" cy="202" r="4"/><circle cx="125" cy="193.75" r="4"/><circle cx="192" cy="183.4375" r="4"/><circle cx="259" cy="170.546875" r="4"/><circle cx="326" cy="154.433594" r="4"/><circle cx="393" cy="134.291992" r="4"/><circle cx="460" cy="109.11499" r="4"/><circle cx="527" cy="77.643738" r="4"/><circle cx="594" cy="38.304672" r="4"/></g>
+<g text-anchor="end" class="quiet"><text x="49" y="239">0</text><text x="49" y="206">1</text><text x="49" y="173">2</text><text x="49" y="107">4</text><text x="49" y="41">6</text></g>
+<g text-anchor="middle" class="quiet"><text x="58" y="252">0</text><text x="192" y="252">2</text><text x="326" y="252">4</text><text x="460" y="252">6</text><text x="594" y="252">8</text><text x="330" y="277">首次支付日期 s</text></g>
+<text x="585" y="23" class="bl" text-anchor="end">5.96</text><text x="585" y="193" class="or" text-anchor="end">1</text>
+</svg><figcaption>示例取 \(\delta=0.8\)。蓝线是一次性支付的绝对金额，橙线是该支付折现到日期 0 的价值。曲线仅用于说明缩放原理。</figcaption>
+</figure>
+<h3>5.2 (a′) 折现下 conserving 仍不充分</h3>
+<p>保留 (a) 的行动编号及候选策略 always 0，只把第一次选择 1 的奖励改为 \(\delta^{-t}\)，其他收益为 0。如果首次选择 1 的日期为 \(s\)，总效用为 \(\delta^s\delta^{-s}=1\)；永不选择 1 则总效用为 0。因此 \(u(h)\in[0,1]\)，但即时收益无统一上界。</p>
+<p>关键是重新计算<strong>以日期 \(t\) 为基准</strong>的最优价值。历史没有 1 时，未来任意日期 \(s\ge t\) 领取奖励的价值为 \(\delta^{s-t}\delta^{-s}=\delta^{-t}\)，故 \(v_t^*(h_t)=\delta^{-t}\)。有 1 的历史未来价值为 0。</p>
+<div class="eq">\[\rho_t(h_t,0)+\delta v_{t+1}^*(h_t,0)=0+\delta\delta^{-(t+1)}=\delta^{-t}=v_t^*(h_t)\quad(h_t\text{ 无 }1).\]</div>
+<p>已有 1 的历史，两边为零。故 always 0 依旧 conserving，但其初始实际效用为 0，低于最优价值 1。</p>
+<h3>5.3 (b′) 折现下 unimprovability 仍不充分</h3>
+<p>保留 (b) 的行动编号：第一次选择 <strong>0</strong> 时支付 \(-\delta^{-t}\)，其他收益为零，候选策略还是 always 0。任意完整路径总效用为 −1（曾出现 0）或 0（从未出现 0）；即时收益无统一下界。</p>
+<p>对于没有 0 的历史，always 0 的真实延续价值为 \(v_t^{\hat\sigma}(h_t)=-\delta^{-t}\)，已有 0 的历史中为零。若今天执行候选行动 0，就立即承担 \(-\delta^{-t}\) 的损失；若今天改为 1，下一期恢复 always 0，则价值为</p>
+<div class="eq">\[\rho_t(h_t,1)+\delta v_{t+1}^{\hat\sigma}(h_t,1)=0+\delta(-\delta^{-(t+1)})=-\delta^{-t}.\]</div>
+<p>偏离没有改善；已有 0 的历史无论选择什么也都获得未来价值 0。因此 always 0 是 unimprovable，但初始价值 −1，低于 always 1 的 0。</p>
+<h3>5.4 收益增长速率与末端项</h3>
+<p>两个改造中，非零即时支付的大小为 \(\delta^{-t}=(1/\delta)^t\)，日期增加 1 时乘以 \(1/\delta\)。这恰好抵消折现。<strong>这是本构造使用的速率，不是所有可能反例必须满足的必要增长速率。</strong> (c)(i) 只说明 conserving 反例需要打破统一上界、unimprovable 反例需要打破统一下界。</p>
+<p>将反例带回 (c)(i) 的末端项，在 (a′) 中沿 always 0、在 (b′) 中沿竞争策略 always 1，从尚未触发支付的历史 \(h_t\) 出发，有</p>
+<div class="eq">\[
+\begin{aligned}
+\text{Conserving:}\quad &amp;\delta^k v_{t+k}^*(h_{t+k})=\delta^k\delta^{-(t+k)}=\delta^{-t},\\
+\text{Unimprovable:}\quad &amp;\delta^k v_{t+k}^{\hat\sigma}(h_{t+k})=-\delta^k\delta^{-(t+k)}=-\delta^{-t}.
+\end{aligned}
+\]</div>
+<p>这些末端项不随 \(k\) 衰减。在日期 0，它们分别恒为 1 与 −1。这就是为何即使总效用 \(u(h)\) 有界，也不能替代控制未来延续的条件：总效用的大小被限制在有限区间，并不意味着与一段任意长历史相容的未来效用范围会缩小到真实效用。对比 (c)(i)，统一的单侧即时收益界加折现才能保证所需的几何尾界。</p>
+</section>
+<section id="oral"><h2>6. 口试复习：证明结构与易错点</h2>
+<p><strong>(a)：</strong>先解释为什么 conserving 允许永远保留领取机会；构造第一次 1 奖励 1，always 0。按历史是否含 1 计算 \(v_t^*\)，检查所有历史，再说明初始价值为 0。计算 \(\bar u_t(h)\equiv1\) 与 \(\underline u_t(h)\)，区别 upper transience 失败和 lower convergence 成立。</p>
+<p><strong>(b)：</strong>第一次 0 罚 1，always 0。计算真实 \(v_t^{\hat\sigma}\)，按两种当期行动检查单期偏离，说明 always 1 的永久偏离提高价值。最差延续恒为 −1，刻画从每个无 0 历史最终选择 0 的所有 lower-transient 策略。候选策略本身 lower transient，但最优策略不是；问题 upper convergent，conserving 仍充分。</p>
+<p><strong>(c)(i)：</strong>先证明折现级数存在、取得延续价值的单侧界，分别排除最优价值 −∞、候选价值 +∞ 的平凡情况。固定任意历史 \(h_t\)：conserving 沿候选路径展开实际收益与最优末端项，unimprovability 沿竞争路径累积单期比较并留下恢复候选策略的末端项。分别用上界、下界完成极限。理解为什么乘 \(\delta^{s-t}\)：不同日期的价值必须先换算到同一日期的折现单位。</p>
+<p><strong>(c)(ii)：</strong>不是重新发明反例，而是让一次性支付的现值保持不变。将金额改为 \(\pm\delta^{-t}\)，重新计算以日期 \(t\) 为基准的价值 \(\pm\delta^{-t}\)，保留两个反例的原始行动编号，说明指数增长率是构造采用的速率，并非普遍必要速率。</p>
+<details><summary>与 Q3 的联系：三种末端项控制</summary><p>Q3(b) 沿候选策略自己的路径控制末端项，目的是证明猜测函数等于真实策略价值；Q3(c) 沿任意有限效用竞争路径，用夹逼控制末端项，目的是证明最优性；Q5(c)(i) 利用全局单侧收益界，只需要控制与证明不等式方向相对应的那一侧。Q5(c)(ii) 则直接展示非零末端项如何使单期检验失灵。</p></details>
+<p class="note">最重要的区别：conserving 检查保留最优机会，unimprovability 检查相对候选策略的单期偏离。前者的极限条件约束候选策略，后者的定理约束竞争策略。不要因为两者都涉及延续价值，就混淆所沿的路径、末端函数及所需的不等式方向。</p>
+</section>
+<p class="source">资料定位：MGTECON 600 PS2 Problem 5(a)–(c)；Session 8 §2–4，尤其是 Theorem 1；Kreps (2013), Appendix 6。反例的行动编号、证明顺序、延续价值记号与课程参考解答第 13–14 页一致；中文证明动机、比较表和图形为独立复习讲解。未上传参考答案 PDF 或原文。</p>
+<nav class="nextprev"><a href="q4.html">← Q4 · Risk sharing</a><a href="index.html">Problem Set 2 目录 →</a></nav>
+<footer>Microeconomics · Micro 1 · PS2</footer>
+</article></main></div></body></html>

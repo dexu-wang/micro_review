@@ -92,7 +92,8 @@ window.MICRO_CATALOG = {
                 {
                   "id": "q5",
                   "title": "Q5 · Dynamic programming",
-                  "status": "待复习"
+                  "description": "Conserving 与 unimprovability 的反例、transience、单侧收益界与折现末端项",
+                  "path": "courses/micro-1/psets/ps2/q5.html"
                 }
               ]
             },

@@ -80,7 +80,8 @@ window.MICRO_CATALOG = {
                 {
                   "id": "q3",
                   "title": "Q3 · Capital accumulation",
-                  "status": "待复习"
+                  "description": "对数效用、候选与真实价值、unimprovability、末端条件与 lower transience",
+                  "path": "courses/micro-1/psets/ps2/q3.html"
                 },
                 {
                   "id": "q4",

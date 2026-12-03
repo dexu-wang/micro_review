@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q3 · Capital accumulation | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps2" data-question="q3">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../index.html">Problem Sets</a><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../index.html">Problem Sets</a><span>›</span><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a><span>›</span><span>Q3</span></nav><article id="top">
+
+<div class="eyebrow">Micro 1 / Problem Set 2 / Question 3</div>
+<h1>Log utility and capital accumulation</h1>
+<p class="lede">无限期动态规划的验证问题：为什么求出递归方程的解还不够，以及如何在即时效用无下界时，用路径上的末端项控制证明最优性。</p>
+<div class="meta"><span class="tag">Session 8</span><span class="tag">Dynamic programming</span><span class="tag">Unimprovability</span><span class="tag">Lower transience</span></div>
+<div class="theorem"><strong>核心结论</strong><p>最优消费策略为 \(g(k)=(1-\delta\alpha)k^\alpha\)，下一期资本为 \(\delta\alpha k^\alpha\)。候选价值函数 \(v(k)=v_0+v_1\log k\) 中，\(v_1=\alpha/(1-\delta\alpha)\)。最优性不能直接诉诸有界折现定理：本题没有任何 lower-transient strategy，但所有具有有限效用的竞争路径都满足本题所需的折现末端条件。</p></div>
+<section id="setup"><h2>1. 题目设定与证明的整体结构</h2>
+<p>Planner 从给定的 \(k_1&gt;0\) 出发，在每期选择消费 \(c_t&gt;0\) 和投资 \(i_t&gt;0\)，生产为 \(k_t^\alpha\)，资本转移为 \(k_{t+1}=i_t\)。参数 \(\delta,\alpha\in(0,1)\)。因此完整的优化问题是</p>
+<div class="eq">\[
+\max_{\{c_t,k_{t+1}\}_{t\ge1}}\sum_{t=1}^{\infty}\delta^{t-1}\log c_t
+\quad\text{s.t. }c_t+k_{t+1}\le k_t^\alpha,\quad c_t,k_{t+1}&gt;0.
+\]</div>
+<p>当期资源如果有剩余，可以在不改变下一期资本及任何未来决策的情况下增加当期消费；\(\log c\) 严格递增，因此在寻找最优策略及单期最优偏离时，可以将约束取等号。但对任意竞争计划做证明时，仍应保留原题的不等式约束。</p>
+<p>Stationarity 意味着技术、即时效用及折现因子都不随日期变化；给定一个平稳消费策略 \(g\)，从任意资本水平 \(k\) 开始、每期用尽产出的策略完全由 \(c_t=g(k_t)\)、\(k_{t+1}=k_t^\alpha-g(k_t)\) 描述。给定初始资本及策略，未来路径不再是选择对象，而是由两者确定。</p>
+<table><thead><tr><th>小问</th><th>真正的任务</th><th>与后续证明的关系</th></tr></thead><tbody>
+<tr><td>(a)</td><td>证明任意可行路径的总效用有定义，允许 \(-\infty\)</td><td>为 (c) 排除负无穷的竞争计划，并提供资本上界</td></tr>
+<tr><td>(b)</td><td>同时构造策略与价值函数，验证该价值函数真实且策略 unimprovable</td><td>提供比较所有单期偏离的基本不等式</td></tr>
+<tr><td>(c)</td><td>从单期偏离的限制推广到任意无限期偏离</td><td>对每条有限效用的竞争路径控制末端项</td></tr>
+<tr><td>(d)</td><td>计算最差延续，检查 lower transience</td><td>解释为何课堂的一般充分条件不能直接使用</td></tr>
+</tbody></table>
+<p class="note">Session 8 §3–4：在有界且折现的平稳问题中，unimprovability 足以证明最优性。本题即时效用 \(\log c\) 在 \(c\downarrow0\) 时无下界，因此不满足该定理的假设。下面的验证不是重复使用 Bellman 方程，而是补足这一缺失条件造成的逻辑缺口。</p>
+</section>
+<section id="a"><h2>2. (a) 任意可行计划的目标值为何存在？</h2>
+<p><strong>证明目标。</strong> 令 \(S_T=\sum_{t=1}^{T}\delta^{t-1}\log c_t\)。要证明 \(S_T\) 收敛到一个实数或 \(-\infty\)。消费可能超过 1，也可能小于 1，所以即时效用可能有正有负，不能一开始就把部分和视为单调序列。仅有部分和的上界也不足以保证收敛：有上界的序列仍然可能振荡。</p>
+<p><strong>方法动机。</strong> 如果能为每一期的效用找到一个可求和的上界，那么从每项效用中减去这个上界，所有剩余项就都非正了；对应的部分和单调递减，再把已经收敛的上界级数加回来即可。题目提示从资本入手，原因是资本限制每期能够消费多少。对任意可行路径，资源约束给出 \(k_{t+1}\le k_t^\alpha\) 以及 \(c_t\le k_t^\alpha\)。取对数，\(\log k_{t+1}\le\alpha\log k_t\)。由于 \(\alpha&gt;0\)，逐期应用这个不等式：</p>
+<div class="eq">\[
+\log k_t\le\alpha^{t-1}\log k_1,\qquad
+\log c_t\le\alpha\log k_t\le\alpha^t\log k_1.
+\tag{1}
+\]</div>
+<p>注意即使 \(\log k_1&lt;0\)，这些不等式仍然成立；取对数保持顺序，乘以正数也保持顺序。我们得到了一个对所有可行计划都成立、且具有几何衰减结构的逐项上界。将其从部分和中减掉：</p>
+<div class="eq">\[
+S_T-\sum_{t=1}^{T}\delta^{t-1}\alpha^t\log k_1
+=\sum_{t=1}^{T}\delta^{t-1}(\log c_t-\alpha^t\log k_1).
+\]</div>
+<p>右侧每增加一期只会添加一个非正项，因此单调递减，极限存在于 \([-\infty,\infty)\)。左侧减去的级数具有有限极限 \(\alpha\log k_1/(1-\delta\alpha)\)，因为 \(\delta\alpha&lt;1\)。故 \(S_T\) 的极限也存在于 \([-\infty,\infty)\)。</p>
+<p>本问不需要证明所有路径的总效用有限。实际上某些路径的消费可以下降得非常快，从而得到 \(-\infty\)。这类路径在 (c) 中不会威胁一个有限价值策略的最优性。</p>
+</section>
+<section id="b-setup"><h2>3. (b) 先区分策略、真实价值与候选函数</h2>
+<p>本问最容易混淆的是符号 \(v\) 的两种含义。为避免把有待证明的结论当作前提，暂时用 \(v^g\) 表示策略 \(g\) 的<strong>真实价值函数</strong>，用 \(v\) 表示我们将要构造的候选函数。真实价值函数不是随意找出来的某个递归方程的解；它由 planner 的目标函数直接定义：</p>
+<div class="eq">\[
+v^g(k_1):=\sum_{t=1}^{\infty}\delta^{t-1}\log g(k_t^g),
+\qquad
+k_{t+1}^g=(k_t^g)^\alpha-g(k_t^g),\quad k_1^g=k_1.
+\tag{2}
+\]</div>
+<p>上标 \(g\) 表示资本路径由始终执行 \(g\) 产生。从不同初始资本出发会产生不同的消费路径及总效用，因此 \(v^g\) 是关于初始资本的函数。它以出发的时期为折现基准。由于环境和策略平稳，从任意日期拥有资本 \(k\) 出发的折现价值都由同一个函数 \(v^g(k)\) 衡量。</p>
+<p>将定义中的级数分为第一期效用与第二期起的效用，就有</p>
+<div class="eq">\[
+v^g(k_1)=\log g(k_1)+\delta v^g(k_2^g)
+=\log g(k_1)+\delta v^g(k_1^\alpha-g(k_1)).
+\tag{3}
+\]</div>
+<p>第二期起的全部效用在 \(v^g(k_2^g)\) 中以第二期为基准；乘上 \(\delta\) 才能换回第一期的基准。这个等式对任何给定的可行平稳策略成立，不要求该策略最优，也没有最大化符号。</p>
+<p>题目要求寻找一个形如 \(v(k)=v_0+v_1\log k,\ v_1&gt;0\) 的函数和一个策略 \(g\)，使得 \(v=v^g\)，并使 \(g\) 不可单期改进。我们不能直接计算 \(v^g\)，因为 \(g\) 尚未知；同时也不能直接确定 \(g\)，因为评估当前投资的未来收益需要知道 \(v^g\)。<strong>构造的思路是利用两者必须满足的相互约束，同时解出二者，再验证它们确实具有所需性质。</strong></p>
+</section>
+<section id="b-construct"><h2>4. (b) 构造候选策略与候选价值</h2>
+<h3>4.1 从 unimprovability 推出消费决策的形式</h3>
+<p>暂时假设 \(v(k)=v_0+v_1\log k\) 确实等于 \(v^g(k)\)。如果当前资本为 \(k\)，今天选择消费 \(c\)，明天开始恢复执行 \(g\)，那么该偏离的价值为 \(\log c+\delta v(k^\alpha-c)\)。这里的延续价值取自同一个策略 \(g\)，不是假设已经知道了最优价值 \(v^*\)。</p>
+<p>若 \(g\) 是 unimprovable 的，它在今天给出的选择就必须最大化这个表达式，否则可以只改变今天的决策、以后仍执行 \(g\)，从而严格改善效用。这一必要条件把无限期的问题变成一个当期的单变量优化问题：</p>
+<div class="eq">\[
+g(k)\in\arg\max_{0&lt;c&lt;k^\alpha}
+\{\log c+\delta v_0+\delta v_1\log(k^\alpha-c)\}.
+\tag{4}
+\]</div>
+<p>对 \(c\) 的二阶导数为 \(-1/c^2-\delta v_1/(k^\alpha-c)^2&lt;0\)；目标严格凹，而且两端的极限均为 \(-\infty\)，故一阶条件的内部解唯一且充分。一阶条件与结果为</p>
+<div class="eq">\[
+\frac1c=\frac{\delta v_1}{k^\alpha-c}
+\quad\Longrightarrow\quad
+g(k)=\frac{k^\alpha}{1+\delta v_1},
+\qquad k'=\frac{\delta v_1 k^\alpha}{1+\delta v_1}.
+\tag{5}
+\]</div>
+<p>注意此时并未完全确定策略：\(v_1\) 还未知。第一步得到的实质结果是 \(g\) 如何依赖于价值函数中的资本系数。该系数越大，投资的延续效用越重要，消费占当期产出的比例越低。</p>
+<h3>4.2 从策略的价值递归确定未知系数</h3>
+<p>现在反过来利用策略约束价值函数。若 \(v\) 真的是 \(g\) 的价值函数，式 (3) 必须成立。由于 (5) 已将策略表示成未知系数的函数，我们可以把策略和候选价值一并代入式 (3)，从而建立关于 \(v_0,v_1\) 的方程：</p>
+<div class="eq">\[
+\begin{aligned}
+v_0+v_1\log k
+={}&-\log(1+\delta v_1)+\delta v_0\\
+&amp;+\delta v_1\log\frac{\delta v_1}{1+\delta v_1}
++\alpha(1+\delta v_1)\log k.
+\end{aligned}
+\]</div>
+<p>为什么比较系数？因为这是对所有初始资本 \(k&gt;0\) 成立的函数恒等式，而不是在一个给定资本水平下的单个数值等式。\(\log k\) 可以遍历整个实数轴，因此常数项与 \(\log k\) 的系数必须分别相等。由 \(\log k\) 项得到 \(v_1=\alpha(1+\delta v_1)\)，先解出 \(v_1\)，再回到策略表达式，最后由常数项求 \(v_0\)：</p>
+<div class="eq">\[
+\boxed{\begin{aligned}
+v_1&amp;=\frac{\alpha}{1-\delta\alpha},\\
+g(k)&amp;=(1-\delta\alpha)k^\alpha,\\
+v_0&amp;=\frac{\log(1-\delta\alpha)+
+\frac{\delta\alpha}{1-\delta\alpha}\log(\delta\alpha)}{1-\delta}.
+\end{aligned}}
+\tag{6}
+\]</div>
+<p>由于 \(0&lt;\delta\alpha&lt;1\)，\(v_1&gt;0\)，消费与投资均严格为正。以上构造出的函数和策略满足两个必要关系：候选策略最大化使用候选 \(v\) 的单期偏离表达式；候选 \(v\) 满足策略递归等式。<strong>但这还不是对真实价值及 unimprovability 的最终验证。</strong></p>
+<figure>
+<svg class="plot" viewBox="0 0 680 190" role="img" aria-label="从价值函数通过单期最优化得到策略，再通过策略递归关系确定价值函数的参数">
+<rect x="30" y="58" width="250" height="68" rx="8" fill="none" stroke="var(--blue)" stroke-width="2"/><rect x="400" y="58" width="250" height="68" rx="8" fill="none" stroke="var(--orange)" stroke-width="2"/>
+<g text-anchor="middle"><text x="155" y="83">候选价值函数 v</text><text x="155" y="107">v₀ + v₁ log k</text><text x="525" y="83">候选策略 g</text><text x="525" y="107">kᵅ / (1 + δv₁)</text><text x="340" y="20">单期最优化：价值决定消费</text><text x="340" y="177">价值递归：策略限制价值参数</text></g>
+<path d="M155 58V33H525V58M520 51L525 58 530 51" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M525 126V151H155V126M150 133L155 126 160 133" fill="none" stroke="var(--orange)" stroke-width="2"/>
+</svg><figcaption>前两步寻找相互自洽的候选解；下一步必须验证这个解与价值函数的定义相符。</figcaption></figure>
+</section>
+<section id="b-verify"><h2>5. (b) 为什么还要验证真实价值？</h2>
+<h3>5.1 把证明目标明确写出来</h3>
+<p>真实价值满足递归方程，这是必要条件。但我们刚刚做的是反过来解递归方程：找到了一个候选函数满足必要条件，尚未证明它就是实际无限期效用。无限期问题尤其不能自动把两者等同。例如在没有即时收益、状态按日期递进的简单递推中，\(w_t=\delta w_{t+1}\) 同时容许 \(w_t=0\) 和 \(w_t=\delta^{-t}\)；真正的折现收益却是零。这是一个用于说明逻辑缺口的独立例子，并非本题的候选策略。</p>
+<p>所以我们现在的目标是：对每个 \(k_1&gt;0\)，证明刚才求出的 \(v_0+v_1\log k_1\) 等于由 \(g\) 生成的实际效用 \(v^g(k_1)\)。为什么有了下面的等式就完成了验证？因为右侧正是式 (2) 中真实价值函数的定义：</p>
+<div class="eq">\[
+\boxed{v(k_1)=\sum_{t=1}^{\infty}\delta^{t-1}\log g(k_t^g).}
+\tag{7}
+\]</div>
+<p>这个验证对于 unimprovability 至关重要。如果候选 \(v\) 不能正确衡量执行 \(g\) 的真实未来效用，那么即使它给出的单期优化问题由 \(g(k)\) 最大化，也没有证明真实的单期偏离不能提高效用。</p>
+<h3>5.2 为什么逐期展开递归等式？</h3>
+<p>我们面临的困难是，两边的数学形式不同：左边是已经求出的闭式函数，右边是沿资本路径形成的无限级数。已知的连接是候选函数满足 \(v(k_t^g)=\log g(k_t^g)+\delta v(k_{t+1}^g)\)。这个递归等式的第一项恰好就是实际效用级数的第一项；第二项还没有转换成逐期效用。继续利用同一个等式，就可以从第二项中拆出下一期效用。<strong>选择这种操作的目的不是算出更多项本身，而是把候选价值与真实效用部分和之间的误差单独分离出来。</strong></p>
+<p>例如在 \(k_1^g\) 处应用等式，再把 \(v(k_2^g)\) 用 \(k_2^g\) 处的等式替换，得到 \(v(k_1)=\log g(k_1)+\delta\log g(k_2^g)+\delta^2v(k_3^g)\)。一般地，在每个 \(k_t^g\) 处将递归式乘以 \(\delta^{t-1}\) 并对 \(t=1,\ldots,T\) 加总，中间的价值项恰好抵消（望远镜求和）：</p>
+<div class="eq">\[
+\boxed{\underbrace{v(k_1)-\sum_{t=1}^{T}\delta^{t-1}\log g(k_t^g)}_{\text{候选价值与前 }T\text{ 期实际效用的差额}}
+=\delta^T v(k_{T+1}^g).}
+\tag{8}
+\]</div>
+<p>这个等式提供了关键的逻辑进展：原本要比较的是候选函数和一个无限级数；现在，我们知道二者在有限期截断时的差额究竟是多少。令 \(T\to\infty\)，只要证明右边的差额趋于零，式 (7) 就成立。因此，接下来的目标不是重新求一次价值函数，而是证明 \(\delta^Tv(k_{T+1}^g)\to0\)。</p>
+<h3>5.3 为什么需要研究候选策略下的资本路径？</h3>
+<p>虽然 \(\delta^T\to0\)，但 \(v(k)=v_0+v_1\log k\) 在 \(k\downarrow0\) 时趋向负无穷，不能仅凭折现因子推出乘积趋零。若能证明沿 \(g\) 产生的路径，\(\log k_t^g\) 有界，那么 \(v(k_t^g)\) 也有界，就足够了。这是研究资本积累方程的动机；我们不需要证明价值函数在整个 \(k&gt;0\) 的状态空间上有界。</p>
+<p>这里可以利用候选策略的特殊结构。由 (6) 得 \(k_{t+1}^g=\delta\alpha(k_t^g)^\alpha\)。取对数的目的，是把幂函数形式的非线性转移变成关于 \(\log k_t^g\) 的线性递推：</p>
+<div class="eq">\[
+\log k_{t+1}^g=\log(\delta\alpha)+\alpha\log k_t^g.
+\]</div>
+<p>反复替换上一期的资本对数可以得到 \(\log k_t^g=\alpha^{t-1}\log k_1+(1+\alpha+\cdots+\alpha^{t-2})\log(\delta\alpha)\)；几何级数公式给出</p>
+<div class="eq">\[
+\log k_t^g=\alpha^{t-1}\log k_1+
+\frac{1-\alpha^{t-1}}{1-\alpha}\log(\delta\alpha)
+\longrightarrow\frac{\log(\delta\alpha)}{1-\alpha}.
+\]</div>
+<p>因此对于每个固定初始资本，\(\log k_t^g\) 沿该路径收敛到有限值，故有界；\(v(k_t^g)\) 也有界，于是 \(\delta^T v(k_{T+1}^g)\to0\)。在式 (8) 中令 \(T\to\infty\) 就证明了式 (7)，即 \(v=v^g\) 对所有初始资本成立。至此，(4) 中的延续价值确实等于策略实际产生的价值，(4) 的最优化结论才正式证明了 \(g\) 是 unimprovable 的。</p>
+<p class="note"><strong>(b) 的结论：</strong>已经证明 \(v\) 是 \(g\) 的真实价值，并且单期偏离不能改善 \(g\)。还没有证明所有可能的无限期偏离都不能改善 \(g\)。</p>
+</section>
+<section id="c"><h2>6. (c) 从单期不可改进到全局最优</h2>
+<h3>6.1 先把单期不等式扩展到有限期偏离</h3>
+<p>全局最优性要求：从相同的 \(k_1\) 出发，对每条任意可行计划 \((\tilde c_t,\tilde k_{t+1})\)，其真实总效用不超过 \(v(k_1)\)。特意使用波浪号区分竞争路径与 (b) 中始终执行 \(g\) 的资本路径。这一步如果不区分两条路径，会掩盖整个 (c) 的难点。</p>
+<p>由 (b) 的 unimprovability，给定任意资本 \(k\) 和任意可行单期选择 \((c,k')\)，有 \(v(k)\ge\log c+\delta v(k')\)。因为在状态 \(k\) 继续执行 \(g\) 的真实价值，至少与选择 \((c,k')\) 后从下一期恢复 \(g\) 的价值一样高。对于有资源剩余的选择，也可固定 \(k'\) 把剩余资源增加到消费，因而上述不等式对原题的全部可行单期选择都成立。</p>
+<p>现在的困难是，单期不等式只比较了今天偏离后立即恢复 \(g\) 的收益。为了比较连续多期偏离，我们沿竞争计划实际访问的状态应用同一个不等式：</p>
+<div class="eq">\[
+v(\tilde k_t)\ge\log\tilde c_t+\delta v(\tilde k_{t+1}).
+\]</div>
+<p>在各期将不等式乘以 \(\delta^{t-1}\) 后加总，使中间的价值项抵消。这一步的作用是将所有局部比较整合成初始状态下的一次比较，消除中间状态的延续价值，只保留尚未控制的末端：</p>
+<div class="eq">\[
+\boxed{v(k_1)\ge
+\underbrace{\sum_{t=1}^{T}\delta^{t-1}\log\tilde c_t}_{\text{竞争计划的前 }T\text{ 期效用}}
++\underbrace{\delta^T v(\tilde k_{T+1})}_{\text{此后恢复 }g\text{ 的价值}}.}
+\tag{9}
+\]</div>
+<p>对于任意有限的 \(T\)，这个结论意味着先执行竞争计划 \(T\) 期再转回 \(g\)，不能超过从第一期开始就执行 \(g\) 的价值。但真正的竞争计划永远不必转回 \(g\)，故还需要让 \(T\to\infty\)。如果式 (9) 中的末端项消失，剩下的正是需要比较的竞争计划的真实无限期效用。</p>
+<h3>6.2 为什么不能直接引用 (b) 的末端条件？</h3>
+<p>(b) 中所证明的 \(\delta^T v(k_{T+1}^g)\to0\) 仅针对每期执行 \(g\) 的路径。其证明使用了精确的资本转移等式 \(k_{t+1}^g=\delta\alpha(k_t^g)^\alpha\)。竞争计划不一定采用固定投资比例；我们只知道 \(\tilde c_t+\tilde k_{t+1}\le\tilde k_t^\alpha\)。因此不再能够用 (b) 的差分方程计算它的资本路径，也不能假设其资本对数有界。</p>
+<figure>
+<svg class="plot" viewBox="0 0 680 245" role="img" aria-label="候选路径与任意竞争路径从同一初始资本出发，资本轨迹不同">
+<path class="axis" d="M52 20V207H650"/>
+<path d="M72 96 L170 68 L270 60 L370 57 L470 56 L570 56" fill="none" stroke="var(--blue)" stroke-width="2.6"/>
+<path d="M72 96 L170 136 L270 101 L370 162 L470 132 L570 190" fill="none" stroke="var(--orange)" stroke-width="2.6" stroke-dasharray="6 4"/>
+<g text-anchor="middle"><text x="72" y="226">1</text><text x="170" y="226">2</text><text x="270" y="226">3</text><text x="370" y="226">4</text><text x="470" y="226">5</text><text x="570" y="226">6</text></g>
+<text x="57" y="18">资本（示意）</text><text x="390" y="44" class="bl">候选路径 kᵍ</text><text x="380" y="185" class="or">竞争路径 k̃</text><text x="645" y="226">t</text>
+</svg><figcaption>仅示意路径可以不同，不是计算出的实际轨迹。两条路径都从相同的初始资本出发，但 (b) 只控制蓝色的特定策略路径；(c) 必须控制任意可能威胁最优性的竞争路径。</figcaption></figure>
+<h3>6.3 为什么会想到夹逼？</h3>
+<p>无法精确求出任意竞争路径，就转向利用所有这类路径都必须满足的约束，寻找折现资本对数的上下界。因为 \(v(\tilde k_{T+1})=v_0+v_1\log\tilde k_{T+1}\)，我们真正需要控制的是 \(\delta^T\log\tilde k_{T+1}\)。</p>
+<p>第一条信息是技术约束，(a) 已经为所有可行计划提供了上界。将式 (1) 应用于竞争资本，</p>
+<div class="eq">\[
+\delta^T\log\tilde k_{T+1}\le(\delta\alpha)^T\log k_1\to0.
+\]</div>
+<p>但只有上界不能排除折现后的资本对数趋向负无穷或某个负数。要证明式 (9) 中的末端项不会一直向下抵消竞争计划的效用，关键是找到下界。</p>
+<p>第二条信息来自对竞争计划的筛选：(a) 已证明总效用只可能有限或为 \(-\infty\)。由于 (b) 的 \(v(k_1)\) 有限，负无穷的计划不可能击败它；我们只需考察总效用有限的计划。一个收敛到有限实数的级数，其单个求和项必然趋于零（相邻部分和之差趋于零）。因此</p>
+<div class="eq">\[
+\sum_{t=1}^{\infty}\delta^{t-1}\log\tilde c_t\in\mathbb R
+\quad\Longrightarrow\quad
+\delta^T\log\tilde c_{T+1}\to0.
+\]</div>
+<p>目前我们控制的是消费，目标却是资本。资源约束提供了这两个变量之间所需的联系：\(\tilde c_{T+1}\le\tilde k_{T+1}^\alpha\)，取对数并除以正数 \(\alpha\)，就能将消费的极限信息转化为资本的下界。与刚才的上界合并：</p>
+<div class="eq">\[
+\boxed{\underbrace{\frac{\delta^T}{\alpha}\log\tilde c_{T+1}}_{\to0}
+\le \delta^T\log\tilde k_{T+1}
+\le\underbrace{(\delta\alpha)^T\log k_1}_{\to0}.}
+\tag{10}
+\]</div>
+<p>由夹逼定理，\(\delta^T\log\tilde k_{T+1}\to0\)，所以 \(\delta^T v(\tilde k_{T+1})=\delta^T v_0+v_1\delta^T\log\tilde k_{T+1}\to0\)。这个结论并不要求竞争路径的资本本身收敛或有界远离零。它只说明对于具有有限效用的竞争路径，资本不能下降得快到使折现后的资本对数不消失。</p>
+<h3>6.4 完成最优性证明</h3>
+<p>对式 (9) 取 \(T\to\infty\)，就得到 \(v(k_1)\ge\sum_{t=1}^{\infty}\delta^{t-1}\log\tilde c_t\)。负无穷的计划也满足该比较。由于候选策略 \(g\) 本身实现 \(v(k_1)\)，所以 \(g\) 是全局最优策略。</p>
+<table><thead><tr><th></th><th>(b) 验证真实价值</th><th>(c) 证明最优性</th></tr></thead><tbody>
+<tr><td>固定的路径</td><td>候选策略 \(g\) 的路径</td><td>任意有限效用的竞争路径</td></tr>
+<tr><td>可用的信息</td><td>精确转移方程</td><td>可行性约束与有限总效用</td></tr>
+<tr><td>方法</td><td>资本对数收敛到有限值</td><td>利用上下界夹逼折现资本对数</td></tr>
+<tr><td>结论的用途</td><td>候选价值与实际价值相等</td><td>任意竞争计划的价值不超过候选价值</td></tr>
+</tbody></table>
+</section>
+<section id="d"><h2>7. (d) Lower transience 为什么失败？</h2>
+<p>对给定可行路径 \(h\)，Kreps Appendix 6 的最差延续定义为 \(\underline u_t(h)=\inf\{u(h'): h'\text{ 在前 }t\text{ 期与 }h\text{ 一致且可行}\}\)。这里取下确界的对象是所有符合已经确定的历史的可行未来路径，而不是继续执行给定策略的一条路径。在无不确定性的本题中，lower transience 要求从每个历史出发，策略产生的路径 \(h\) 满足 \(u(h)&gt;-\infty\) 且 \(\underline u_t(h)\to u(h)\)。</p>
+<p><strong>计算最差延续的思路。</strong> 固定任何 \(h\) 与有限的 \(t\)。过去的效用已经确定，下一期资本 \(k_{t+1}&gt;0\) 已经确定。为了证明下确界是 \(-\infty\)，只需构造一组与此前历史相容的可行延续，使其总效用任意低；无需找出实际实现最小值的路径。最自然的手段是让下一期消费趋于零，因为对数效用无下界。</p>
+<p>为了隔离这一次低消费的作用，并避免未来资本变化干扰结论，可以在第 \(t+1\) 期固定投资 \(k_{t+2}=\frac12k_{t+1}^\alpha\)，令 \(c_{t+1}=\varepsilon\)，其中 \(0&lt;\varepsilon\le\frac12 k_{t+1}^\alpha\)。这利用了题目允许的资源不等式。第 \(t+2\) 期起恢复执行 \(g\)，其后续价值由 (b) 知道有限，而且不随 \(\varepsilon\) 变化。这样构造的路径价值为</p>
+<div class="eq">\[
+\sum_{s=1}^{t}\delta^{s-1}\log c_s+
+\delta^t\log\varepsilon+\delta^{t+1}v(k_{t+2}).
+\]</div>
+<p>固定 \(t\) 时 \(\delta^t&gt;0\) 是常数，所以 \(\varepsilon\downarrow0\) 使中间项趋向 \(-\infty\)，而其他两项固定且有限。因此对于所有可行 \(h\) 和所有有限 \(t\)，</p>
+<div class="eq">\[
+\boxed{\underline u_t(h)=-\infty.}
+\]</div>
+<p>若策略自身的价值有限，最差延续不可能收敛到这个有限值；若自身价值为 \(-\infty\)，则违反题目给出的 lower-transience 定义中的有限性要求。故没有任何 lower-transient strategy。</p>
+<p>Session 8 Theorem 1(b) 说 unimprovable 策略至少不劣于所有 lower-transient 策略；只有在这些策略能逼近最优价值时才能由此推出最优性。现在该策略集合为空，定理给出的比较是空泛的。我们在 (c) 中没有使用 lower transience，而是针对每条具有有限效用的竞争计划，证明在其路径上恢复候选策略的折现末端价值趋于零。</p>
+<h3>7.1 (c) 与 (d) 为什么不矛盾？</h3>
+<p>(c) 中，先固定一条有限效用的竞争路径，再让 \(T\to\infty\)；(d) 中，对每个有限 \(T\)，都可以重新选择任意坏的未来延续。例如对于固定 \(T\)，选择 \(c_{T+1}=\exp(-M/\delta^T)\)，只要 \(M\) 足够大使该选择可行，就有 \(\delta^T\log c_{T+1}=-M\)。无论多么遥远的未来，折现后的损失都可以任意大。因此不存在针对所有延续的统一下界。这与固定有限效用路径上的末端条件完全相容。</p>
+</section>
+<section id="oral"><h2>8. 口试复习：证明构思与易错点</h2>
+<p><strong>第一步 (a)：</strong>目标不是证明部分和有界，而是证明其极限存在。对任意可行路径取对数得到几何上界；减去可求和的逐项上界，把部分和变成单调递减序列。</p>
+<p><strong>第二步 (b)：</strong>暂时假设猜测函数是真实价值。从单期偏离最优化推出 \(g\) 对 \(v_1\) 的依赖；从价值递归的恒等式匹配系数；最后用真实价值的定义检验候选函数。将递归式写成“候选价值减前 \(T\) 期实际效用等于末端项”的形式，说明为什么需要控制差额；利用候选策略的精确资本转移完成验证。</p>
+<p><strong>第三步 (c)：</strong>将 unimprovability 写成对任意单期可行选择成立的不等式。沿竞争路径加总，不是沿候选路径。证明有限期偏离再恢复 \(g\) 不会改善。为了允许无限期偏离，必须证明竞争路径上的末端项消失。技术给上界，有限总效用给消费的极限信息，资源约束把它变成资本下界。夹逼完成后才能宣告全局最优。</p>
+<p><strong>第四步 (d)：</strong>固定历史，构造一次极小消费的延续，保留固定正投资并恢复 \(g\)，使未来效用任意低。解释为什么没有 lower-transient 策略、为何一般定理不能替代 (c) 的直接验证。</p>
+<details><summary>口试追问：Bellman 方程、策略递归式和 unimprovability 的区别</summary>
+<p>策略递归式仅表示给定策略真实价值的时间分解。最优价值的 Bellman 方程使用最优延续价值 \(v^*\)，在今天的可行动作上取上确界。Unimprovability 则以候选策略自己的真实价值 \(v^g\) 评估单期偏离；在证明全局最优前，不能直接把 \(v^g\) 称为 \(v^*\)。无限期下，即使一个候选函数满足 Bellman 型的函数恒等式，也仍需适当的验证条件才能认定它是实际最优价值。</p></details>
+<details><summary>口试追问：每个关键假设在哪里使用？</summary>
+<p>\(\alpha&gt;0\) 保证取对数后的递推不等式乘以 \(\alpha\) 时保序，且消费可以给资本对数提供下界；\(\alpha&lt;1\) 保证候选资本对数递推收敛；\(\delta\in(0,1)\) 使折现末端在有界路径上消失，也使 \(\delta\alpha&lt;1\) 与逐项上界可求和。严格正消费和资本确保对数有定义；允许消费任意接近零是 (d) 中最差延续无下界的根本原因。</p></details>
+<p class="note">最关键的可迁移方法不是记忆某个“迭代递归式”的操作，而是识别证明目标：将未知无限期价值与有限期真实效用建立联系，分离末端误差，再根据所研究的路径选择正确的控制方法。</p>
+</section>
+<p class="source">资料定位：MGTECON 600 PS2 Problem 3(a)–(d)；Session 8 §1–4，特别是 Theorem 1(b)、Theorem 2 与 additive utility；Kreps (2013), Appendix 6. 以上为基于本题及课程定义的独立复习讲解，候选价值与真实价值的记号区分、末端误差的证明动机及示意图为讲解补充。</p>
+<nav class="nextprev"><a href="q2.html">← Q2 · A modest gamble</a><a href="q4.html">Q4 · Risk sharing →</a></nav>
+<footer>Microeconomics · Micro 1 · PS2</footer>
+</article></main></div></body></html>

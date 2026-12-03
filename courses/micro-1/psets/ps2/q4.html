@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Q4 · Risk sharing | Microeconomics</title><link rel="stylesheet" href="../../../../assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="../../../../assets/catalog.js"></script><script defer src="../../../../assets/site.js"></script></head>
+<body data-page="question" data-course="micro-1" data-group="ps2" data-question="q4">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="../../../../index.html">Microeconomics</a><span class="course">PhD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程与章节目录"><input id="search" type="search" placeholder="搜索课程或本页内容…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="../../../../index.html">知识库首页</a><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a></noscript></aside><main><nav class="breadcrumb" aria-label="当前位置"><a href="../../../../index.html">首页</a><span>›</span><a href="../../../../courses/micro-1/index.html">Micro 1</a><span>›</span><a href="../../../../courses/micro-1/psets/ps2/index.html">Problem Set 2</a><span>›</span><span>Q4</span></nav><article id="top">
+<div class="eyebrow">Micro 1 / Problem Set 2 / Question 4</div>
+<h1>Sharing risk in a syndicate</h1>
+<p class="lede">从帕累托效率、福利权重与 CARA 风险分担，到集体偏好、异质信念和有效保险的经验检验。</p>
+<div class="meta"><span class="tag">Session 7</span><span class="tag">Session 10</span><span class="tag">Kreps §8.4–8.5</span><span class="tag">CARA</span><span class="tag">Risk sharing</span></div>
+<div class="theorem"><strong>核心结构</strong><p>共同信念下，有效分配恰为 \(x_h(s)=(\tau_h/T)e(s)+a_h\)，其中 \(\sum_h a_h=0\)。风险容忍度决定风险暴露，固定转移决定利益分配；群体的风险容忍度为 \(T=\sum_h\tau_h\)。异质信念引入零和的状态依赖押注 \(b_h(s)\)，可能破坏 mutuality。</p></div>
+<section id="setup"><h2>1. 设定与符号</h2>
+<p>有限状态集 \(S\)，成员 \(h=1,\ldots,H\)，\(H\ge2\)。状态 \(s\) 下总收益 \(e(s)\) 必须在成员间分完：\(\sum_h x_h(s)=e(s)\)。\(x_h(s)\) 是一个实数，\(x_h=(x_h(s))_{s\in S}\) 是成员的完整状态依赖收益计划，\(x=(x_h(s))_{h,s}\) 是优化变量。份额允许为负，因此可行集是仿射集，而非非负单纯形。</p>
+<div class="eq">\[u_h(z)=-\exp(-z/\tau_h),\qquad u_h'(z)=\frac1{\tau_h}e^{-z/\tau_h},\quad u_h''(z)=-\frac1{\tau_h^2}e^{-z/\tau_h}.\]</div>
+<p>风险容忍度 \(\tau_h&gt;0\) 是 Arrow–Pratt 绝对风险厌恶系数 \(-u_h''/u_h'=1/\tau_h\) 的倒数。共同信念下 \(\mathbb E u_h(x_h)=\sum_s\pi(s)u_h(x_h(s))\)，其中 \(\pi(s)&gt;0\)。令 \(T=\sum_h\tau_h\)。确定性等价由 \(u_h(C_h(x_h))=\mathbb E u_h(x_h)\) 定义，取对数得到</p>
+<div class="eq">\[C_h(x_h)=-\tau_h\log\mathbb E e^{-x_h/\tau_h},\qquad C_T(e)=-T\log\mathbb E e^{-e/T}.\]</div>
+<p>这里 \(\mathbb E e^{-x_h/\tau_h}\) 是对整个状态函数求期望；指数里的 \(e(s)\) 表示总收益，指数函数本身使用自然常数。</p>
+</section>
+<section id="prop810"><h2>2. 前置定理：Proposition 8.10</h2>
+<p>设 \(X\) 是可行社会状态集合，\(U_h(x)\) 是成员对完整社会状态的效用（这里用大写 \(U_h\) 与奖品效用 \(u_h\) 区分）。写 \(U(x)=(U_h(x))_h\)。帕累托效率的定义是不存在 \(y\in X\) 使 \(U(y)\ge U(x^*)\) 且至少一个坐标严格大于。直接检查所有 \(y\) 不便于计算；定理将效率转成一组加权优化问题。</p>
+<h3>2.1 为什么不是直接研究效用像集？</h3>
+<p>实际效用像集为 \(U(X)=\{U(x):x\in X\}\)。定义向下扩充的福利集合</p>
+<div class="eq">\[\mathcal V=\{v\in\mathbb R^H:\exists x\in X,\ v\le U(x)\}.\]</div>
+<p>不要求 \(v\) 恰好可以实现，只要求某个可行状态逐坐标支配它。凸性所需要的是这个向下扩充的集合，而非 \(U(X)\) 本身。例如混合两个实际分配后，凹效用可能使实际效用向量高于两个原向量的凸组合；凸组合依然属于 \(\mathcal V\)。</p>
+<div class="theorem"><strong>Proposition 8.10（Kreps；Session 10 Proposition 3）</strong><p>若 \(\mathcal V\) 凸，每个有效率的 \(x^*\) 都最大化某个 \(\sum_h\alpha_hU_h(x)\)，其中 \(\alpha\ge0,\ \alpha\ne0\)。若 \(X\) 凸且每个 \(U_h\) 凹，则 \(\mathcal V\) 凸。后一组条件只是获得前一结论的充分条件。</p></div>
+<h3>2.2 证明凸性</h3>
+<p>任取 \(v,v'\in\mathcal V\)，选择 \(x,x'\in X\) 使 \(v\le U(x),v'\le U(x')\)。由 \(X\) 凸，\(x''=\beta x+(1-\beta)x'\in X\) 对 \(\beta\in[0,1]\) 成立。由逐成员凹性，</p>
+<div class="eq">\[U_h(x'')\ge\beta U_h(x)+(1-\beta)U_h(x')\ge\beta v_h+(1-\beta)v'_h.\]</div>
+<p>对所有 \(h\) 成立，因而 \(U(x'')\ge\beta v+(1-\beta)v'\)，即凸组合属于 \(\mathcal V\)。第一处不等式来自凹性，第二处来自 \(\mathcal V\) 的定义。</p>
+<h3>2.3 分离超平面证明加权最大化</h3>
+<p>设 \(v^*=U(x^*)\)，构造严格改善区域 \(B=\{v:v_h&gt;v_h^*\ \forall h\}\)。\(B\) 与 \(\mathcal V\) 都是凸集，且无交集：否则某个可行 \(x\) 会使所有成员严格改善。分离超平面定理给出 \(\alpha\ne0,\gamma\in\mathbb R\)，满足</p>
+<div class="eq">\[\alpha\cdot v\le\gamma\quad(v\in\mathcal V),\qquad\alpha\cdot v\ge\gamma\quad(v\in B).\]</div>
+<p>因为 \(v^*\in\mathcal V\)，有 \(\alpha\cdot v^*\le\gamma\)；而 \(v^*+\mathbf1/n\in B\)，令 \(n\to\infty\) 得到反向不等式。所以 \(\gamma=\alpha\cdot v^*\)，超平面经过 \(v^*\)。若 \(\alpha_j&lt;0\)，则 \(v^*-t\mathbf e_j\in\mathcal V\)（\(\mathbf e_j\) 是单位向量），但其内积 \(\alpha\cdot v^*-t\alpha_j&gt;\gamma\)，矛盾。因此 \(\alpha\ge0\)。最后 \(U(x)\in\mathcal V\) 对所有可行 \(x\) 成立，故</p>
+<div class="eq">\[\sum_h\alpha_h U_h(x)\le \sum_h\alpha_h U_h(x^*)\qquad\forall x\in X.\]</div>
+<p>权重来自分离超平面的法向量。以上结合原书的分离论证与讲义使用向下闭合性质的符号论证；定理甚至适用于弱有效率点。</p>
+<figure><svg class="plot" viewBox="0 0 640 330" role="img" aria-label="凸福利集合及严格改善区域由经过有效率点的切线分离">
+<path d="M65 280V68H120 Q335 68 550 280Z" fill="var(--blue)" opacity=".12"/>
+<path d="M65 68H120 Q335 68 550 280" class="curve"/>
+<path d="M335 15H610V121H335Z" fill="var(--orange)" opacity=".13"/>
+<path d="M335 15V121H610" stroke="var(--orange)" stroke-dasharray="5 4" fill="none"/>
+<path d="M116 13L610 256.58" stroke="var(--orange)" stroke-width="2.2"/>
+<path d="M65 15V280H615" class="axis"/><circle cx="335" cy="121" r="6" class="ce"/>
+<path d="M335 121L365 60" stroke="var(--orange)" stroke-width="2"/><path d="M355 66L365 60L366 72" stroke="var(--orange)" stroke-width="2" fill="none"/>
+<text x="43" y="20">v₂</text><text x="608" y="300">v₁</text><text x="174" y="208" class="bl">𝒱：向下扩充</text><text x="470" y="35" class="or">B：严格改善</text><text x="315" y="143">v*</text><text x="371" y="66" class="or">α</text><text x="425" y="207" class="or">支持超平面</text></svg><figcaption>凸性允许支持超平面。其法向量为福利权重，经过有效率点；图仅展示效用空间的局部区域。</figcaption></figure>
+<h3>2.4 为什么一般定理不能保证严格正权重？</h3>
+<p>反例：两人分一单位资源，\(x_1+x_2=1,\ x_1,x_2\ge0\)，效用 \(U_1=x_1,\ U_2=\sqrt{x_2}\)。分配 \((1,0)\) 有效率且由权重 \((1,0)\) 支持。但任意 \(\alpha_1,\alpha_2&gt;0\)，调整为 \((1-\epsilon,\epsilon)\) 的加权效用变化为 \(-\alpha_1\epsilon+\alpha_2\sqrt{\epsilon}&gt;0\)（充分小的 \(\epsilon&gt;0\)），所以没有严格正权重可以支持端点。非负约束阻止我们从零份额者继续转出资源。反之，严格正权重下的任何最大化解均有效率，不需要凸性；零权重的最大化解一般只保证弱效率。</p>
+</section>
+<section id="a"><h2>3. (a) 效率与严格正权重</h2>
+<div class="eq">\[x^*\text{ efficient}\quad\Longleftrightarrow\quad \exists\,\theta\gg0:\ x^*\in\arg\max_{x\text{ feasible}}\sum_h\theta_h\mathbb E u_h(x_h).\]</div>
+<p><strong>充分性。</strong> 若严格正权重下的最大化解被某个可行分配帕累托支配，各成员的期望效用差非负，且至少一个严格为正；乘以严格正权重求和后目标严格增加，矛盾。</p>
+<p><strong>必要性。</strong> 可行集由线性等式定义，是凸集。每个 \(U_h(x)=\sum_s\pi(s)u_h(x_h(s))\) 凹（正概率加权的凹函数之和）。Proposition 8.10 保证有效率的 \(x^*\) 已经是某个非负非零权重下的最大化解。设 \(\theta_k=0\)，选 \(\theta_j&gt;0\)。在任一状态 \(s\) 将一美元从 \(k\) 转移给 \(j\)，其他分配不变。总资源约束保持成立，且允许负份额，所以调整可行。目标的变化为</p>
+<div class="eq">\[\theta_j\pi(s)[u_j(x_j^*(s)+1)-u_j(x_j^*(s))]&gt;0,\]</div>
+<p>因为零权重者的损失在目标中不计入，正权重者效用严格上升。这否定了原分配的最优性。因此权重全部严格为正。</p>
+<p class="note"><strong>易错点：</strong> 零福利权重不是零资源分配。\(u_h(0)=-1\)，而非负无穷；只有 \(z\to-\infty\) 时指数效用趋于负无穷。无需取极限或求上确界：任何一次可行的严格目标改善足以否定最大化解。本题特殊之处是份额无下界、资源可逐状态转移，以及严格单调性和正概率。这个步骤不需要 CARA 的具体指数形式。参考 Kreps Problem 8.8(a)。</p>
+</section>
+<section id="b"><h2>4. (b) 线性风险分担</h2>
+<p>必要性：由 (a) 固定严格正权重，展开目标为 \(\sum_s\pi(s)\sum_h\theta_hu_h(x_h(s))\)。目标和约束逐状态可分离。固定 \(s\) 后，共同的正概率 \(\pi(s)\) 不影响最优解，因此求解 \(\max\sum_h\theta_hu_h(x_h(s))\) subject to \(\sum_hx_h(s)=e(s)\)。无非负约束，一阶条件为 \(\theta_hu_h'(x_h(s))=\lambda(s)\)；严格凹目标与仿射约束使可行的一阶条件解为唯一最大化解。经济含义是所有成员的加权边际效用相等，否则可通过小额资源转移提高目标。</p>
+<div class="eq">\[\frac{\theta_h}{\tau_h}e^{-x_h(s)/\tau_h}=\lambda(s)&gt;0 \ \Longrightarrow\ x_h(s)=\tau_h\log(\theta_h/\tau_h)-\tau_h\log\lambda(s).\]</div>
+<p>对 \(h\) 求和，利用加总约束求出 \(\log\lambda(s)=\frac1T\sum_k\tau_k\log(\theta_k/\tau_k)-e(s)/T\)。代回得到</p>
+<div class="eq">\[\boxed{x_h(s)=\frac{\tau_h}{T}e(s)+a_h},\qquad a_h=\tau_h\log\frac{\theta_h}{\tau_h}-\frac{\tau_h}{T}\sum_k\tau_k\log\frac{\theta_k}{\tau_k},\qquad \sum_h a_h=0.\]</div>
+<p><strong>充分性不可省略。</strong> 任给 \(\sum_h a_h=0\)，反向构造 \(\theta_h=\tau_h e^{a_h/\tau_h}&gt;0\)。于是 \(\theta_hu_h'(x_h(s))=e^{-e(s)/T}\) 与 \(h\) 无关，且线性规则满足加总约束。一阶条件充分，由 (a) 得效率。这同时验证了正权重与可行固定转移之间的对应（权重同比例缩放不改变分配）。</p>
+<h3>4.1 Interpretation：风险承担与利益分配是两个问题</h3>
+<p>风险是状态之间的收益波动，而不是收入的绝对数量。有效分配满足 \(x_h(s)-x_h(s')=(\tau_h/T)[e(s)-e(s')]\)。风险容忍度较高的成员承担更大的总收益波动。固定转移 \(a_h\) 改变每个状态的收入水平，却不改变风险暴露：</p>
+<div class="eq">\[\mathbb E x_h=(\tau_h/T)\mathbb E e+a_h,\qquad \operatorname{Var}(x_h)=(\tau_h/T)^2\operatorname{Var}(e).\]</div>
+<p>福利权重只影响 \(a_h\)，所以谈判改变利益的分配而不改变风险的分配。这里福利权重可解释为不同有效分配的相对重视程度，并非模型已指定了某个具体谈判过程。CARA 的绝对风险厌恶不随财富改变，正是这种分离的基础。</p>
+<figure><div class="legend"><span><i class="swatch" style="background:var(--blue)"></i>成员 1：风险份额 20%</span><span><i class="swatch" style="background:var(--orange)"></i>成员 2：风险份额 80%</span></div>
+<svg class="plot" viewBox="0 0 640 330" role="img" aria-label="固定转移改变分担直线截距而不改变斜率">
+<path d="M70 18V290H600M70 232H600" class="axis"/><path d="M70 232L570 184" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><path d="M70 232L570 40" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><path id="q4-line1" d="M70 184L570 136" stroke="var(--blue)" stroke-width="3" fill="none"/><path id="q4-line2" d="M70 280L570 88" stroke="var(--orange)" stroke-width="3" fill="none"/>
+<g class="quiet" text-anchor="middle"><text x="70" y="309">0</text><text x="320" y="309">100</text><text x="570" y="309">200</text><text x="320" y="326">总收益 e(s)</text></g><g class="quiet" text-anchor="end"><text x="60" y="236">0</text><text x="60" y="188">40</text><text x="60" y="284">−40</text><text x="60" y="44">160</text></g><text x="75" y="14">个人收益</text></svg>
+<div class="interactive"><label for="q4-transfer">成员 1 的固定转移（成员 2 支付相反金额）：<strong id="q4-amount">40</strong></label><input id="q4-transfer" type="range" min="-40" max="40" step="5" value="40"><div class="metrics"><div>成员 1 在 e=100 时<strong id="q4-pay1">60</strong></div><div>成员 2 在 e=100 时<strong id="q4-pay2">40</strong></div><div>总收益<strong>100</strong></div></div></div><figcaption>虚线是零固定转移的规则，实线随滑块平移；斜率始终为 0.2 和 0.8。利益分配与风险暴露分离。</figcaption></figure>
+<script>(function(){const slider=document.getElementById("q4-transfer");if(!slider)return;function render(){const a=Number(slider.value);document.getElementById("q4-amount").textContent=a;document.getElementById("q4-line1").setAttribute("d","M70 "+(232-1.2*a)+"L570 "+(184-1.2*a));document.getElementById("q4-line2").setAttribute("d","M70 "+(232+1.2*a)+"L570 "+(40+1.2*a));document.getElementById("q4-pay1").textContent=20+a;document.getElementById("q4-pay2").textContent=80-a;}slider.addEventListener("input",render);render();})();</script>
+<h3>4.2 Mutuality principle</h3>
+<p>相同的总收益 \(e(s)=e(s')\) 必然产生相同的最终分配 \(x_h(s)=x_h(s')\)。个体禀赋的波动如果不改变总资源，便可通过内部转移完全消除；总量风险则只能分担，不能消失。例如收入从 \((100,0)\) 变为 \((0,100)\)，总量仍为 100，风险比例 20/80 且零固定转移时最终分配均为 \((20,80)\)。这一性质将用于 (e)。</p>
+</section>
+<section id="c"><h2>5. (c) 群体作为单一决策者</h2>
+<h3>5.1 (i) 确定性等价的线性分配</h3>
+<p>有效规则代入 CE 定义。因为 \(a_h\) 是状态无关常数，可以移出期望：</p>
+<div class="eq">\[\begin{aligned}\mathbb E e^{-x_h/\tau_h}&amp;=e^{-a_h/\tau_h}\mathbb E e^{-e/T},\\ C_h(x_h)&amp;=-\tau_h\log\mathbb E e^{-x_h/\tau_h}\\&amp;=a_h-\tau_h\log\mathbb E e^{-e/T}\\&amp;=\boxed{a_h+(\tau_h/T)C_T(e)}.\end{aligned}\]</div>
+<p>与 Session 7 Example 4 的共同数学机制是指数效用可将随机收入的评价压缩为指数函数的一个期望；不要把两处具体决策环境当成同一模型。此处所有成员的 CE 依赖总收益分布的方式都通过同一个 \(C_T(e)\)。</p>
+<h3>5.2 (ii) Hölder 不等式：所有规则的 CE 之和的上界</h3>
+<p>目标是对任何可行规则证明 \(\sum_h C_h(x_h)\le C_T(e)\)，不能一开始就套用只适用于有效规则的 (i)。把目标展开、除以 \(-T\)（反转不等号）并取指数，得到等价目标</p>
+<div class="eq">\[\mathbb E e^{-e/T}\le\prod_h(\mathbb E e^{-x_h/\tau_h})^{\tau_h/T}.\]</div>
+<p>广义 Hölder：若 \(f_h\ge0,\ p_h&gt;1,\ \sum_h1/p_h=1\)，则 \(\mathbb E\prod_h f_h\le\prod_h(\mathbb E f_h^{p_h})^{1/p_h}\)。本题取 \(p_h=T/\tau_h\)，故 \(1/p_h=\tau_h/T\)，加总为 1；再从所需右侧反推 \(f_h=e^{-x_h/T}\)。于是 \(f_h^{p_h}=e^{-x_h/\tau_h}\)，而资源约束给出 \(\prod_h f_h=e^{-e/T}\)。这就是目标不等式。取对数乘 \(-T\) 即得 CE 上界。</p>
+<p>有效规则由 (i) 直接达到等号：\(\sum_h C_h=\sum_h a_h+\sum_h(\tau_h/T)C_T=C_T\)。所以 \(\max_x\sum_h C_h(x_h)=C_T(e)\)。反过来，达到此上界的可行规则也必然有效率，因为 CE 严格保序，任何帕累托改善都会提高其和。</p>
+<h3>5.3 (iii) 补偿判据与统一偏好</h3>
+<p>要证明 \(C_T(e)\ge C_T(e')\) 当且仅当对 \(e'\) 的每一个分担规则 \(x'\)，存在 \(e\) 的分担规则 \(x\) 使 \(C_h(x_h)\ge C_h(x'_h)\) 对所有 \(h\) 成立。注意量词是任意旧规则、存在新规则。</p>
+<p>正向：取任意 \(x'\)。由 (ii)，\(\sum_h C_h(x'_h)\le C_T(e')\le C_T(e)\)。剩余可分配的 CE 为 \(\gamma=C_T(e)-\sum_h C_h(x'_h)\ge0\)。设目标个人 CE 为 \(C_h(x'_h)+(\tau_h/T)\gamma\)，根据 (i) 反解固定转移：</p>
+<div class="eq">\[a_h=C_h(x'_h)-(\tau_h/T)C_T(e)+(\tau_h/T)\gamma.\]</div>
+<p>加总得到 \(\sum_h a_h=0\)，故构造的线性规则可行有效，并给所有人至少原来的 CE。剩余价值按风险容忍度分配只是一种构造，并非唯一选择。反向：若 \(C_T(e)&lt;C_T(e')\)，选 \(e'\) 的有效规则 \(x'\)，其 CE 和等于 \(C_T(e')\)；任何新规则的 CE 和至多为 \(C_T(e)\)，因此至少一人严格变差。反例足以否定“每一个旧规则都能被补偿”。</p>
+<figure><svg class="plot" viewBox="0 0 640 290" role="img" aria-label="总确定性等价增加时帕累托前沿平行向右上移动">
+<path d="M65 20V255H600" class="axis"/><path d="M65 45L275 255" stroke="var(--orange)" stroke-width="2.5"/><path d="M150 20L385 255" stroke="var(--blue)" stroke-width="2.5"/><path d="M170 150V95H225V150Z" fill="var(--blue)" opacity=".15"/><path d="M170 150L225 95" class="guide"/><circle cx="170" cy="150" r="5" class="pt"/><circle cx="225" cy="95" r="5" class="ce"/><text x="38" y="20">C₂</text><text x="587" y="278">C₁</text><text x="88" y="78" class="or">旧前沿</text><text x="275" y="147" class="bl">新前沿</text><text x="145" y="169">旧规则</text><text x="235" y="90">新规则</text><text x="416" y="62" class="quiet">C₁+C₂=Cₜ(e)</text></svg><figcaption>固定总收益分布时，有效 CE 向量恰好形成超平面；两个成员时是斜率 −1 的直线。提高总 CE 相当于将前沿平行向东北移动。</figcaption></figure>
+<p>保持 \(a_h\) 跨项目固定，个人 CE 差恰为 \((\tau_h/T)[C_T(e)-C_T(e')]\)，所有成员排序一致。因为 \(C_T\) 的排序等价于 \(\mathbb E[-e^{-e/T}]\) 的排序，群体表现为单一 CARA 决策者，风险容忍度 \(T\) 大于每个成员，绝对风险厌恶 \(1/T\) 小于每个成员的 \(1/\tau_h\)。这不是宣称所有不同固定转移之间的选择都一致；共同排序依赖固定分担常数，补偿判据则允许重新安排它们。</p>
+</section>
+<section id="d"><h2>6. (d) 不同信念：风险分担与投机</h2>
+<h3>6.1 (i) 推导与反向验证</h3>
+<p>成员使用自己的正概率 \(\pi_h(s)\)。 (a) 不变，因为期望效用仍凹、在各状态资源上严格递增；但在每个状态的目标中 \(\pi_h(s)\) 不再能作为公共因子消掉。逐状态一阶条件为</p>
+<div class="eq">\[\theta_h\pi_h(s)u_h'(x_h(s))=\lambda(s),\qquad x_h(s)=\tau_h\log(\theta_h/\tau_h)+\tau_h\log\pi_h(s)-\tau_h\log\lambda(s).\]</div>
+<p>求和消去 \(\lambda(s)\)，与 (b) 相同的常数 \(a_h\) 之外，新增状态相关项：</p>
+<div class="eq">\[\boxed{x_h(s)=\frac{\tau_h}{T}e(s)+a_h+b_h(s)},\qquad b_h(s)=\sum_k\frac{\tau_h\tau_k}{T}\log\frac{\pi_h(s)}{\pi_k(s)},\quad\sum_h a_h=0.\]</div>
+<p>每一对 \(h,k\) 的项大小相等、符号相反，因此 \(\sum_h b_h(s)=0\) 对每个状态成立，规则可行。反向取 \(\theta_h=\tau_he^{a_h/\tau_h}\)，直接代入一阶条件，左边化成与 \(h\) 无关的 \(\exp(-e(s)/T)\prod_k\pi_k(s)^{\tau_k/T}\)，严格凹性与 (a) 即给效率。</p>
+<h3>6.2 双边押注与加权几何平均</h3>
+<p>某成员对状态 \(s\) 的主观概率越高于另一成员，该状态发生时从双边项获得的净转移越大。总押注项 \(b_h(s)&gt;0\) 当且仅当 \(\pi_h(s)&gt;\prod_k\pi_k(s)^{\tau_k/T}\)，即高于以风险容忍度为权重的几何平均。这个基准未必是归一化概率分布。由于双边项反对称，押注只在成员之间转移资源，不创造资源。</p>
+<p>例如两人 \(\tau_1=\tau_2=100\)，状态 A 的概率分别为 0.8 与 0.2，状态 B 则相反。\(b_1(A)=50\log4\approx69.31\)，\(b_1(B)=-69.31\)，\(b_2=-b_1\)。双方从各自信念看都认为押注有正期望金额收益；若总收益在所有状态都为 200、固定转移为零，实际分配如下：</p>
+<div class="tablewrap"><table class="numeric"><thead><tr><th>状态</th><th>总收益</th><th>共同信念：成员1/2</th><th>不同信念：成员1/2</th></tr></thead><tbody><tr><td>A</td><td>200</td><td>100 / 100</td><td>169.31 / 30.69</td></tr><tr><td>B</td><td>200</td><td>100 / 100</td><td>30.69 / 169.31</td></tr></tbody></table></div>
+<h3>6.3 (ii) Mutuality 失效，风险中性极限</h3>
+<p>\(x_h(s)-x_h(s')=(\tau_h/T)[e(s)-e(s')]+b_h(s)-b_h(s')\)。即使总收益相同，信念比率差异仍可能产生不同分配；因此 mutuality 一般不再成立。</p>
+<p>令 \(\tau_1=\tau_2=\tau\to\infty\)，其他风险容忍度固定。\(T=2\tau+\sum_{k\ge3}\tau_k\)。1 与 2 之间的押注系数 \(\tau^2/T\sim\tau/2\to\infty\)，在概率比不为 1 的状态其金额趋向正或负无穷；与其他成员之间的系数 \(\tau\tau_k/T\to\tau_k/2\) 保持有限。这里讨论的是双边状态依赖押注项，不是任意随 \(\tau\) 改变的 \(a_h\) 下个人收益的逐状态极限。</p>
+<figure><svg class="plot" viewBox="0 0 640 290" role="img" aria-label="两个成员风险容忍度同时增加时押注金额线性增长">
+<path d="M65 20V240H600" class="axis"/><path d="M65 240L565 40" class="curve"/><g class="quiet" text-anchor="middle"><text x="65" y="258">0</text><text x="315" y="258">250</text><text x="565" y="258">500</text><text x="320" y="280">双方风险容忍度 τ</text></g><text x="70" y="16">押注金额 |b₁(A)|</text><text x="570" y="38" class="bl">346.6</text><circle cx="165" cy="200" r="4.5" class="ce"/><text x="180" y="198">69.3</text></svg><figcaption>两人例子中 \(|b_1(A)|=\tau\log4/2\)。风险厌恶减少时，押注规模不断增长。</figcaption></figure>
+<p><strong>与 Kreps Problem 8.9 的联系。</strong> 真正风险中性时使用线性奖品效用（指数形式可正仿射标准化为 \(\tau[1-e^{-z/\tau}]\to z\)，而不能直接把原指数效用的常数极限当成风险中性效用）。若存在状态 \(s_0\) 满足 \(\pi_1(s_0)&gt;\pi_2(s_0)\)，选 \(q\) 严格介于两概率之间。在任意分配上附加给 1 的转移 \(d(s)=\mathbf1\{s=s_0\}-q\)，给 2 的转移为 \(-d(s)\)。两人的主观期望变化分别为 \(\pi_1(s_0)-q&gt;0\) 与 \(q-\pi_2(s_0)&gt;0\)。其他人不变，资源约束成立；无非负约束意味着对每个分配都可构造严格的双边改善，故没有有效分担规则。此为对原答案极限直觉的显式一般证明。</p>
+</section>
+<section id="e"><h2>7. (e) 有效风险分担的经验检验</h2>
+<p>恢复共同信念，令 \(\omega_h(s)\) 为成员的原始禀赋（收入），\(x_h(s)\) 为分担后的资源（消费），\(e(s)=\sum_h\omega_h(s)\)。由 (b) 直接得到</p>
+<div class="eq">\[\boxed{x_h(s)-x_h(s')=\frac{\tau_h}{T}[e(s)-e(s')]=\frac{\tau_h}{T}\sum_k[\omega_k(s)-\omega_k(s')]}.\]</div>
+<p>个人收入可以通过总资源影响个人消费；理论排除的是<strong>控制总量冲击后</strong>的额外个体收入敏感性。例如两位同等风险容忍度成员，收入从 \((100,100)\) 变成 \((40,160)\)，总量不变，零固定转移时消费仍为 \((100,100)\)；若收入变为 \((40,100)\)，消费变成 \((70,70)\)。</p>
+<p>将不同状态的限制应用到面板数据中的时期间变化（需要风险容忍度、分担权重和群体成员稳定等假设），估计</p>
+<div class="eq">\[\Delta x_{ht}=\beta_h\Delta e_t+\gamma\Delta\omega_{ht}+\varepsilon_{ht},\qquad H_0:\gamma=0,\quad \beta_h=\tau_h/T.\]</div>
+<p>注意允许总量暴露 \(\beta_h\) 异质，否则可能把不同风险容忍度误判为保险不足。在本题资源约束下，总消费与总收入相同。若 \(\tau_h\) 已知，将消费除以风险容忍度：</p>
+<div class="eq">\[\frac{x_{ht}}{\tau_h}=\frac{a_h}{\tau_h}+\frac{e_t}{T},\qquad \frac{x_{ht}}{\tau_h}=\alpha_h+\lambda_t+\gamma\omega_{ht}+\varepsilon_{ht},\quad H_0:\gamma=0.\]</div>
+<p>第一项可以被个体固定效应吸收，第二项由共同时间固定效应吸收。理论的检验是条件限制，并非看到 \(\gamma=0\) 就证明现实的保险机制完全有效；拒绝也可能来自信念异质、参数变化、测量误差等其他假设失效。参考答案指向 Townsend (1994) 与 Hayashi, Altonji &amp; Kotlikoff (1996) 的风险分担研究；这里不展开其具体识别设计。</p>
+</section>
+<section id="oral"><h2>8. 口试复习路线与易错点</h2>
+<p>先交代可行集、CARA 和风险容忍度。 (a) 明确充分性和必要性：凸性提供非负权重；可行转移排除零权重。 (b) 共同概率消掉，逐状态一阶条件取对数并加总；反向构造权重验证充分性，解释斜率、截距和 mutuality。 (c) 先推个人 CE，再用 Hölder 对任意规则给上界，最后用剩余 CE 反解 \(a_h\) 完成补偿判据两方向；区分固定常数的统一排序与重新安排转移的补偿。 (d) 恢复个人概率，得到双边对数概率比项，验证总和为零并完成逆向证明；说明无限风险容忍度与不存在有效规则的联系。 (e) 对两个状态作差，说明控制总量变化后个体收入的回归系数应为零。</p>
+<p class="note"><strong>最核心的联系：</strong> Proposition 8.10 将效率转换为加权优化；CARA 使风险与分配可分离；CE 将有效福利前沿线性化；不同信念使投机与保险并存；共同信念的 mutuality 提供经验限制。不要将有效率等同于公平，也不要将零福利权重等同于零收入。</p>
+</section>
+<p class="source">资料定位：MGTECON 600 PS2 Problem 4(a)–(e)，Session 7 Proposition 3 与 Example 4，Session 10 Proposition 3、§7、§11；Kreps (2013) Proposition 8.10、§8.5 与 Problems 8.8–8.9。证明路线参照课程解题材料；图形、反例、展开推导与口试说明为独立复习讲解。不在公开仓库存放原始材料或非公开答案。</p>
+<nav class="nextprev"><a href="q2.html">← Q2 · A modest gamble（Q3 待复习）</a><a href="index.html">Problem Set 2 目录 →</a></nav>
+<footer>Microeconomics · Micro 1 · PS2</footer>
+</article></main></div></body></html>

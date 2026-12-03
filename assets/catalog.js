@@ -65,7 +65,8 @@ window.MICRO_CATALOG = {
             {
               "id": "q4",
               "title": "Q4 · Risk sharing",
-              "status": "待复习"
+              "description": "帕累托效率、正权重、CARA 风险分担、集体 CE、信念差异与保险检验",
+              "path": "courses/micro-1/psets/ps2/q4.html"
             },
             {
               "id": "q5",

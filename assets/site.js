@@ -44,7 +44,7 @@ function initTermGlossary(){
   const terms=[...document.querySelectorAll("a.term-link[data-term]")];
   if(!terms.length)return;
   let dictionary=null, active=null, card=null, pinned=false, closeTimer=null, serial=0;
-  const request=fetch(to("glossary.html"),{credentials:"same-origin"}).then(r=>{
+  const request=fetch(to("glossary.html"),{credentials:"same-origin",cache:"no-cache"}).then(r=>{
     if(!r.ok)throw new Error("Glossary unavailable");
     return r.text();
   }).then(html=>{

@@ -9,44 +9,99 @@
 <p class="lede">追踪最大值定理中非空性假设的作用，并用开闭集论证说明何时一点非空推出处处非空。</p>
 <div class="meta"><span class="tag">Session 3</span><span class="tag">Correspondences</span><span class="tag">Berge</span></div>
 
-<div class="theorem"><strong>结论</strong><p>若只删除 Berge 定理的可行集非空性，而保留本题其余条件，则结论并不成立。但在连通参数空间上，一旦某个参数的可行集非空，就能推出所有参数的可行集非空。</p></div>
+<div class="theorem"><strong>核心结论与证明路线</strong>
+<p>删除 Berge 定理的非空值假设后，即使其他条件全部成立，也可能不存在任何最优解。但在原题的凸参数空间上，保留其余假设，只需某一个参数的可行集非空，就能推出所有参数的可行集非空。实际上，凸性可以弱化为连通性。</p>
+<p>(a) 验证辅助问题与原问题的最优解集合相同；(b) 说明非空性不能从其余假设直接推出；(c) 将可行集是否非空转换为参数空间中的开闭集问题，从局部性质推出全局结论。</p></div>
 <section id="setup"><h2>1. 定理的对象与条件</h2>
-<p>参数 \(\theta\in\Theta\subseteq\mathbb R^j\)，\(\Theta\) 凸；行动空间 \(X\subseteq\mathbb R^k\) 闭。可行集对应 \(A:\Theta\rightrightarrows X\)，目标 \(F:X\times\Theta\to\mathbb R\) 联合连续。定义值函数和最优解对应</p>
+<h3>1.1 原问题与辅助问题</h3>
+<p>原题考察 Kreps Appendix 4, Proposition A4.7 的早期印刷版本，并保留课程所用的符号。令参数空间 \(\Theta\subseteq\mathbb R^j\) 为凸集，行动空间 \(X\subseteq\mathbb R^k\) 为闭集。给定参数 \(\theta\)，可行集为 \(A(\theta)\subseteq X\)，目标函数 \(F:X\times\Theta\to\mathbb R\) 联合连续。定义</p>
 <div class="eq">\[f(\theta)=\sup_{x\in A(\theta)}F(x,\theta),\qquad Z(\theta)=\{x\in A(\theta):F(x,\theta)=f(\theta)\}.\]</div>
-<p>允许 \(\sup\varnothing=-\infty\)。\(A\) 下半连续。另有辅助对应 \(B\)，用于将优化限制在更容易控制的子集上：</p>
-<div class="tablewrap"><table><thead><tr><th>条件</th><th>含义</th></tr></thead><tbody><tr><td>\(B(\theta)\subseteq A(\theta)\)</td><td>限制后的行动仍可行</td></tr><tr><td>\(Z(\theta)\subseteq B(\theta)\)</td><td>不能丢掉原问题的最优点</td></tr><tr><td>\(\sup_{B(\theta)}F=f(\theta)\)</td><td>不能降低原问题的上确界</td></tr><tr><td>\(B\) 上半连续且局部有界</td><td>限制参数附近的可行点，并保留收敛极限</td></tr></tbody></table></div>
-<p>课程使用 Appendix 4 的序列表述。下半连续性：若 \(\theta_n\to\theta\) 且 \(x\in A(\theta)\)，可从足够后面的 \(A(\theta_n)\) 中选点 \(x_n\to x\)。上半连续性在本题使用的意义下保证：若 \(\theta_n\to\theta\)、\(x_n\in B(\theta_n)\) 且 \(x_n\to x\in X\)，则 \(x\in B(\theta)\)。局部有界性保证参数在 \(\theta\) 附近时，所有 \(B(\theta')\) 中的点落在同一有界区域内。它不等于所有参数的可行集全局有界。</p>
-<p>正常的最大值定理还要求每个 \(A(\theta)\) 非空；本题专门去掉这一条件。预期结论是 \(Z(\theta)\ne\varnothing\)、\(f\) 实值连续、\(Z\) 上半连续且局部有界。</p>
+<p>此时必须使用 sup 而不是 max：我们尚未证明上确界能够达到，也没有假设它一定有限。特别地，原题规定 \(\sup\varnothing=-\infty\)。\(Z(\theta)\) 是集合，可能为空，也可能包含多个最优点。</p>
+<p>普通版本的最大值定理通常要求可行集紧且连续。Kreps 的版本允许 \(A(\theta)\) 本身无界，甚至不具备上半连续性；只要找到一个较容易控制的辅助对应 \(B\)，就仍然可以分析最优化。例如，若 \(A(\theta)=[0,\infty)\)、\(F(x,\theta)=-(x-\theta)^2\)、\(\theta\in[0,1]\)，则可用 \(B(\theta)=[0,1]\) 代替无界的 \(A(\theta)\)，而不改变最大值和最优解。原题关于 \(B\) 的条件正是将这一思路一般化：</p>
+<div class="tablewrap"><table><thead><tr><th>原题条件</th><th>作用</th></tr></thead><tbody>
+<tr><td>3(i) \(B(\theta)\subseteq A(\theta)\)</td><td>辅助问题中的选择也在原问题中可行</td></tr>
+<tr><td>3(ii) \(Z(\theta)\subseteq B(\theta)\)</td><td>原问题已经存在的最优点不能被删去</td></tr>
+<tr><td>3(iii) \(\sup_{x\in B(\theta)} F(x,\theta)=f(\theta)\)</td><td>即使尚无最优点，也要求保留原上确界</td></tr>
+<tr><td>3(iv) \(B\) usc 且局部有界</td><td>控制附近的行动，使收敛子列的极限保持可行</td></tr>
+</tbody></table></div>
+<p>特别要区分 (ii) 与 (iii)。如果已知最优解存在，结合 (i)，(ii) 足以推出 (iii)。但若 \(Z(\theta)=\varnothing\)，(ii) 自动成立，无法保证限制到 \(B(\theta)\) 后上确界不变。比如固定一个参数，取 \(A=(0,1)\)、\(F(x)=x\)、\(B=\varnothing\)，则 \(Z=\varnothing\subseteq B\subseteq A\)，但两个上确界分别为 1 和 \(-\infty\)。因此在证明存在性之前，不能用 (ii) 代替 (iii)。</p>
+<h3>1.2 两种半连续性分别控制什么？</h3>
+<p>沿用 Session 3 §3 和 Kreps Appendix 4 的序列定义，而不是默认采用其他教材中的半连续性定义。</p>
+<div class="tablewrap"><table><thead><tr><th>条件</th><th>序列含义</th></tr></thead><tbody>
+<tr><td>\(A\) 下半连续（lsc）</td><td>\(\theta_n\to\theta,\ x\in A(\theta)\) 时，可为充分大的 \(n\) 选取 \(x_n\in A(\theta_n)\)，使 \(x_n\to x\)。</td></tr>
+<tr><td>\(B\) 上半连续（usc）</td><td>\(\theta_n\to\theta,\ x_n\in B(\theta_n),\ x_n\to x\in X\) 时，\(x\in B(\theta)\)。</td></tr>
+<tr><td>\(B\) 局部有界</td><td>对每个 \(\theta\)，存在其相对邻域和一个有界集合，包含该邻域所有参数处的 \(B(\theta')\)。</td></tr>
+</tbody></table></div>
+<p>LSC 从极限参数处的一个可行点出发，保证附近仍有点可以逼近它；USC 从附近参数处已经选出的点出发，保证其收敛极限不会被排除。两者都不负责凭空创造可行点：如果极限处 \(A(\theta)\) 为空，LSC 的要求自动成立；如果选点序列逃向无穷远，Kreps 的 USC 无法直接使用。这就是为什么局部有界性和闭性需要与 USC 配合。</p>
+<h3>1.3 非空性在 Berge 定理的哪一步发挥作用？</h3>
+<p>正常的课程版 Berge 定理还要求 \(A(\theta)\ne\varnothing\) 对所有参数成立，结论是最优解存在、\(f\) 实值连续，以及 \(Z\) usc 且局部有界。按照 Session 3 §6 的证明，第一步是存在性：\(A(\theta)\ne\varnothing\) 与 \(F\) 实值给出 \(f(\theta)&gt;-\infty\)，再由 (iii) 推出 \(B(\theta)\ne\varnothing\)。另一方面，令参数序列恒等于 \(\theta\)，由 \(B\) 的 usc 可知 \(B(\theta)\) 在 \(X\) 中闭；由于 \(X\) 闭，它在 \(\mathbb R^k\) 中也闭。局部有界性给出 \(B(\theta)\) 有界。因此 \(B(\theta)\) 是非空紧集，连续的 \(F(\cdot,\theta)\) 在其中取得最大值，再由 (i)、(iii) 知该点也是原问题的最优点。</p>
+<p>存在性建立以后，定理其余部分的关键论证可以概括为：</p>
+<div class="tablewrap"><table><thead><tr><th>目标</th><th>所用机制</th></tr></thead><tbody>
+<tr><td>\(\liminf_n f(\theta_n)\ge f(\theta)\)</td><td>由 \(A\) 的 lsc 逼近极限处的最优点，附近参数的最优值至少不低于这些候选点的值（取极限）。</td></tr>
+<tr><td>\(\limsup_n f(\theta_n)\le f(\theta)\)</td><td>取达到 limsup 的子列及其最优点；利用 \(Z\subseteq B\)、局部有界性、\(X\) 闭和 \(B\) 的 usc 得到极限可行点；连续性给出值的上界。</td></tr>
+<tr><td>\(Z\) usc 且局部有界</td><td>收敛的最优点仍可行；\(F\) 与 \(f\) 连续保证极限仍最优。局部有界性由 \(Z\subseteq B\) 继承。</td></tr>
+</tbody></table></div>
+<p>可见非空性不是无关紧要的技术假设。没有非空性，第一步的紧集可能是空集，后续“选取一个最优点”的论证就无法开始。本题只删除非空性，其他假设一概保留；不是要求重新证明整个 Berge 定理。</p>
 </section>
 <section id="a"><h2>2. (a) 两个约束问题具有同一最优解集合</h2>
-<p>固定任意 \(\theta\)，定义 \(Z_B(\theta)=\{x\in B(\theta):F(x,\theta)=\sup_{z\in B(\theta)}F(z,\theta)\}\)。要证明集合相等，分别证明包含关系。</p>
-<p>若 \(x\in Z(\theta)\)，由 \(Z\subseteq B\)，有 \(x\in B(\theta)\)；同时 \(F(x,\theta)=f(\theta)=\sup_BF\)，故 \(x\in Z_B(\theta)\)。反过来，若 \(x\in Z_B(\theta)\)，由 \(B\subseteq A\)，有 \(x\in A(\theta)\)，且 \(F(x,\theta)=\sup_BF=f(\theta)\)，故 \(x\in Z(\theta)\)。因此 \(Z_B(\theta)=Z(\theta)\)。</p>
-<p>这个证明只使用前三个集合/值函数条件，不使用连续性、局部有界性或凸性。空集也不构成例外：若 \(A(\theta)=\varnothing\)，则 \(B(\theta)=\varnothing\)，两个 argmax 集合都是空集。</p></section>
+<p>固定任意 \(\theta\)，记 \(Z_B(\theta)=\{x\in B(\theta):F(x,\theta)=\sup_{z\in B(\theta)}F(z,\theta)\}\)。由 (iii)，两个问题的上确界相等。因此，对任意 \(x\in B(\theta)\)，它若达到辅助问题的上确界，就达到原问题的上确界。集合相等由以下两个包含关系得到：</p>
+<p>若 \(x\in Z(\theta)\)，(ii) 给出 \(x\in B(\theta)\)，而 (iii) 给出 \(F(x,\theta)=f(\theta)=\sup_{z\in B(\theta)}F(z,\theta)\)，故 \(x\in Z_B(\theta)\)。反过来，若 \(x\in Z_B(\theta)\)，(i) 给出 \(x\in A(\theta)\)，(iii) 给出 \(F(x,\theta)=f(\theta)\)，故 \(x\in Z(\theta)\)。所以 \(Z_B(\theta)=Z(\theta)\)。</p>
+<p>证明没有假设任何最优点存在，也不需要连续性、局部有界性或凸性。两个最优解集合同时为空时，双向包含仍然成立。原题特意要求短证明，不需要将这一问扩展为最优化定理。</p>
+</section>
 <section id="b"><h2>3. (b) 删除非空性后的反例</h2>
-<p>取非空凸参数集 \(\Theta=[0,1]\)、闭行动空间 \(X=\mathbb R\)、\(F(x,\theta)=0\)，令所有参数处 \(A(\theta)=B(\theta)=\varnothing\)。目标连续；\(A\) 的下半连续性要求对 \(x\in A(\theta)\) 寻找逼近序列，但不存在这样的 \(x\)，所以条件空真；\(B\) 的图为空且闭，局部有界性也成立。包含关系和上确界等式全部成立。</p>
-<p>然而 \(Z(\theta)=\varnothing\)，且 \(f(\theta)=-\infty\)，不存在实值连续的值函数。最大值存在性定理需要非空紧集；空集本身虽是紧集，却不含任何能够达到最大值的点。</p>
+<p>构造反例时应先明确希望破坏的是最优解存在性，而不是连续性假设。最简单的方法是让每个参数的可行集都为空，使 \(A\) 的 LSC 失去实质约束，同时用同样为空的 \(B\) 保留所有包含关系和上确界条件。</p>
+<p>取 \(\Theta=[0,1]\)、\(X=\mathbb R\)、\(F(x,\theta)=0\)，令 \(A(\theta)=B(\theta)=\varnothing\) 对所有 \(\theta\) 成立。则 \(F\) 联合连续，\(\Theta\) 凸，\(X\) 闭。由于 \(A(\theta)\) 没有元素，LSC 定义中对每个 \(x\in A(\theta)\) 的要求空真。\(B\) 的图为空集，故 usc；其全部取值包含于任意固定有界集，故局部有界。</p>
+<p>在每个参数处，\(Z(\theta)=\varnothing\)，三个集合/上确界条件全部满足：</p>
+<div class="eq">\[Z(\theta)=B(\theta)=A(\theta)=\varnothing,\qquad
+\sup_{x\in B(\theta)}F(x,\theta)=\sup_{x\in A(\theta)}F(x,\theta)=-\infty.\]</div>
+<p>因此所有保留的假设均成立，但没有任何最优解，\(f\) 也不是实值函数。这就足以否定原定理的完整结论。注意空集本身是紧集；连续函数在紧集上取得最大值的定理还需要该紧集非空。接下来的 (c) 说明，在凸参数空间上，反例实际上只能发生在所有可行集都为空的情形。</p>
 </section>
 <section id="c"><h2>4. (c) 一点非空为何推出处处非空？</h2>
-<p>假定至少存在一个参数使 \(A(\theta)\ne\varnothing\)。将问题改写为关于参数子集的命题：</p>
+<h3>4.1 把问题转换为参数空间的开闭性</h3>
+<p>现在额外知道至少存在一个 \(\theta\in\Theta\) 使 \(A(\theta)\ne\varnothing\)。但这只提供一个起点，并没有说明其他参数的可行性。我们不能直接使用 Berge 定理，因为“每个参数的可行集均非空”正是待证的条件。</p>
+<p>定义非空参数的集合</p>
 <div class="eq">\[E:=\{\theta\in\Theta:A(\theta)\ne\varnothing\}.\]</div>
-<p>我们知道 \(E\ne\varnothing\)，目标是证明 \(E=\Theta\)。之所以引入 \(E\)，是因为各处可行集是否为空已经变成参数空间中的成员资格，而连通性能够排除非平凡的既开又闭子集。</p>
-<h3>第一步：\(E\) 在 \(\Theta\) 中相对开</h3>
-<p>固定 \(\theta\in E\)，选 \(x\in A(\theta)\)。对任意 \(\theta_n\to\theta\)，下半连续性提供足够后面的 \(x_n\in A(\theta_n)\)，因而这些 \(A(\theta_n)\) 非空，即 \(\theta_n\in E\)。如果 \(\theta\) 不是 \(E\) 的相对内点，就能对每个 \(n\) 在 \(\Theta\setminus E\) 中选择距离 \(\theta\) 不足 \(1/n\) 的参数，构造一条违反上述性质的序列。因此 \(E\) 开。</p>
-<h3>第二步：\(E\) 在 \(\Theta\) 中相对闭</h3>
-<p>设 \(\theta_n\in E\) 且 \(\theta_n\to\theta\in\Theta\)。我们想证明 \(A(\theta)\ne\varnothing\)。对每个 \(n\)，\(A(\theta_n)\ne\varnothing\)，且 \(F\) 实值，所以 \(f(\theta_n)&gt;-\infty\)。由于 \(B\) 的上确界也等于 \(f(\theta_n)\)，\(B(\theta_n)\) 不可能为空。选择 \(x_n\in B(\theta_n)\)。</p>
-<p>由 \(B\) 在 \(\theta\) 附近的局部有界性，序列尾部有界。Bolzano–Weierstrass 定理给出收敛子列 \(x_{n_k}\to x\)。由于 \(X\) 闭，极限 \(x\in X\)。而 \(\theta_{n_k}\to\theta\)，由 \(B\) 的上半连续性，\(x\in B(\theta)\subseteq A(\theta)\)。于是 \(\theta\in E\)。这证明 \(E\) 闭。</p>
-<div class="theorem"><strong>为什么必须用辅助对应 B？</strong><p>对 \(A\) 仅假设下半连续性，既不能保证任取的一列可行点有收敛子列，也不能保证极限仍可行。上确界相等先将非空性从 A 传给 B；B 的局部有界性与上半连续性负责将它传回极限处的 A。</p></div>
-<h3>第三步：利用连通性</h3>
-<p>凸集必连通。非空 \(E\) 既相对开又相对闭；若 \(E\ne\Theta\)，则 \(E\) 与 \(\Theta\setminus E\) 是将 \(\Theta\) 分割为两个非空互不相交相对开集的分割，与连通性矛盾。因此 \(E=\Theta\)。凸性只在此处使用，连通性本身就足够。</p>
+<p>目标是由 \(E\ne\varnothing\) 推出 \(E=\Theta\)。原题关于参数空间的唯一整体几何假设是凸性，因此可以尝试使用其蕴含的连通性：非空的、既相对开又相对闭的子集只能是整个连通空间。接下来需要证明两个方向的稳定性：已知可行的参数轻微变化后仍可行（开）；一列可行参数收敛到域内一点，该点也可行（闭）。这与 LSC 和 USC 的两个方向正好对应，但第二步不能直接作用于 \(A\)。</p>
+<h3>4.2 第一步：\(E\) 在 \(\Theta\) 中相对开</h3>
+<p>固定 \(\theta\in E\)，于是存在 \(x\in A(\theta)\)。反设 \(\theta\) 不是 \(E\) 在 \(\Theta\) 中的相对内点，那么对每个 \(n\ge1\)，可取 \(\theta_n\in\Theta\setminus E\) 使 \(\|\theta_n-\theta\|&lt;1/n\)。这里 \(\theta_n\to\theta\)，但 \(A(\theta_n)=\varnothing\) 对所有 \(n\) 成立。</p>
+<p>由 \(A\) 的下半连续性，针对已经固定的 \(x\in A(\theta)\) 和这条参数序列，存在 \(N\) 及 \(x_n\in A(\theta_n)\)（\(n\ge N\)）使 \(x_n\to x\)。然而这些集合全部为空，连选点都不可能。矛盾。因此 \(\theta\) 有一个完全包含在 \(E\) 中的相对邻域，故 \(E\) 相对开。</p>
+<p>这里仅使用 \(A\) 的 LSC；并不需要真正计算逼近点。LSC 保证这些点最终存在，就足以推出非空性在局部保持。</p>
+<h3>4.3 第二步：\(E\) 在 \(\Theta\) 中相对闭</h3>
+<p>取任意序列 \(\theta_n\in E\) 且 \(\theta_n\to\theta\in\Theta\)，需要证明 \(A(\theta)\ne\varnothing\)。自然的思路是从各个非空可行集中选点，再设法将这些点的极限放进 \(A(\theta)\)。然而直接选择 \(x_n\in A(\theta_n)\) 有两个困难：序列可能无界，并且即使存在收敛子列，也没有 \(A\) 的 USC 来保证极限可行。这正是需要辅助对应 \(B\) 的地方。</p>
+<p>先注意，在原题假设下对任意参数 \(\vartheta\) 有</p>
+<div class="eq">\[A(\vartheta)\ne\varnothing\quad\Longleftrightarrow\quad B(\vartheta)\ne\varnothing.\tag{1}\]</div>
+<p>从右向左由 (i) 立即得到；从左向右，取 \(a\in A(\vartheta)\)，则 \(f(\vartheta)\ge F(a,\vartheta)&gt;-\infty\)。由 (iii)，辅助问题的上确界也大于 \(-\infty\)，所以 \(B(\vartheta)\) 不可能为空。这个论证不需要假设上确界已达到，也不要求 \(f(\vartheta)\) 此时已经被证明有限。不能以 \(Z(\vartheta)\subseteq B(\vartheta)\) 作为非空性的理由，因为 \(Z(\vartheta)\) 的非空性尚未证明。</p>
+<p>由 (1)，每个 \(B(\theta_n)\) 非空，任选 \(x_n\in B(\theta_n)\)。\(B\) 在 \(\theta\) 处的局部有界性给出一个共同的有界集合，包含充分大的 \(n\) 对应的所有 \(B(\theta_n)\)，所以序列尾部有界。由 Bolzano–Weierstrass 定理，存在收敛子列 \(x_{n_k}\to x\in\mathbb R^k\)。因为 \(x_{n_k}\in X\) 且 \(X\) 闭，有 \(x\in X\)。同时 \(\theta_{n_k}\to\theta\)，于是 \(B\) 的 USC 给出 \(x\in B(\theta)\)。最后由 (i)，\(x\in A(\theta)\)，故 \(\theta\in E\)。</p>
+<div class="theorem"><strong>闭性证明的依赖链</strong>
+<div class="eq">\[\theta_n\in E
+\xrightarrow{\text{(iii), }F\text{ 实值}} B(\theta_n)\ne\varnothing
+\xrightarrow{\text{选点、局部有界}}(x_{n_k})\text{ 收敛}\]</div>
+<div class="eq">\[x_{n_k}\to x
+\xrightarrow{X\text{ 闭}}x\in X
+\xrightarrow{B\text{ usc}}x\in B(\theta)
+\xrightarrow{\text{(i)}}x\in A(\theta).\]</div>
+<p>证明只需要得到一个极限可行点，无需证明它是最优点。Bolzano–Weierstrass 给出子列，而非整个序列的收敛；这里存在一个子列已足够。</p></div>
+<h3>4.4 第三步：利用连通性完成全局证明</h3>
+<p>因为 \(\Theta\) 凸，对任意两点，连接它们的线段都包含在 \(\Theta\) 中，所以 \(\Theta\) 路径连通，从而连通。若 \(E\ne\Theta\)，则 \(E\) 与 \(\Theta\setminus E\) 都非空、相对开、互不相交，且并集为 \(\Theta\)，这与连通性矛盾。因此 \(E=\Theta\)。</p>
 <figure><svg viewBox="0 0 680 182" class="plot" role="img" aria-label="连通参数区间与不连通参数空间的区别">
 <text x="40" y="22">连通参数区间</text><path d="M40 55H630" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/><text x="335" y="83" text-anchor="middle">E 非空且相对开闭，只能覆盖整个区间</text>
 <text x="40" y="122">不连通参数空间</text><path d="M40 149H290" stroke="var(--blue)" stroke-width="6" stroke-linecap="round"/><path d="M380 149H630" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/><text x="165" y="173" text-anchor="middle">E = [0,1]</text><text x="505" y="173" text-anchor="middle">补集 = [2,3]</text>
-</svg><figcaption>相对拓扑依赖参数空间本身。右下两个分量在各自的相对拓扑中都开且闭。</figcaption></figure>
-<p>若放弃连通性，取 \(\Theta=[0,1]\cup[2,3]\)，\(A=B=\{0\}\) 在第一分量，\(A=B=\varnothing\) 在第二分量，\(F\equiv0\)。所有其他条件保持，但只有第一分量非空。</p>
+</svg><figcaption>相对拓扑依赖参数空间本身。下方两个分量都在整个不连通参数空间的相对拓扑中既开又闭。</figcaption></figure>
+<p>凸性只在第三步使用，连通性本身已经充分。(c) 的答案也可概括成一个二分结论：在所有保留条件和连通性下，要么每个可行集都为空，要么每个可行集都非空。第二种情形恢复正常 Berge 定理的全部假设，因此也恢复最优解存在、值函数连续等结论。</p>
+<h3>4.5 检查假设：为什么不能省掉连通性或局部有界性？</h3>
+<p>去掉连通性：取 \(\Theta=[0,1]\cup[2,3]\)、\(X=\mathbb R\)、\(F\equiv0\)。在第一分量令 \(A=B=\{0\}\)，在第二分量令 \(A=B=\varnothing\)。由于两分量有正距离，任意收敛到域内一点的参数序列最终处于同一分量，故 \(A\) lsc、\(B\) usc；局部有界和其余条件也成立。但 \(E=[0,1]\) 是真子集。这个反例说明连通性不能直接省去。</p>
+<details><summary>补充反例：保留 USC，但允许可行点逃向无穷远</summary>
+<p>取 \(\Theta=[0,1]\)、\(X=\mathbb R\)、\(F\equiv0\)，令 \(A(\theta)=B(\theta)=\{1/\theta\}\)（\(\theta&gt;0\)），而 \(A(0)=B(0)=\varnothing\)。在正参数处，单值函数 \(1/\theta\) 连续；在 0 处，\(A\) 的 LSC 自动成立，而来自正参数的选点发散，不存在收敛到有限 \(x\) 的选点序列，因此 \(B\) 仍满足 Kreps 的 USC。三个集合/值条件成立，但在 0 处局部有界性失败，\(E=(0,1]\) 相对开而不相对闭。这精确展示了闭性证明中局部有界性如何阻止非空性在极限处消失。</p></details>
 </section>
 <section id="oral"><h2>5. 口试重建与依赖关系</h2>
-<p>(a) 双向包含关系；(b) 处处为空的对应；(c) 定义 E，分别用 A 的 LSC 证明开，用 sup 相等将非空性传给 B，再用局部有界、收敛子列、X 闭与 B 的 USC 证明闭，最后调用连通性。任何时候都应明确是在 \(\Theta\) 的相对拓扑中讨论开闭，而不是在整个 \(\mathbb R^j\) 中讨论。Q1 的标签函数证明与这里共享连通性工具。</p>
-<details><summary>进一步理解：紧性与存在性</summary><p>若 \(A(\theta)\ne\varnothing\)，上确界相等迫使 \(B(\theta)\ne\varnothing\)；上半连续性使其在 X 中闭，局部有界性使其有界。X 本身闭，因此 \(B(\theta)\) 是非空紧集，连续 \(F(\cdot,\theta)\) 可以在其上达到最大值。再由 (a) 转回原问题。</p></details>
+<div class="tablewrap"><table><thead><tr><th>小问</th><th>重建时的关键转折</th></tr></thead><tbody>
+<tr><td>(a)</td><td>固定参数、定义辅助 argmax；用 (i)–(iii) 做双向包含。</td></tr>
+<tr><td>(b)</td><td>构造处处为空的对应；解释 LSC 的空真与 USC 的闭图；检验所有其余条件。</td></tr>
+<tr><td>(c) 开</td><td>固定极限处的可行点；LSC 排除任意趋近该点的不可行参数序列。</td></tr>
+<tr><td>(c) 闭</td><td>先用上确界相等把非空性传给 \(B\)，再选点、取收敛子列、保留极限可行性。</td></tr>
+<tr><td>(c) 全局</td><td>非空相对开闭集 + 连通性；明确凸性仅用于这一步。</td></tr>
+</tbody></table></div>
+<p>最值得掌握的是两种结构识别：第一，遇到“某处成立能否推出处处成立”且定义域连通的问题，可以将目标性质编码为参数子集，分别证明相对开与相对闭（参见 <a href="q1.html#cd">Q1 的标签函数证明</a>）；第二，遇到极限处存在性问题，可从附近的非空集合选点，再寻找有界性和闭图条件。注意 (c) 本身不使用 \(F\) 的联合连续性或 \(Z(\theta)\subseteq B(\theta)\)：它只需 \(F\) 实值、(i)、(iii)、\(A\) 的 LSC、\(B\) 的 USC 与局部有界性、\(X\) 闭及参数空间连通。这与完整 Berge 定理的证明所需条件不同。</p>
 </section>
 <p class="source">资料定位：MGTECON 600 Problem Set 1, Problem 2；Kreps, Appendix 4、Ch. 3；Session 3。此页为独立整理的个人复习讲解与证明推导，不是课程官方解答；原始材料留在私人课程资料库。</p>
 <nav class="nextprev"><a href="q1.html">← Q1 · Continuous choice</a><a href="q3.html">Q3 · Lagrange conditions →</a></nav><footer>Microeconomics · Micro 1 · PS1</footer>

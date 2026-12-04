@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>数学术语速查 | Microeconomics</title><link rel="stylesheet" href="assets/site.css"><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1.02}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><script defer src="assets/catalog.js"></script><script defer src="assets/site.js"></script></head>
+<body data-page="glossary" data-course="" data-group="" data-question="">
+<header><button id="navtoggle" aria-label="打开目录">目录</button><a class="brand" href="index.html">Microeconomics</a><span class="course">PHD CORE · REVIEW LIBRARY</span><div class="spacer"></div><button id="theme" aria-label="切换深浅模式">深色模式</button><button onclick="window.print()">打印 / PDF</button></header>
+<div class="layout"><aside id="sidebar" aria-label="课程目录"><input id="search" type="search" placeholder="搜索导航…" aria-label="搜索导航"><div id="searchresults" aria-live="polite"></div><div id="navigation"></div><noscript><a href="index.html">知识库首页</a></noscript></aside><main><article id="top"><div class="eyebrow">Reference / Mathematical glossary</div><h1>数学术语速查</h1><p class="lede">独立于证明正文的定义参考。页面内的术语链接可直接悬停查看这些定义。</p><div class="tablewrap glossary-index"><a href="#lipschitz-1">1-Lipschitz（1-利普希茨连续）</a>
+<a href="#hausdorff">Hausdorff 距离</a>
+<a href="#reverse-triangle">反三角不等式</a>
+<a href="#locally-constant">局部常值（locally constant）</a>
+<a href="#connected">连通性（connectedness）</a>
+<a href="#relative-open">相对开集 / 相对闭集</a>
+<a href="#clopen">既开又闭（clopen）</a>
+<a href="#ivt">中间值定理（Intermediate Value Theorem）</a>
+<a href="#subspace">子空间（subspace）</a>
+<a href="#antipodal">对径点（antipodal points）</a>
+<a href="#single-selection">单值选择规则</a>
+<a href="#compact">紧性（compactness）</a>
+<a href="#subsequence">收敛子列</a>
+<a href="#lsc-correspondence">对应的下半连续性（LSC）</a>
+<a href="#usc-correspondence">对应的上半连续性（Kreps 的 USC）</a>
+<a href="#berge">Berge 最大值定理（课程版本）</a>
+<a href="#epsilon-delta">ε–δ 连续性</a></div>
+<section id="lipschitz-1" class="glossary-entry"><h2>1-Lipschitz（1-利普希茨连续）</h2><div data-definition><p>设 \(f:(X,d_X)\to(Y,d_Y)\)。若对任意 \(x,x'\in X\)，</p><div class="term-math">\[d_Y(f(x),f(x'))\le d_X(x,x'),\]</div><p>则称 \(f\) 为 1-Lipschitz。输出的变化距离不会超过输入的变化距离，因此 \(f\) 一致连续。常数 1 是距离放大的上界，不表示两边总相等。</p></div></section>
+<section id="hausdorff" class="glossary-entry"><h2>Hausdorff 距离</h2><div data-definition><p>对度量空间中的非空有限集（或非空紧集）\(A,A'\)，</p><div class="term-math">\[d_H(A,A')=\max\{\max_{a\in A}d(a,A'),\ \max_{a'\in A'}d(a',A)\},\]</div><p>其中 \(d(x,S)=\min_{s\in S}d(x,s)\)。\(d_H(A,A')\le r\) 等价于每个 \(a\in A\) 都存在 \(a'\in A'\) 使 \(d(a,a')\le r\)，且反向也成立。内层最小值由非空有限性或紧性保证取得。</p></div></section>
+<section id="reverse-triangle" class="glossary-entry"><h2>反三角不等式</h2><div data-definition><p>对任意向量 \(v,w\)，</p><div class="term-math">\[\|v+w\|\ge\|v\|-\|w\|.\]</div><p>由普通三角不等式 \(\|v\|=\|(v+w)-w\|\le\|v+w\|+\|w\|\) 移项得到。它常用于给距离建立下界。</p></div></section>
+<section id="locally-constant" class="glossary-entry"><h2>局部常值（locally constant）</h2><div data-definition><p>函数 \(f:X\to Y\) 局部常值，指对每个 \(x\in X\)，存在 \(x\) 的邻域 \(U\)，使所有 \(z\in U\) 都满足 \(f(z)=f(x)\)。它必然连续；若定义域连通，则必为全局常值。不同点的邻域大小可以不同。</p></div></section>
+<section id="connected" class="glossary-entry"><h2>连通性（connectedness）</h2><div data-definition><p>空间 \(X\) 连通，是指不能把 \(X\) 分成两个不相交、非空且在 \(X\) 中相对开的集合。等价地，\(X\) 中既开又闭的集合只有 \(\varnothing\) 和 \(X\)。实数区间是连通的。</p></div></section>
+<section id="relative-open" class="glossary-entry"><h2>相对开集 / 相对闭集</h2><div data-definition><p>设 \(E\subseteq X\subseteq\mathbb R^k\)。若存在欧氏空间开集 \(O\)，使 \(E=X\cap O\)，则 \(E\) 在 \(X\) 中相对开。等价地，每个 \(x\in E\) 都有一个小球，其与 \(X\) 的交集包含于 \(E\)。若 \(X\setminus E\) 相对开，则 \(E\) 相对闭。</p></div></section>
+<section id="clopen" class="glossary-entry"><h2>既开又闭（clopen）</h2><div data-definition><p>集合 \(E\subseteq X\) 若在 \(X\) 的相对拓扑中同时是开集与闭集，就称为 clopen。也就是 \(E\) 及其补集都相对开。若 \(X\) 连通且 \(E\ne\varnothing\)，则必有 \(E=X\)。</p></div></section>
+<section id="ivt" class="glossary-entry"><h2>中间值定理（Intermediate Value Theorem）</h2><div data-definition><p>若 \(f:[a,b]\to\mathbb R\) 连续，那么介于 \(f(a)\) 与 \(f(b)\) 之间的每个实数 \(v\)，都存在 \(c\in[a,b]\) 使 \(f(c)=v\)。特别地，端点函数值严格异号时，区间内部至少有一个零点。</p></div></section>
+<section id="subspace" class="glossary-entry"><h2>子空间（subspace）</h2><div data-definition><p>这里指度量或拓扑子空间，不是线性代数中的向量子空间。若 \(S\subseteq X\)，沿用 \(X\) 的距离（或相对拓扑）就得到子空间 \(S\)。连续函数限制到子空间后仍连续。</p></div></section>
+<section id="antipodal" class="glossary-entry"><h2>对径点（antipodal points）</h2><div data-definition><p>单位圆上的一对对径点为 \(a\) 与 \(-a\)，其中 \(\|a\|=1\)。两点位于同一直径的两端，距离为 \(\|a-(-a)\|=2\)。</p></div></section>
+<section id="single-selection" class="glossary-entry"><h2>单值选择规则</h2><div data-definition><p>对非空菜单族 \(\mathcal F\)，单值选择规则是函数 \(c:\mathcal F\to X\)，满足 \(c(A)\in A\) 对每个 \(A\in\mathcal F\) 成立。输出是一个元素，不是一个元素集合。</p></div></section>
+<section id="compact" class="glossary-entry"><h2>紧性（compactness）</h2><div data-definition><p>在有限维欧氏空间中，集合紧当且仅当它闭且有界。等价地，集合内任意序列都有收敛到集合内某点的子列。非空紧集上的实值连续函数能达到最大值和最小值。</p></div></section>
+<section id="subsequence" class="glossary-entry"><h2>收敛子列</h2><div data-definition><p>从序列 \((x_n)\) 中依次选取严格递增的指标 \(n_1&lt;n_2&lt;\cdots\)，得到子列 \((x_{n_k})\)。若 \(x_{n_k}\to x\)，它就是收敛子列。整个序列不一定收敛。</p></div></section>
+<section id="lsc-correspondence" class="glossary-entry"><h2>对应的下半连续性（LSC）</h2><div data-definition><p>按 Kreps Appendix 4 的序列表述：若 \(\theta_n\to\theta\) 且 \(x\in A(\theta)\)，则对充分大的 \(n\) 可选取 \(x_n\in A(\theta_n)\)，使 \(x_n\to x\)。含义是极限参数处的每个可行点都能被附近参数处的可行点逼近。</p></div></section>
+<section id="usc-correspondence" class="glossary-entry"><h2>对应的上半连续性（Kreps 的 USC）</h2><div data-definition><p>按 Kreps Appendix 4 的表述：若 \(\theta_n\to\theta\)、\(x_n\in A(\theta_n)\) 且 \(x_n\to x\) 属于行动空间，则 \(x\in A(\theta)\)。它是闭图式条件；与一些教材采用的开集式 upper hemicontinuity 不应不加条件地混用。</p></div></section>
+<section id="berge" class="glossary-entry"><h2>Berge 最大值定理（课程版本）</h2><div data-definition><p>设目标 \(F(x,\theta)\) 联合连续，\(A(\theta)\) 非空且下半连续。若存在上半连续、局部有界的辅助对应 \(B\)，满足 \(Z(\theta)\subseteq B(\theta)\subseteq A(\theta)\)，且限制到 \(B\) 不改变上确界（行动空间闭），则最优解存在，值函数连续，最优解对应 \(Z\) 上半连续且局部有界。详见 Session 3 与 PS1 Q2。</p></div></section>
+<section id="epsilon-delta" class="glossary-entry"><h2>ε–δ 连续性</h2><div data-definition><p>设 \(f:(X,d_X)\to(Y,d_Y)\)。\(f\) 在 \(x\) 处连续，是指对任意 \(\epsilon>0\)，存在 \(\delta>0\)，使 \(d_X(x,x')&lt;\delta\Rightarrow d_Y(f(x),f(x'))&lt;\epsilon\) 对所有 \(x'\in X\) 成立。若每一点都满足，则函数连续。</p></div></section>
+<p class="source">术语释义为独立整理；对应连续性及最大值定理沿用 Kreps Appendix 4 与 MGTECON 600 Session 3 的约定。</p><footer>Microeconomics · Glossary</footer></article></main></div></body></html>

@@ -13,15 +13,15 @@
 <p>闭单位圆盘上的非空有限菜单不存在处处连续的单值选择规则。(a)–(d) 通过对径点旋转构造矛盾；(e) 说明区间上的最大值规则为何不受这一障碍影响；(f) 将连续选择的不可能性转化为连续效用函数不能保证处处唯一最优的结论。</p></div>
 <section id="setup"><h2>1. 题目设定与证明构思</h2>
 <h3>1.1 菜单、选择规则与 Hausdorff 距离</h3>
-<p>在 Kreps Chapter 1 中，选择函数可以返回集合。本题要求从每个菜单中选出恰好一个元素。令 \(X=\{x\in\mathbb R^2:\|x\|\le1\}\)，\(\mathcal F\) 为 \(X\) 的所有非空有限子集。单值选择规则是函数 \(c:\mathcal F\to X\)，满足 \(c(A)\in A\)。有限菜单中选出一个元素本身没有困难，真正的问题是能否同时要求规则连续。</p>
-<p>由于 \(c\) 的自变量是菜单而不是点，首先需要定义两个集合之间的距离。原题使用 Hausdorff 距离：</p>
+<p>在 Kreps Chapter 1 中，选择函数可以返回集合。本题要求从每个菜单中选出恰好一个元素。令 \(X=\{x\in\mathbb R^2:\|x\|\le1\}\)，\(\mathcal F\) 为 \(X\) 的所有非空有限子集。<a class="term-link" data-term="single-selection" href="../../../../glossary.html#single-selection">单值选择规则</a>是函数 \(c:\mathcal F\to X\)，满足 \(c(A)\in A\)。有限菜单中选出一个元素本身没有困难，真正的问题是能否同时要求规则连续。</p>
+<p>由于 \(c\) 的自变量是菜单而不是点，首先需要定义两个集合之间的距离。原题使用 <a class="term-link" data-term="hausdorff" href="../../../../glossary.html#hausdorff">Hausdorff 距离</a>：</p>
 <div class="eq">\[d(A,A')=\max\left\{\max_{a\in A}\min_{a'\in A'}\|a-a'\|,\ \max_{a'\in A'}\min_{a\in A}\|a-a'\|\right\}.\]</div>
 <p>内层最小值衡量一个点到另一个集合的距离，外层最大值要求接近性对集合中每个点都成立。\(d(A,A')\le r\) 意味着两个方向都成立：\(A\) 的每个点在 \(A'\) 中有距离不超过 \(r\) 的点，反之亦然。例如 \(A=\{(0,0)\},A'=\{(0,0),(1,0)\}\)，从 \(A\) 到 \(A'\) 的最大点集距离为零，但反向为 1，所以 \(d(A,A')=1\)。这一距离不记录元素编号，也不要求两个菜单元素个数相同。</p>
 <p>规则 \(c\) 连续是指：对每个 \(A\in\mathcal F\) 与 \(\epsilon&gt;0\)，存在 \(\delta&gt;0\)，使</p>
 <div class="eq">\[d(A,A')&lt;\delta\quad\Longrightarrow\quad
 \|c(A')-c(A)\|&lt;\epsilon\qquad\forall A'\in\mathcal F.\]</div>
 <h3>1.2 为什么构造对径点旋转？</h3>
-<p>若连续规则在整个 \(\mathcal F\) 上存在，它限制在任何子空间上仍连续。因此，只需找到一个特殊的菜单族，使单值、可行与连续这三个要求无法同时成立。原题选取</p>
+<p>若连续规则在整个 \(\mathcal F\) 上存在，它限制在任何<a class="term-link" data-term="subspace" href="../../../../glossary.html#subspace">子空间</a>上仍连续。因此，只需找到一个特殊的菜单族，使单值、可行与连续这三个要求无法同时成立。原题选取</p>
 <div class="eq">\[a_\theta^1=(\cos\theta,\sin\theta),\quad
 a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 \qquad\theta\in[0,\pi].\]</div>
@@ -37,7 +37,7 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <p>反设连续单值规则存在。不失一般性，令 \(c(A_0)=a_0^1\)（若初始选中另一点，可交换两个标签进行对称论证）。定义 \(\hat c(\theta)=i\) 当且仅当 \(c(A_\theta)=a_\theta^i\)。注意区分三个对象：\(A_\theta\) 是无序菜单，\(c(A_\theta)\) 是选中的实际点，\(\hat c(\theta)\in\{1,2\}\) 是用于追踪选点的标签。两个点始终不同，因此标签函数定义良好。</p>
 </section>
 <section id="a"><h2>2. (a) 建立菜单路径的连续性</h2>
-<p>目标是证明 \(d(A_\theta,A_{\theta'})\le|\theta-\theta'|\)。由于 Hausdorff 距离包含对另一个菜单的最小化，只需为每个点找到一个距离足够小的候选点，而不必确定真正的最近点。自然的候选是同标签的点。</p>
+<p>目标是证明 \(d(A_\theta,A_{\theta'})\le|\theta-\theta'|\)。由于 <a class="term-link" data-term="hausdorff" href="../../../../glossary.html#hausdorff">Hausdorff 距离</a>包含对另一个菜单的最小化，只需为每个点找到一个距离足够小的候选点，而不必确定真正的最近点。自然的候选是同标签的点。</p>
 <div class="eq">\[\begin{aligned}
 \|a_\theta^1-a_{\theta'}^1\|^2
 &=(\cos\theta-\cos\theta')^2+(\sin\theta-\sin\theta')^2\\
@@ -68,7 +68,7 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <div class="eq">\[a_{\theta'}^j-a_\theta^i
 =\underbrace{a_\theta^j-a_\theta^i}_{\text{旧两点之差}}
 +\underbrace{a_{\theta'}^j-a_\theta^j}_{\text{标签 }j\text{ 的移动}}.\]</div>
-<p>由反三角不等式 \(\|v+w\|\ge\|v\|-\|w\|\)，以及对径点性质，有</p>
+<p>由<a class="term-link" data-term="reverse-triangle" href="../../../../glossary.html#reverse-triangle">反三角不等式</a> \(\|v+w\|\ge\|v\|-\|w\|\)，以及<a class="term-link" data-term="antipodal" href="../../../../glossary.html#antipodal">对径点</a>性质，有</p>
 <div class="eq">\[\begin{aligned}
 \|a_{\theta'}^j-a_\theta^i\|
 &\ge\|a_\theta^j-a_\theta^i\|-\|a_{\theta'}^j-a_\theta^j\|\\
@@ -90,8 +90,8 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <text x="223" y="167" text-anchor="end" class="or">移动距离</text><text x="489" y="234" text-anchor="middle" class="bl">半径 1</text><text x="325" y="172" text-anchor="middle" class="quiet">旧两点距离 2</text>
 <text x="325" y="291" text-anchor="middle" class="quiet">示意：θ=0，θ′=π/6；虚线圆是旧选点的连续性邻域</text></svg>
 <figcaption>蓝色虚线圆以旧选点为中心，半径等于单位圆半径，即 1。若连续性保证新选点位于其中，而另一分支在圆外，则新选点只能沿原分支移动。橙色实线表示标签 j 的移动距离；从旧两点的距离 2 中减去这段距离，就得到待估距离的下界。图中的角度仅用于说明几何关系。</figcaption></figure>
-<p>由 (3)，真正的新选点离旧选点不足 1；由 (4)，标签 j 的新点离旧选点超过 1。所以 \(c(A_{\theta'})\ne a_{\theta'}^j\)，只能等于 \(a_{\theta'}^i\)。这证明 \(\hat c(\theta')=\hat c(\theta)\)。由于 \(\theta\) 任意，\(\hat c\) 在整个区间上局部常值；端点的邻域取与 \([0,\pi]\) 的交集。</p>
-<p>局部不变的是标签，而不是实际点的位置。这里不需要寻找适用于整个区间的统一步长 \(\eta\)；下一问的连通性会把局部常值转化为全局常值。</p>
+<p>由 (3)，真正的新选点离旧选点不足 1；由 (4)，标签 j 的新点离旧选点超过 1。所以 \(c(A_{\theta'})\ne a_{\theta'}^j\)，只能等于 \(a_{\theta'}^i\)。这证明 \(\hat c(\theta')=\hat c(\theta)\)。由于 \(\theta\) 任意，\(\hat c\) 在整个区间上<a class="term-link" data-term="locally-constant" href="../../../../glossary.html#locally-constant">局部常值</a>；端点的邻域取与 \([0,\pi]\) 的交集。</p>
+<p>局部不变的是标签，而不是实际点的位置。这里不需要寻找适用于整个区间的统一步长 \(\eta\)；下一问的<a class="term-link" data-term="connected" href="../../../../glossary.html#connected">连通性</a>会把局部常值转化为全局常值。</p>
 </section>
 <section id="cd"><h2>4. (c)–(d) 标签交换与全局矛盾</h2>
 <h3>4.1 (c) 端点集合相同，但标签不同</h3>
@@ -99,38 +99,38 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <div class="eq">\[c(A_\pi)=c(A_0)=a_0^1=a_\pi^2.\]</div>
 <p>因此 \(\hat c(\pi)=2\)，而 \(\hat c(0)=1\)。这里仅使用集合相等及函数的定义，没有使用连续性。</p>
 <h3>4.2 (d) 连通性排除标签变化</h3>
-<p>由 (b)，\(\hat c:[0,\pi]\to\{1,2\}\subseteq\mathbb R\) 局部常值，因而连续。由 (c)，两个端点分别取值 1 和 2。中间值定理要求存在 \(\theta^*\in(0,\pi)\) 使 \(\hat c(\theta^*)=3/2\)，但其值域只含 1 和 2，矛盾。</p>
-<p>本题不排除沿参数连续追踪一个点，例如 \(\theta\mapsto a_\theta^1\) 本身连续。但这一追踪无法定义为无序菜单上的函数，因为 \(A_0=A_\pi\) 时它返回了两个不同的点。正是这个局部可行与全局一致之间的冲突，证明了连续单值选择规则不存在。</p>
-<details><summary>与 Q2 的开闭集证明相联系</summary><p>令 \(E=\{\theta:\hat c(\theta)=1\}\)。局部常值保证 \(E\) 和补集都相对开，因此 \(E\) 既开又闭。由于 \([0,\pi]\) 连通且 \(0\in E\)，必有 \(E=[0,\pi]\)，与 \(\pi\notin E\) 矛盾。<a href="q2.html#c">Q2(c)</a> 同样用连通性将一个局部性质扩展到整个参数空间。</p></details>
+<p>由 (b)，\(\hat c:[0,\pi]\to\{1,2\}\subseteq\mathbb R\) <a class="term-link" data-term="locally-constant" href="../../../../glossary.html#locally-constant">局部常值</a>，因而连续。由 (c)，两个端点分别取值 1 和 2。<a class="term-link" data-term="ivt" href="../../../../glossary.html#ivt">中间值定理</a>要求存在 \(\theta^*\in(0,\pi)\) 使 \(\hat c(\theta^*)=3/2\)，但其值域只含 1 和 2，矛盾。</p>
+<p>本题不排除沿参数连续追踪一个点，例如 \(\theta\mapsto a_\theta^1\) 本身连续。但这一追踪无法定义为无序菜单上的函数，因为 \(A_0=A_\pi\) 时它返回了两个不同的点。正是这个局部可行与全局一致之间的冲突，证明了连续<a class="term-link" data-term="single-selection" href="../../../../glossary.html#single-selection">单值选择规则</a>不存在。</p>
+<details><summary>与 Q2 的开闭集证明相联系</summary><p>令 \(E=\{\theta:\hat c(\theta)=1\}\)。局部常值保证 \(E\) 和补集都<a class="term-link" data-term="relative-open" href="../../../../glossary.html#relative-open">相对开</a>，因此 \(E\) <a class="term-link" data-term="clopen" href="../../../../glossary.html#clopen">既开又闭</a>。由于 \([0,\pi]\) 连通且 \(0\in E\)，必有 \(E=[0,\pi]\)，与 \(\pi\notin E\) 矛盾。<a href="q2.html#c">Q2(c)</a> 同样用<a class="term-link" data-term="connected" href="../../../../glossary.html#connected">连通性</a>将一个局部性质扩展到整个参数空间。</p></details>
 </section>
 <section id="e"><h2>5. (e) 区间上的最大值规则</h2>
-<p>改为 \(X=[0,1]\)，距离按原定义用绝对值计算。定义 \(c(A)=\max A\)，它属于非空有限菜单 \(A\)。令 \(m=\max A\)、\(m'=\max A'\)、\(r=d(A,A')\)。由于 \(m\in A\)，Hausdorff 距离保证 \(A'\) 中存在 \(a'\) 满足 \(|m-a'|\le r\)，所以 \(m'\ge a'\ge m-r\)。交换两集合得到 \(m\ge m'-r\)，故</p>
+<p>改为 \(X=[0,1]\)，距离按原定义用绝对值计算。定义 \(c(A)=\max A\)，它属于非空有限菜单 \(A\)。令 \(m=\max A\)、\(m'=\max A'\)、\(r=d(A,A')\)。由于 \(m\in A\)，<a class="term-link" data-term="hausdorff" href="../../../../glossary.html#hausdorff">Hausdorff 距离</a>保证 \(A'\) 中存在 \(a'\) 满足 \(|m-a'|\le r\)，所以 \(m'\ge a'\ge m-r\)。交换两集合得到 \(m\ge m'-r\)，故</p>
 <div class="eq">\[|c(A)-c(A')|=|m-m'|\le d(A,A').\]</div>
-<p>取 \(\delta=\epsilon\) 即可证明连续性。实际上，最大值规则是 1-Lipschitz 的。</p>
-<p>圆盘反例中没有对应步骤的是 (c)：在实线上，两条连续点路径 \(a^1(t),a^2(t)\) 若始终不同，则连续差函数 \(a^1(t)-a^2(t)\) 从不为零，其符号不能改变。两点若要交换左右顺序，差函数必然改变符号，由中间值定理必有相撞的时刻。因此不能同时保持分离并交换位置；若允许碰撞，(b) 的标签唯一性及分离估计也会失效。区间上的最大值规则正是利用了实数的自然顺序。</p>
+<p>取 \(\delta=\epsilon\) 即可证明连续性。实际上，最大值规则是 <a class="term-link" data-term="lipschitz-1" href="../../../../glossary.html#lipschitz-1">1-Lipschitz</a> 的。</p>
+<p>圆盘反例中没有对应步骤的是 (c)：在实线上，两条连续点路径 \(a^1(t),a^2(t)\) 若始终不同，则连续差函数 \(a^1(t)-a^2(t)\) 从不为零，其符号不能改变。两点若要交换左右顺序，差函数必然改变符号，由<a class="term-link" data-term="ivt" href="../../../../glossary.html#ivt">中间值定理</a>必有相撞的时刻。因此不能同时保持分离并交换位置；若允许碰撞，(b) 的标签唯一性及分离估计也会失效。区间上的最大值规则正是利用了实数的自然顺序。</p>
 </section>
 <section id="f"><h2>6. (f) 连续效用不能保证每个菜单唯一最优</h2>
 <p>给定连续 \(u:X\to\mathbb R\)，定义 \(c_u(A)=\{a\in A:u(a)\ge u(a')\ \forall a'\in A\}\)。它是集合值的最大化规则，每个非空有限菜单上都至少有一个最大点。本问证明某个对径菜单的两个点都是最优点。</p>
 <h3>6.1 (i) 直接使用中间值定理</h3>
 <p>将两个点的效用比较转化为实值差函数：</p>
 <div class="eq">\[g(\theta)=u(a_\theta^1)-u(a_\theta^2).\]</div>
-<p>由 \(u\) 与两条点路径的连续性，\(g\) 连续。又由标签交换，\(g(\pi)=-g(0)\)。若 \(g(0)=0\)，已得到平局；否则端点异号，中间值定理给出某个 \(\theta^*\in(0,\pi)\) 使 \(g(\theta^*)=0\)。由于菜单仅有两个不同的点，它们效用相等就意味着 \(|c_u(A_{\theta^*})|=2\)。</p>
+<p>由 \(u\) 与两条点路径的连续性，\(g\) 连续。又由标签交换，\(g(\pi)=-g(0)\)。若 \(g(0)=0\)，已得到平局；否则端点异号，<a class="term-link" data-term="ivt" href="../../../../glossary.html#ivt">中间值定理</a>给出某个 \(\theta^*\in(0,\pi)\) 使 \(g(\theta^*)=0\)。由于菜单仅有两个不同的点，它们效用相等就意味着 \(|c_u(A_{\theta^*})|=2\)。</p>
 <h3>6.2 (ii) 用唯一最优性推出选择连续</h3>
-<p>反设在所有对径菜单构成的子空间 \(\mathcal P=\{A_\theta:\theta\in[0,\pi]\}\) 上，\(c_u(A)\) 都是单元素集合，令 \(c(A)\) 为其唯一元素。若能证明 \(c:\mathcal P\to X\) 连续，就能复用 (a)–(d) 的矛盾。不能仅凭 \(u\) 连续就直接断言 \(c\) 连续；关键是唯一性在每个固定菜单上提供了严格正的效用差，连续性保证小幅扰动不会使排序反转。</p>
+<p>反设在所有对径菜单构成的<a class="term-link" data-term="subspace" href="../../../../glossary.html#subspace">子空间</a> \(\mathcal P=\{A_\theta:\theta\in[0,\pi]\}\) 上，\(c_u(A)\) 都是单元素集合，令 \(c(A)\) 为其唯一元素。若能证明 \(c:\mathcal P\to X\) 连续，就能复用 (a)–(d) 的矛盾。不能仅凭 \(u\) 连续就直接断言 \(c\) 连续；关键是唯一性在每个固定菜单上提供了严格正的效用差，连续性保证小幅扰动不会使排序反转。</p>
 <p>固定任意 \(A=\{a^*,b\}\in\mathcal P\)，其中 \(a^*=c(A)\)，记 \(\Delta=u(a^*)-u(b)&gt;0\)。给定 \(\epsilon&gt;0\)。由 \(u\) 在两个点处的连续性，存在共同的 \(\rho&gt;0\)，使</p>
 <div class="eq">\[\begin{aligned}
 \|z-a^*\|&lt;\rho&\ \Longrightarrow\quad |u(z)-u(a^*)|&lt;\Delta/3,\\
 \|z-b\|&lt;\rho&\ \Longrightarrow\quad |u(z)-u(b)|&lt;\Delta/3
 \end{aligned}\]</div>
 <p>对所有 \(z\in X\) 成立。取 \(\delta=\min\{\rho,\epsilon,1\}\)。选择 \(\Delta/3\) 是为了让两个点的效用即使分别变化，合计误差仍不足以消除原效用差。</p>
-<p>若 \(A'\in\mathcal P\) 且 \(d(A,A')&lt;\delta\)，Hausdorff 距离的第一个方向保证存在 \(a'\in A'\) 使 \(\|a'-a^*\|&lt;\delta\)，从而 \(u(a')&gt;u(a^*)-\Delta/3\)。但这仅说明新菜单中有一个效用很高的候选点，并未证明新最优点的位置。</p>
+<p>若 \(A'\in\mathcal P\) 且 \(d(A,A')&lt;\delta\)，<a class="term-link" data-term="hausdorff" href="../../../../glossary.html#hausdorff">Hausdorff 距离</a>的第一个方向保证存在 \(a'\in A'\) 使 \(\|a'-a^*\|&lt;\delta\)，从而 \(u(a')&gt;u(a^*)-\Delta/3\)。但这仅说明新菜单中有一个效用很高的候选点，并未证明新最优点的位置。</p>
 <p>反设新最优点满足 \(\|c(A')-a^*\|\ge\delta\)。Hausdorff 距离的反方向保证 \(A'\) 中每个点都离 \(A\) 中某一点不到 \(\delta\)。因此 \(c(A')\) 必须接近另一个原点 \(b\)，即 \(\|c(A')-b\|&lt;\delta\)。由连续性，</p>
 <div class="eq">\[u(c(A'))&lt;u(b)+\Delta/3
 =u(a^*)-2\Delta/3
 &lt;u(a^*)-\Delta/3&lt;u(a').\]</div>
 <p>这与 \(c(A')\) 在 \(A'\) 中最优矛盾。所以 \(\|c(A')-c(A)\|&lt;\delta\le\epsilon\)。由于 \(A,\epsilon\) 任意，\(c\) 在 \(\mathcal P\) 上连续。</p>
 <p>最后，(a)–(d) 的证明只使用了 \(\mathcal P\) 上的菜单，因此已经排除 \(\mathcal P\) 本身上的连续单值选择，而不仅是整个 \(\mathcal F\) 上的规则。将该证明应用于刚构造的 \(c\) 即得矛盾，故必有对径菜单出现平局。</p>
-<details><summary>与 Berge 定理的联系</summary><p>Hausdorff 距离的两个方向分别保证极限菜单中的点可被附近菜单的点逼近，以及附近菜单选点的收敛极限仍在极限菜单内。这对应 Kreps Appendix 4 中的下半连续性与上半连续性。结合圆盘的紧性和目标连续性，最优点的收敛子列只能收敛到极限菜单的最优点；若该最优点唯一，就得到选点收敛。与 <a href="q2.html">Q2</a> 联系时应注意，这是最大值定理的基本机制，不是直接套用 Q2 中对参数空间凸性的假设。</p></details>
+<details><summary>与 Berge 定理的联系</summary><p>Hausdorff 距离的两个方向分别保证极限菜单中的点可被附近菜单的点逼近，以及附近菜单选点的收敛极限仍在极限菜单内。这对应 Kreps Appendix 4 中的<a class="term-link" data-term="lsc-correspondence" href="../../../../glossary.html#lsc-correspondence">下半连续性</a>与<a class="term-link" data-term="usc-correspondence" href="../../../../glossary.html#usc-correspondence">上半连续性</a>。结合圆盘的<a class="term-link" data-term="compact" href="../../../../glossary.html#compact">紧性</a>和目标连续性，最优点的<a class="term-link" data-term="subsequence" href="../../../../glossary.html#subsequence">收敛子列</a>只能收敛到极限菜单的最优点；若该最优点唯一，就得到选点收敛。与 <a href="q2.html">Q2</a> 联系时应注意，这是最大值定理的基本机制，不是直接套用 Q2 中对参数空间凸性的假设。</p></details>
 </section>
 <section id="oral"><h2>7. 口试重建与关键辨析</h2>
 <div class="tablewrap"><table><thead><tr><th>小问</th><th>证明的关键转折</th></tr></thead><tbody>
@@ -141,7 +141,7 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <tr><td>(f)(i)</td><td>效用差连续且端点互为相反数。</td></tr>
 <tr><td>(f)(ii)</td><td>唯一性提供正效用差；用双向距离和连续性排除另一分支；复用 (a)–(d)。</td></tr>
 </tbody></table></div>
-<p>重点区分同标签点距离与菜单距离、局部常值的标签与移动的实际点、最优点存在与最优点唯一。口试若追问条件，需说明连通性为何不可省略，以及集合值规则 \(c(A)=A\) 作为菜单空间的恒等映射为何不存在同样的不可能性。</p>
+<p>重点区分同标签点距离与菜单距离、<a class="term-link" data-term="locally-constant" href="../../../../glossary.html#locally-constant">局部常值</a>的标签与移动的实际点、最优点存在与最优点唯一。口试若追问条件，需说明<a class="term-link" data-term="connected" href="../../../../glossary.html#connected">连通性</a>为何不可省略，以及集合值规则 \(c(A)=A\) 作为菜单空间的恒等映射为何不存在同样的不可能性。</p>
 </section>
 <p class="source">资料定位：MGTECON 600 Problem Set 1, Problem 1；Kreps, Ch. 1、Appendix 4；Session 1。此页为独立整理的个人复习讲解与证明推导，不是课程官方解答；原始材料留在私人课程资料库。</p>
 <nav class="nextprev"><a href="index.html">← Problem Set 1 目录</a><a href="q2.html">Q2 · Berge’s theorem →</a></nav><footer>Microeconomics · Micro 1 · PS1</footer>

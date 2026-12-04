@@ -116,20 +116,58 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <div class="eq">\[g(\theta)=u(a_\theta^1)-u(a_\theta^2).\]</div>
 <p>由 \(u\) 与两条点路径的连续性，\(g\) 连续。又由标签交换，\(g(\pi)=-g(0)\)。若 \(g(0)=0\)，已得到平局；否则端点异号，<a class="term-link" data-term="ivt" href="../../../../glossary.html#ivt">中间值定理</a>给出某个 \(\theta^*\in(0,\pi)\) 使 \(g(\theta^*)=0\)。由于菜单仅有两个不同的点，它们效用相等就意味着 \(|c_u(A_{\theta^*})|=2\)。</p>
 <h3>6.2 (ii) 用唯一最优性推出选择连续</h3>
-<p>反设在所有对径菜单构成的<a class="term-link" data-term="subspace" href="../../../../glossary.html#subspace">子空间</a> \(\mathcal P=\{A_\theta:\theta\in[0,\pi]\}\) 上，\(c_u(A)\) 都是单元素集合，令 \(c(A)\) 为其唯一元素。若能证明 \(c:\mathcal P\to X\) 连续，就能复用 (a)–(d) 的矛盾。不能仅凭 \(u\) 连续就直接断言 \(c\) 连续；关键是唯一性在每个固定菜单上提供了严格正的效用差，连续性保证小幅扰动不会使排序反转。</p>
-<p>固定任意 \(A=\{a^*,b\}\in\mathcal P\)，其中 \(a^*=c(A)\)，记 \(\Delta=u(a^*)-u(b)&gt;0\)。给定 \(\epsilon&gt;0\)。由 \(u\) 在两个点处的连续性，存在共同的 \(\rho&gt;0\)，使</p>
+<p>反设每个对径菜单 \(A\in\mathcal P=\{A_\theta:\theta\in[0,\pi]\}\) 都有唯一的效用最大化点，令 \(c(A)\) 为这个点。我们需要证明 \(c:\mathcal P\to X\) 连续，才能调用 (a)–(d) 的不可能性结论。这里 \(\mathcal P\) 是菜单空间的<a class="term-link" data-term="subspace" href="../../../../glossary.html#subspace">子空间</a>。</p>
+<p><strong>先理解要证明的事情。</strong> 固定一个菜单 \(A=\{a^*,b\}\)，其中 \(a^*=c(A)\)，所以 \(u(a^*)&gt;u(b)\)。现在把菜单稍微旋转，得到新菜单 \(A'=\{a',b'\}\)，其中 \(a'\) 在 \(a^*\) 附近，\(b'\) 在 \(b\) 附近。如果能证明 \(u(a')&gt;u(b')\)，那么新最优点就是 \(a'\)。这样，只要菜单变化很小，最优点的移动距离也很小。这正是选择规则连续的含义。</p>
+<figure><svg viewBox="0 0 650 285" class="plot" role="img" aria-label="对径点的小幅旋转使两个新点分别靠近原来的最优点和非最优点，右侧示意两组效用被固定阈值分开">
+<circle cx="160" cy="120" r="80" class="axis"/>
+<circle cx="240" cy="120" r="40" fill="var(--soft)" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="80" cy="120" r="40" fill="none" stroke="var(--orange)" stroke-width="1.4" stroke-dasharray="5 4"/>
+<path d="M80 120H240" class="linear"/>
+<path d="M87.5 153.8L232.5 86.2" class="guide"/>
+<path d="M240 120L232.5 86.2" stroke="var(--blue)" stroke-width="2" fill="none"/>
+<path d="M80 120L87.5 153.8" stroke="var(--orange)" stroke-width="2" fill="none"/>
+<circle cx="240" cy="120" r="5.5" class="ce"/><circle cx="232.5" cy="86.2" r="5" class="ce"/>
+<circle cx="80" cy="120" r="5.5" class="pt"/><circle cx="87.5" cy="153.8" r="5" class="pt"/>
+<text x="254" y="124" class="bl">a*</text><text x="236" y="77" class="bl">a′</text>
+<text x="63" y="115" class="or">b</text><text x="66" y="174" class="or">b′</text>
+<text x="160" y="233" text-anchor="middle">两个点的移动距离相等</text>
+<path d="M350 212V28" class="axis"/><text x="335" y="21">u</text>
+<rect x="390" y="42" width="220" height="57" rx="5" fill="var(--soft)" stroke="var(--blue)"/>
+<rect x="390" y="142" width="220" height="57" rx="5" fill="var(--paper)" stroke="var(--orange)"/>
+<path d="M350 120H610" stroke="var(--muted)" stroke-dasharray="5 4"/>
+<text x="362" y="114">M</text><text x="500" y="65" text-anchor="middle" class="bl">a* 附近的效用</text>
+<text x="500" y="85" text-anchor="middle" class="bl">始终大于 M</text>
+<text x="500" y="164" text-anchor="middle" class="or">b 附近的效用</text>
+<text x="500" y="184" text-anchor="middle" class="or">始终小于 M</text>
+<text x="500" y="233" text-anchor="middle">效用排序不会反转</text>
+<text x="325" y="267" text-anchor="middle" class="quiet">左图为几何位置，右图为效用大小；仅作示意。</text>
+</svg><figcaption>证明的两项任务：用菜单距离控制两个点的位置变化，用效用连续性保持原有的效用排序。只要两项同时成立，新选点就仍在原最优点附近。</figcaption></figure>
+<p><strong>第一步：利用唯一性与效用连续性，保证排序不反转。</strong></p>
+<p>因为 \(u(a^*)&gt;u(b)\)，可以选一个固定的中间效用水平，例如</p>
+<div class="eq">\[M=\frac{u(a^*)+u(b)}2,\qquad u(a^*)&gt;M&gt;u(b).\]</div>
+<p>为什么引入 \(M\)？如果新点 \(a'\) 的效用始终大于 \(M\)，而另一个新点 \(b'\) 的效用始终小于 \(M\)，就无需直接计算它们的效用差，也能确定哪一个更优。</p>
+<p>由于 \(u\) 在 \(a^*\) 处连续，并且 \(u(a^*)-M&gt;0\)，只要 \(z\) 足够接近 \(a^*\)，就可保证 \(|u(z)-u(a^*)|&lt;u(a^*)-M\)，因此 \(u(z)&gt;M\)。同理，由 \(u\) 在 \(b\) 处连续且 \(M-u(b)&gt;0\)，在 \(b\) 的充分小邻域内始终有 \(u(z)&lt;M\)。分别选出这两个邻域的正半径，再取其中较小者 \(\rho&gt;0\)，便同时有</p>
 <div class="eq">\[\begin{aligned}
-\|z-a^*\|&lt;\rho&\ \Longrightarrow\quad |u(z)-u(a^*)|&lt;\Delta/3,\\
-\|z-b\|&lt;\rho&\ \Longrightarrow\quad |u(z)-u(b)|&lt;\Delta/3
-\end{aligned}\]</div>
-<p>对所有 \(z\in X\) 成立。取 \(\delta=\min\{\rho,\epsilon,1\}\)。选择 \(\Delta/3\) 是为了让两个点的效用即使分别变化，合计误差仍不足以消除原效用差。</p>
-<p>若 \(A'\in\mathcal P\) 且 \(d(A,A')&lt;\delta\)，<a class="term-link" data-term="hausdorff" href="../../../../glossary.html#hausdorff">Hausdorff 距离</a>的第一个方向保证存在 \(a'\in A'\) 使 \(\|a'-a^*\|&lt;\delta\)，从而 \(u(a')&gt;u(a^*)-\Delta/3\)。但这仅说明新菜单中有一个效用很高的候选点，并未证明新最优点的位置。</p>
-<p>反设新最优点满足 \(\|c(A')-a^*\|\ge\delta\)。Hausdorff 距离的反方向保证 \(A'\) 中每个点都离 \(A\) 中某一点不到 \(\delta\)。因此 \(c(A')\) 必须接近另一个原点 \(b\)，即 \(\|c(A')-b\|&lt;\delta\)。由连续性，</p>
-<div class="eq">\[u(c(A'))&lt;u(b)+\Delta/3
-=u(a^*)-2\Delta/3
-&lt;u(a^*)-\Delta/3&lt;u(a').\]</div>
-<p>这与 \(c(A')\) 在 \(A'\) 中最优矛盾。所以 \(\|c(A')-c(A)\|&lt;\delta\le\epsilon\)。由于 \(A,\epsilon\) 任意，\(c\) 在 \(\mathcal P\) 上连续。</p>
-<p>最后，(a)–(d) 的证明只使用了 \(\mathcal P\) 上的菜单，因此已经排除 \(\mathcal P\) 本身上的连续单值选择，而不仅是整个 \(\mathcal F\) 上的规则。将该证明应用于刚构造的 \(c\) 即得矛盾，故必有对径菜单出现平局。</p>
+\|z-a^*\|&lt;\rho\quad\Longrightarrow\quad u(z)&gt;M,\\
+\|z-b\|&lt;\rho\quad\Longrightarrow\quad u(z)&lt;M
+\end{aligned}\tag{5}\]</div>
+<p>对所有 \(z\in X\) 成立。这一步只使用效用函数的连续性与原菜单上的严格效用排序，还没有用到菜单距离。</p>
+<p><strong>第二步：用菜单距离控制两个点的位置。</strong></p>
+<p>现在给定任意 \(\epsilon&gt;0\)，它是我们允许新旧最优点之间的最大位置误差。取 \(\delta=\min\{\rho,\epsilon\}\)，考虑任意满足 \(d(A,A')&lt;\delta\) 的对径菜单 \(A'\in\mathcal P\)。由<a class="term-link" data-term="hausdorff" href="../../../../glossary.html#hausdorff">Hausdorff 距离</a>的定义，因为 \(a^*\in A\)，</p>
+<div class="eq">\[\min_{z\in A'}\|a^*-z\|
+\le\max_{a\in A}\min_{z\in A'}\|a-z\|
+\le d(A,A')&lt;\delta.\]</div>
+<p>\(A'\) 非空且有限，最小值必由其中某个点达到。将这个点记为 \(a'\)，于是 \(\|a'-a^*\|&lt;\delta\)。注意，这里只是从新菜单中找到了一个靠近旧最优点的点，还没有断言它最优。</p>
+<p>为什么另一个新点一定接近 \(b\)？本题的两个菜单都是对径菜单，所以 \(b=-a^*\)，且 \(A'\) 中除 \(a'\) 之外的点必为 \(b'=-a'\)。因此</p>
+<div class="eq">\[\|b'-b\|=\|(-a')-(-a^*)\|=\|a'-a^*\|&lt;\delta.\]</div>
+<p>也就是说，只需控制一个点的移动，就同时控制了另一个点的移动。这是对径菜单的特殊性质。</p>
+<p><strong>第三步：确定新最优点，完成连续性证明。</strong></p>
+<p>由于 \(\delta\le\rho\)，两个新点分别落在第一步所确定的邻域内。由 (5)，</p>
+<div class="eq">\[u(a')&gt;M&gt;u(b').\]</div>
+<p>新菜单只有这两个点，所以其唯一最优点就是 \(a'\)，即 \(c(A')=a'\)。于是</p>
+<div class="eq">\[\|c(A')-c(A)\|=\|a'-a^*\|&lt;\delta\le\epsilon.\]</div>
+<p>至此，我们针对任意固定菜单 \(A\) 和任意 \(\epsilon&gt;0\)，找到了 \(\delta&gt;0\)，使所有满足 \(d(A,A')&lt;\delta\) 的 \(A'\in\mathcal P\) 都满足上述选点距离不等式。这就是选择规则在 \(\mathcal P\) 上的连续性。</p>
+<p><strong>第四步：回到原题的矛盾。</strong> (a)–(d) 的证明从始至终只涉及 \(\mathcal P\) 中的对径菜单，因此已经排除了 \(\mathcal P\) 本身上的连续单值选择规则。刚刚构造出的 \(c\) 却是这样一个规则，矛盾。故“每个对径菜单都有唯一最优点”的假设不成立，至少存在一个对径菜单的两个点效用相等。</p>
 <details><summary>与 Berge 定理的联系</summary><p>Hausdorff 距离的两个方向分别保证极限菜单中的点可被附近菜单的点逼近，以及附近菜单选点的收敛极限仍在极限菜单内。这对应 Kreps Appendix 4 中的<a class="term-link" data-term="lsc-correspondence" href="../../../../glossary.html#lsc-correspondence">下半连续性</a>与<a class="term-link" data-term="usc-correspondence" href="../../../../glossary.html#usc-correspondence">上半连续性</a>。结合圆盘的<a class="term-link" data-term="compact" href="../../../../glossary.html#compact">紧性</a>和目标连续性，最优点的<a class="term-link" data-term="subsequence" href="../../../../glossary.html#subsequence">收敛子列</a>只能收敛到极限菜单的最优点；若该最优点唯一，就得到选点收敛。与 <a href="q2.html">Q2</a> 联系时应注意，这是最大值定理的基本机制，不是直接套用 Q2 中对参数空间凸性的假设。</p></details>
 </section>
 <section id="oral"><h2>7. 口试重建与关键辨析</h2>
@@ -139,7 +177,7 @@ a_\theta^2=-a_\theta^1,\quad A_\theta=\{a_\theta^1,a_\theta^2\},
 <tr><td>(c)–(d)</td><td>端点菜单相同、实际选点相同却标签不同；局部常值与连通性排除这一结果。</td></tr>
 <tr><td>(e)</td><td>双向距离给出最大值的 Lipschitz 上界；实线上不存在无碰撞的标签交换。</td></tr>
 <tr><td>(f)(i)</td><td>效用差连续且端点互为相反数。</td></tr>
-<tr><td>(f)(ii)</td><td>唯一性提供正效用差；用双向距离和连续性排除另一分支；复用 (a)–(d)。</td></tr>
+<tr><td>(f)(ii)</td><td>唯一性提供中间效用阈值；用菜单距离及对径性质控制两个点的位置，保持效用排序；复用 (a)–(d)。</td></tr>
 </tbody></table></div>
 <p>重点区分同标签点距离与菜单距离、<a class="term-link" data-term="locally-constant" href="../../../../glossary.html#locally-constant">局部常值</a>的标签与移动的实际点、最优点存在与最优点唯一。口试若追问条件，需说明<a class="term-link" data-term="connected" href="../../../../glossary.html#connected">连通性</a>为何不可省略，以及集合值规则 \(c(A)=A\) 作为菜单空间的恒等映射为何不存在同样的不可能性。</p>
 </section>

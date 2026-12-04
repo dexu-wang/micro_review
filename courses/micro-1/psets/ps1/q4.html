@@ -235,21 +235,21 @@ u(a,b)\le c
 <p>每个非零消费束都恰好位于某一条 \(L_c\) 上，因为 \(c=u(x)&gt;0\) 是唯一的。于是定义 \(\phi(c)\) 为 v 在 \(L_c\) 上的共同取值：</p>
 <div class="eq">\[\phi(c)=v(x)\quad\text{对任意 }x\in L_c.\]</div>
 <p>这个定义不依赖于在线段上选了哪个点。任意非零消费束 x 位于 \(L_{u(x)}\) 上，因此 \(v(x)=\phi(u(x))\)。接下来还需证明 \(\phi\) 严格递增，否则 v 不一定保留不同无差异曲线的排序。</p>
-<p>固定 \(0&lt;c&lt;r\)，任取 \(x=(a,b)\in L_c\)。由于 \(a=c^2-2cb\ge0\)，有 \(b\le c/2\)。在价格 \(p^r=(1,2r)\) 下，购买 x 的支出满足</p>
+<p>固定 \(0&lt;c&lt;c'\)，任取 \(x=(a,b)\in L_c\)。由于 \(a=c^2-2cb\ge0\)，有 \(b\le c/2\)。在价格 \(p^{c'}=(1,2c')\) 下，购买 x 的支出满足</p>
 <div class="eq">\[\begin{aligned}
-p^r\cdot x&=a+2rb\\
-&=c^2+2(r-c)b\\
-&\le c^2+2(r-c)\frac c2=cr&lt;r^2.
+p^{c'}\cdot x&=a+2c'b\\
+&=c^2+2(c'-c)b\\
+&\le c^2+2(c'-c)\frac c2=cc'&lt;(c')^2.
 \end{aligned}\]</div>
-<p>而 \(r^2\) 正是 \(L_r\) 对应的预算。因此，\(L_c\) 上的 x 在 \(L_r\) 的观察中严格可负担，由合理化得到 \(\phi(c)&lt;\phi(r)\)。所以 \(\phi\) 严格递增。现在要证明不存在凹的 v，只需证明任何这样的严格递增变换 \(v=\phi\circ u\) 都无法得到凹函数。</p>
+<p>而 \((c')^2\) 正是 \(L_{c'}\) 对应的预算。因此，\(L_c\) 上的 x 在 \(L_{c'}\) 的观察中严格可负担，由合理化得到 \(\phi(c)&lt;\phi(c')\)。所以 \(\phi\) 严格递增。现在要证明不存在凹的 v，只需证明任何这样的严格递增变换 \(v=\phi\circ u\) 都无法得到凹函数。</p>
 <h3>(iii) 反设存在凹的合理化效用函数</h3>
 <p>按照原题提示，假设某个合理化效用 v 是凹的。由 (ii)，在非零消费束上 \(v=\phi\circ u\)，其中 \(\phi\) 严格递增。下面从 v 的凹性得到对 \(\phi\) 的限制，再证明这些限制不可能同时满足。</p>
-<p><strong>第一步：证明 \(\phi\) 也必须是凹函数。</strong> 沿第二种商品的坐标轴，\(u(0,b)=2b\)，所以 \(\phi(c)=v(0,c/2)\)。由于 v 凹，而 \(c\mapsto(0,c/2)\) 是仿射映射，\(\phi\) 也凹。具体来说，对任意 \(c,r&gt;0,\alpha\in[0,1]\)，</p>
+<p><strong>第一步：证明 \(\phi\) 也必须是凹函数。</strong> 沿第二种商品的坐标轴，\(u(0,b)=2b\)，所以 \(\phi(c)=v(0,c/2)\)。由于 v 凹，而 \(c\mapsto(0,c/2)\) 是仿射映射，\(\phi\) 也凹。具体来说，对任意 \(c,c'&gt;0,\alpha\in[0,1]\)，</p>
 <div class="eq">\[\begin{aligned}
-\phi(\alpha c+(1-\alpha)r)
-&=v\left(0,\frac{\alpha c+(1-\alpha)r}{2}\right)\\
-&\ge\alpha v(0,c/2)+(1-\alpha)v(0,r/2)\\
-&=\alpha\phi(c)+(1-\alpha)\phi(r).
+\phi(\alpha c+(1-\alpha)c')
+&=v\left(0,\frac{\alpha c+(1-\alpha)c'}{2}\right)\\
+&\ge\alpha v(0,c/2)+(1-\alpha)v(0,c'/2)\\
+&=\alpha\phi(c)+(1-\alpha)\phi(c').
 \end{aligned}\]</div>
 <p><strong>第二步：利用无差异曲线确定<a class="term-link" data-term="supergradient" href="../../../../glossary.html#supergradient">超梯度</a>的方向。</strong> 固定 \(c&gt;0\)，在 \(L_c\) 上选择一个两种商品都为正的消费束 x，例如 \((c^2/2,c/4)\)。该点位于定义域 \(\mathbb R_+^2\) 的内部。根据原题允许使用的结论，实值凹函数 v 在这里存在超梯度 s，满足</p>
 <div class="eq">\[v(z)\le v(x)+s\cdot(z-x)\quad\text{对所有 }z\in\mathbb R_+^2.\]</div>
@@ -259,23 +259,23 @@ p^r\cdot x&=a+2rb\\
 v(x+td)=v(x)&\le v(x)+ts\cdot d,\\
 v(x-td)=v(x)&\le v(x)-ts\cdot d.
 \end{aligned}\]</div>
-<p>第一条要求 \(s\cdot d\ge0\)，第二条要求 \(s\cdot d\le0\)，所以 \(s\cdot d=0\)。也就是说，s 必须垂直于 \(L_c\) 的方向 d。价格向量 \((1,2c)\) 恰好也垂直于 d，因此存在实数 \(\gamma_c\)，使 \(s=\gamma_c(1,2c)\)。</p>
-<p>还需确定 \(\gamma_c\) 的符号。固定第二种商品的数量，增加第一种商品会使 u 严格上升；而 \(\phi\) 严格递增，所以 v 也严格上升。取 \(z=x+(t,0)\)（\(t&gt;0\)），超梯度不等式给出 \(0&lt;v(z)-v(x)\le t\gamma_c\)，所以 \(\gamma_c&gt;0\)。将 \(s=\gamma_c(1,2c)\)、\(v(x)=\phi(c)\)、\(p^c\cdot x=c^2\) 代回超梯度不等式，得到</p>
-<div class="eq">\[\boxed{v(a,b)\le\phi(c)+\gamma_c(a+2cb-c^2).}\tag{1}\]</div>
+<p>第一条要求 \(s\cdot d\ge0\)，第二条要求 \(s\cdot d\le0\)，所以 \(s\cdot d=0\)。也就是说，s 必须垂直于 \(L_c\) 的方向 d。价格向量 \((1,2c)\) 恰好也垂直于 d，因此存在实数 \(\gamma\)，使 \(s=\gamma(1,2c)\)。</p>
+<p>还需确定 \(\gamma\) 的符号。固定第二种商品的数量，增加第一种商品会使 u 严格上升；而 \(\phi\) 严格递增，所以 v 也严格上升。取 \(z=x+(t,0)\)（\(t&gt;0\)），超梯度不等式给出 \(0&lt;v(z)-v(x)\le t\gamma\)，所以 \(\gamma&gt;0\)。将 \(s=\gamma(1,2c)\)、\(v(x)=\phi(c)\)、\(p^c\cdot x=c^2\) 代回超梯度不等式，得到</p>
+<div class="eq">\[\boxed{v(a,b)\le\phi(c)+\gamma(a+2cb-c^2).}\tag{1}\]</div>
 <p>固定水平 c，式 (1) 就为其他所有消费束的效用提供了一个上界。接下来我们要用它比较不同水平之间的效用差。</p>
-<p><strong>第三步：利用式 (1) 得到<a class="term-link" data-term="one-sided-derivatives" href="../../../../glossary.html#one-sided-derivatives">左右导数</a>的限制。</strong> 考虑另一个水平 \(r\ne c\)。因为 \(L_r\) 上每一点的效用都等于 \(\phi(r)\)，所以我们可以自由选择其中一个消费束代入式 (1)。为了得到尽可能低的上界，应选择在价格 \(p^c\) 下支出最少的束。支出是线性函数，因此最小值可以在两个端点之一取得。这两个端点 \((r^2,0)\)、\((0,r/2)\) 的支出分别为 \(r^2\) 和 \(cr\)。所以 r 大于 c 时选第二个端点，r 小于 c 时选第一个端点。</p>
-<p>先取 \(r&gt;c\)。代入 \((a,b)=(0,r/2)\)，由式 (1) 得</p>
-<div class="eq">\[\phi(r)\le\phi(c)+\gamma_c(cr-c^2)
+<p><strong>第三步：利用式 (1) 得到<a class="term-link" data-term="one-sided-derivatives" href="../../../../glossary.html#one-sided-derivatives">左右导数</a>的限制。</strong> 考虑另一个水平 \(c'\ne c\)。因为 \(L_{c'}\) 上每一点的效用都等于 \(\phi(c')\)，所以我们可以自由选择其中一个消费束代入式 (1)。为了得到尽可能低的上界，应选择在价格 \(p^c\) 下支出最少的束。支出是线性函数，因此最小值可以在两个端点之一取得。这两个端点 \(((c')^2,0)\)、\((0,c'/2)\) 的支出分别为 \((c')^2\) 和 \(cc'\)。所以 \(c'&gt;c\) 时选第二个端点，\(c'&lt;c\) 时选第一个端点。</p>
+<p>先取 \(c'&gt;c\)。代入 \((a,b)=(0,c'/2)\)，由式 (1) 得</p>
+<div class="eq">\[\phi(c')\le\phi(c)+\gamma(cc'-c^2)
 \quad\Rightarrow\quad
-\frac{\phi(r)-\phi(c)}{r-c}\le c\gamma_c.\]</div>
-<p>让 r 从右侧趋近 c，左边就是 \(\phi\) 在 c 处的右导数，所以 \(\phi'_+(c)\le c\gamma_c\)。再取 \(0&lt;r&lt;c\)，代入 \((a,b)=(r^2,0)\)，得到</p>
-<div class="eq">\[\phi(r)\le\phi(c)+\gamma_c(r^2-c^2)
+\frac{\phi(c')-\phi(c)}{c'-c}\le c\gamma.\]</div>
+<p>令 \(c'\downarrow c\)，左边就是 \(\phi\) 在 c 处的右导数，所以 \(\phi'_+(c)\le c\gamma\)。再取 \(0&lt;c'&lt;c\)，代入 \((a,b)=((c')^2,0)\)，得到</p>
+<div class="eq">\[\phi(c')\le\phi(c)+\gamma((c')^2-c^2)
 \quad\Rightarrow\quad
-\frac{\phi(r)-\phi(c)}{r-c}\ge(r+c)\gamma_c.\]</div>
-<p>第二次除以的是负数 \(r-c\)，所以不等号反转。让 r 从左侧趋近 c，左边就是左导数，得到 \(\phi'_-(c)\ge2c\gamma_c\)。合并两条结论：</p>
-<div class="eq">\[\boxed{\phi'_-(c)\ge2c\gamma_c\ge2\phi'_+(c).}\tag{2}\]</div>
+\frac{\phi(c')-\phi(c)}{c'-c}\ge(c'+c)\gamma.\]</div>
+<p>第二次除以的是负数 \(c'-c\)，所以不等号反转。令 \(c'\uparrow c\)，左边就是左导数，得到 \(\phi'_-(c)\ge2c\gamma\)。合并两条结论：</p>
+<div class="eq">\[\boxed{\phi'_-(c)\ge2c\gamma\ge2\phi'_+(c).}\tag{2}\]</div>
 <p>这里使用了凹函数的单侧导数性质：实值凹函数在区间内部的左右导数都存在且有限，因此无须假设 \(\phi\) 可微。</p>
-<p><strong>第四步：证明式 (2) 与凹且严格递增的函数矛盾。</strong> 凹函数的斜率随着自变量增大而弱下降，具体来说，对 \(0&lt;s&lt;t\)，\(\phi'_+(s)\ge\phi'_-(t)\)。而 \(\phi\) 严格递增，故任取 \(r&gt;c\)，都有 \(\phi'_+(c)\ge[\phi(r)-\phi(c)]/(r-c)&gt;0\)。所以每个内部点的右导数都严格为正。</p>
+<p><strong>第四步：证明式 (2) 与凹且严格递增的函数矛盾。</strong> 凹函数的斜率随着自变量增大而弱下降，具体来说，对 \(0&lt;s&lt;t\)，\(\phi'_+(s)\ge\phi'_-(t)\)。而 \(\phi\) 严格递增，故任取 \(c'&gt;c\)，都有 \(\phi'_+(c)\ge[\phi(c')-\phi(c)]/(c'-c)&gt;0\)。所以每个内部点的右导数都严格为正。</p>
 <p>式 (2) 要求在每一个 c 处，右导数都至多是左导数的一半。这在某一个点发生并不违反凹性，因为凹函数可以有折点。但如果每一个点都要求斜率至少下降一半，就无法在一个固定区间内保持有限的正斜率。</p>
 <p>具体来说，固定两个水平 \(0&lt;\alpha&lt;\beta\)，在二者之间任意选择 N 个点 \(\alpha&lt;c_1&lt;\cdots&lt;c_N&lt;\beta\)。对不同点使用凹函数的斜率排序，对同一个点使用式 (2)，依次得到</p>
 <div class="eq">\[\begin{aligned}
@@ -286,11 +286,11 @@ v(x-td)=v(x)&\le v(x)-ts\cdot d.
 \end{aligned}\]</div>
 <p>无论 N 取多大，左侧都是同一个有限数 \(\phi'_+(\alpha)\)。但右侧是固定的正数 \(\phi'_+(\beta)\) 乘以 \(2^N\)，可以任意大，矛盾。因此不存在凹的合理化效用 v。</p>
 <details><summary>替代证明：不使用单侧导数</summary>
-<p>也可以直接比较两个不同水平的超梯度系数。固定 \(0&lt;c&lt;r\)。在 c 处的式 (1) 中代入 \(L_r\) 的第二个端点 \((0,r/2)\)，得到</p>
-<div class="eq">\[\frac{\phi(r)-\phi(c)}{r-c}\le c\gamma_c.\]</div>
-<p>反过来，在 r 处的超梯度不等式中代入 \(L_c\) 的第一个端点 \((c^2,0)\)，得到 \(\phi(c)\le\phi(r)+\gamma_r(c^2-r^2)\)，于是</p>
-<div class="eq">\[\frac{\phi(r)-\phi(c)}{r-c}\ge(c+r)\gamma_r.\]</div>
-<p>合并得到 \(c\gamma_c\ge(c+r)\gamma_r&gt;2c\gamma_r\)，即 \(\gamma_c&gt;2\gamma_r\)。这意味着，无论两个不同的水平多么接近，较高水平的系数都必须小于较低水平系数的一半。固定水平 1、2 及其正超梯度系数 \(\gamma_1,\gamma_2\)。将 \([1,2]\) 分成 N 段，在每个中间分点任选一个超梯度系数，再依次比较，就有 \(\gamma_1&gt;2^N\gamma_2\)。两端的系数固定且 \(\gamma_2&gt;0\)，N 可以任意大，矛盾。</p>
+<p>也可以直接比较两个不同水平的超梯度系数。为区分不同水平上的系数，这个替代证明将原题中的 \(\gamma\) 分别记为 \(\gamma_c\) 和 \(\gamma_{c'}\)。固定 \(0&lt;c&lt;c'\)。在 c 处的式 (1) 中代入 \(L_{c'}\) 的第二个端点 \((0,c'/2)\)，得到</p>
+<div class="eq">\[\frac{\phi(c')-\phi(c)}{c'-c}\le c\gamma_c.\]</div>
+<p>反过来，在 \(c'\) 处的超梯度不等式中代入 \(L_c\) 的第一个端点 \((c^2,0)\)，得到 \(\phi(c)\le\phi(c')+\gamma_{c'}(c^2-(c')^2)\)，于是</p>
+<div class="eq">\[\frac{\phi(c')-\phi(c)}{c'-c}\ge(c+c')\gamma_{c'}.\]</div>
+<p>合并得到 \(c\gamma_c\ge(c+c')\gamma_{c'}&gt;2c\gamma_{c'}\)，即 \(\gamma_c&gt;2\gamma_{c'}\)。这意味着，无论两个不同的水平多么接近，较高水平的系数都必须小于较低水平系数的一半。固定水平 1、2 及其正超梯度系数 \(\gamma_1,\gamma_2\)。将 \([1,2]\) 分成 N 段，在每个中间分点任选一个超梯度系数，再依次比较，就有 \(\gamma_1&gt;2^N\gamma_2\)。两端的系数固定且 \(\gamma_2&gt;0\)，N 可以任意大，矛盾。</p>
 </details>
 </section>
 <section id="g"><h2>8. Part III (g)：无限数据下的唯一选择为什么可能无法用实数效用表示？</h2>

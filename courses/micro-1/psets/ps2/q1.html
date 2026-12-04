@@ -8,7 +8,7 @@
 <h1>One-shot against gradual resolution of uncertainty</h1>
 <p class="lede">从期望效用理论到对不确定性消除过程的偏好。围绕原题整理的口试复习讲义。</p>
 <div class="meta"><span class="tag">Sessions 5–7</span><span class="tag">Decision theory</span><span class="tag">Q1 · 完整讲解</span></div>
-<div class="theorem"><strong>主定理</strong><div class="eq">\[\boxed{\mathrm{PORU}\iff\mathrm{NCI}}\]</div><p>在题目维持的基本假设和递归评价规则下，对开奖过程的偏好等价于一阶段彩票排序的一项约束。前两问建立 benchmark，(c)–(e) 证明等价性，(f) 构造满足该约束但不满足完整期望效用理论的偏好。</p></div>
+<div class="theorem"><strong>主定理</strong><div class="eq">\[\boxed{\mathrm{PORU}\iff\mathrm{NCI}}\]</div><p>贯穿整题的困难是：一张彩票与其确定性等价单独比较时无差异，把它们分别混入另一张彩票后，这种无差异是否还会保留？如果不会，替换 CE 会怎样改变评价？(a) 解释期望效用为什么允许这种替换；(b) 说明 NCI 比独立性弱在哪里；(c)–(e) 将替换 CE 时产生的排序变化与开奖过程联系起来；(f) 说明即使不满足完整独立性，也可能满足 NCI。</p></div>
 
 <section id="setup"><h2>1. 模型、前置知识与符号</h2>
 <p>这道题研究的是：即使两个彩票最终支付各金额的概率完全相同，决策者是否仍可能因为得知结果的过程不同而更喜欢其中一个。Session 5 的一阶段彩票空间只能记录最终奖品分布，不能区分开奖过程。本题因此把两阶段彩票作为独立的选择对象，并规定如何从一阶段评价 \(V\) 得到两阶段评价。与 Session 7 的消费决策问题不同，这里没有中途可以调整的行动。</p>
@@ -24,110 +24,125 @@
 <p>约化映射由全概率公式定义：\(\zeta(Q)=\sum_q Q(q)q\)，即对每个最终奖品 \(x\)，有 \(\zeta(Q)(x)=\sum_q Q(q)q(x)\)。这一步仅计算客观概率，与决策者的偏好无关。</p>
 <p>原题的 \(\mathbb E_p u=\sum_x p(x)u(x)\) 表示对奖品效用求期望，而不是对金额求期望。只有把被积函数取为恒等函数 \(x\mapsto x\)，才得到期望金额 \(\mathbb E_p x\)。</p>
 <h3>确定性等价（certainty equivalent）</h3>
-<p>题目首先给定一般的彩票评价函数 \(V:L^1\to\mathbb R\)，不要求 \(V\) 等于期望效用。假设 (i) 是 \(x\mapsto V(\delta_x)\) 连续且严格递增；假设 (ii) 是 \(V\) 尊重一阶随机占优（FOSD）。任意彩票的最差和最好结果都在 \([w,b]\) 内，所以 \(\delta_b\succeq_1p\succeq_1\delta_w\)。由 (ii)，\(V(\delta_w)\le V(p)\le V(\delta_b)\)。再由 (i) 和<a class="term-link" data-term="ivt" href="../../../../glossary.html#ivt">中间值定理</a>，存在唯一金额 \(c(p)\in X\)，使</p>
+<p>本题只假设 \(V:L^1\to\mathbb R\) 满足 (i) \(x\mapsto V(\delta_x)\) 连续严格递增、(ii) 尊重一阶随机占优。给定任意 p，由 \(\delta_b\succeq_1p\succeq_1\delta_w\) 得 \(V(\delta_b)\ge V(p)\ge V(\delta_w)\)，再由<a class="term-link" data-term="ivt" href="../../../../glossary.html#ivt">中间值定理</a>与严格单调性，得到唯一的确定金额 \(c(p)\) 满足</p>
 <div class="eq">\[V(\delta_{c(p)})=V(p).\]</div>
-<p>这就是 \(c(p)\) 的定义：找一个确定金额，使得确定获得该金额与原彩票 \(p\) 在 \(V\) 下价值相等。\(c(p)\) 是金额，\(\delta_{c(p)}\) 是以概率 1 获得该金额的彩票，\(V(\delta_{c(p)})\) 才是对该彩票的评价。连续性与 FOSD 保证这样的金额存在；严格递增保证它唯一，并保证 \(V(p)\ge V(\delta_x)\) 当且仅当 \(c(p)\ge x\)。特别地，\(c(\delta_x)=x\)。这些结论不需要期望效用假设。</p>
-<h3>递归评价与约化的区别</h3>
-<p>对于两阶段彩票，原题用同一个 \(V\) 定义递归评价（folding back）：</p>
+<p>把这个等式理解成关于未知金额的方程：给定 p，右边 \(V(p)\) 是已知的，左边是以金额为变量的函数 \(x\mapsto V(\delta_x)\)，我们要找到使它等于 \(V(p)\) 的 x。找到的 x 就叫 \(c(p)\)。因此 \(c(p)\) 是金额而不是 V 的数值，一般也不等于期望金额。</p>
+<p>后面最常用的是 \(V(p)\ge V(\delta_x)\iff c(p)\ge x\)。这是将原来的效用比较改写成两个确定金额的比较：先用 CE 的定义把 \(V(p)\) 写成 \(V(\delta_{c(p)})\)，然后利用 (i) 的严格单调性。特别地，\(c(\delta_x)=x\)。这些都不需要期望效用。</p>
+<h3>为什么引入 CE：递归评价与约化</h3>
+<p>第一阶段抽到 q 时，决策者知道接下来面对的是哪张彩票，但还不知道最终的金额。题目假设她将这张尚未开奖的彩票当作价值相同的确定金额来评价，然后按照原来的 \(V\) 评价由这些金额构成的一阶段彩票：</p>
 <div class="eq">\[V(Q):=V\left(\sum_q Q(q)\delta_{c(q)}\right).\]</div>
-<p>具体而言，第一阶段每个可能抽到的 \(q\) 被换成确定金额 \(c(q)\)，但该分支的概率 \(Q(q)\) 不变。括号内于是成为奖品为各个 \(c(q)\) 的一阶段彩票，可以交给原来的 \(V\) 评价。若几个分支具有相同的 CE，就把这些概率相加。右侧不是 \(\sum_q Q(q)V(q)\)：对于一般的 \(V\)，不能把评价函数移入求和。</p>
-<p>递归评价将各个 \(q\) 换成 CE，约化 \(\zeta(Q)\) 则保留每个 \(q\) 内部的奖品并计算最终概率。由 \(V(D_p)=V(\delta_{c(p)})=V(p)\)，若所有风险在第二阶段一次性揭晓，评价就是 \(V(p)\)。若在第一阶段一次性揭晓，写作 \(\sum_x p(x)D_{\delta_x}\)，由于 \(c(\delta_x)=x\)，评价仍为 \(V(p)\)。因此本题比较的不是开奖早晚，而是一次性开奖与分阶段开奖。</p>
+<p>这个规定并没有说决策者真的拿到了 \(c(q)\)，也没有说她可以选择兑现它；CE 只是计算 \(V(Q)\) 的中间对象。两种评价可以并列写为</p>
+<div class="eq">\[\underbrace{V(Q)}_{\text{逐步开奖}}=V\left(\sum_q Q(q)\delta_{c(q)}\right),\qquad \underbrace{V(\zeta(Q))}_{\text{一次性开奖}}=V\left(\sum_q Q(q)q\right).\]</div>
+<p>两边有相同的外层权重 \(Q(q)\)，差别仅在于每个成分是确定性彩票 \(\delta_{c(q)}\) 还是原彩票 q。这就是整道题的数学结构。虽然每对成分分别满足 \(V(\delta_{c(q)})=V(q)\)，却不能据此直接断言混合后的两张彩票也无差异：一般的 V 未必允许在混合中替换无差异的成分。完整独立性可以保证这种替换；NCI 只保证其中一个方向。</p>
+<p>一次性开奖可以发生在任何一阶段：\(V(D_p)=V(\delta_{c(p)})=V(p)\)，而第一阶段直接揭示奖品的 \(\sum_x p(x)D_{\delta_x}\) 也因 \(c(\delta_x)=x\) 具有价值 \(V(p)\)。所以本题不是研究早开奖比晚开奖好不好，而是研究分两次开奖与一次性开奖的区别。</p>
+
 <h3>PORU 与 NCI</h3>
 <div class="eq">\[\begin{aligned}
 \mathrm{PORU}:&amp;\quad V(\zeta(Q))\ge V(Q)\quad\forall Q\in L^2,\\
 \mathrm{NCI}:&amp;\quad V(p)\ge V(\delta_x)\\
 &amp;\quad\Longrightarrow V(\alpha p+(1-\alpha)q)\ge V(\alpha\delta_x+(1-\alpha)q)
 \end{aligned}\]</div>
-<p>NCI 对所有 \(p,q\in L^1,\ x\in X,\ \alpha\in[0,1]\) 成立时，意味着：如果单独比较时 \(p\) 至少和确定获得 \(x\) 一样好，那么把两者分别以相同概率混入同一个彩票 \(q\)，不能使原先的弱偏好反转。注意它只约束与确定金额的这一方向的比较；即使 \(V(p)=V(\delta_x)\)，它也只保证混合后左边不差于右边，不保证仍然无差异。(d) 和 (e) 正是要证明，这项约束与 PORU 等价。</p>
+<p>NCI 对所有 \(p,q\in L^1,\ x\in X,\ \alpha\in[0,1]\) 成立。它不是说确定金额优于风险，也不是说所有无差异的彩票都可以相互替换。它约束的是「彩票至少和确定金额一样好」这一方向。把 \(x=c(p)\) 代入，就有 \(V(p)=V(\delta_x)\)，但 NCI 只要求混合后的 p 一侧不差于 CE 一侧，允许前者严格更好。这恰好是证明 PORU 所需要的方向；如果改为从 p 替换成 CE，评价可能下降。</p>
 <details><summary>补充：FOSD 与比较风险厌恶</summary>
 <p>FOSD \(p\succeq_1q\) 当且仅当对所有非递减函数 \(f\)，\(\mathbb E_p f\ge\mathbb E_q f\)；等价地，\(F_p(t)\le F_q(t)\) 对所有 \(t\) 成立（Session 7，Definition 3）。它是两个概率分布之间的关系。题设 (ii) 才将该关系转化为 \(V\) 的排序。</p>
 <p>对于连续严格递增的 vNM 奖品效用 \(u\)，确定性等价为 \(c(p)=u^{-1}(\mathbb E_p u)\)。风险厌恶等价于 \(u\) 凹，也等价于 CE 不超过期望金额。若第一套偏好比第二套更风险厌恶，则第一套的 CE 对每张彩票都不高于第二套的 CE（Session 7 §3–4）。</p></details></section>
 
 <section id="a"><h2>2. (a) Expected utility benchmark</h2>
-<p>本问假设 \(V(p)=\mathbb E_pu\)，其中 \(u\) 连续且严格递增。由于 \(V(\delta_x)=u(x)\)，条件 (i) 成立。按 FOSD 的定义（Session 7，Definition 3），若 p 一阶随机占优于 q，则对非递减的 u 有 \(\mathbb E_pu\ge\mathbb E_qu\)，故 (ii) 成立。</p>
-<p>证明 \(V(Q)=V(\zeta(Q))\) 之前，需要先从 CE 的定义得到参考答案使用的等式。一般有 \(V(\delta_{c(q)})=V(q)\)，在期望效用假设下，左边是 \(u(c(q))\)，右边是 \(\mathbb E_qu\)，因此 \(u(c(q))=\mathbb E_qu\)。换句话说，\(c(q)\) 正是使其确定奖品效用等于原彩票期望效用的金额。</p>
-<p>参考答案第一个等号省略了两层评价之间的转换。完整地写出是：</p>
+<p>本问额外假设 \(V(p)=\mathbb E_pu\)，u 连续严格递增。因此 \(V(\delta_x)=u(x)\) 验证 (i)，而 FOSD 的定义（Session 7，Definition 3）直接验证 (ii)。真正需要弄清楚的是：这个关于一阶段彩票的假设为什么也能推出两阶段彩票满足约化原则？</p>
+<p>首先看参考答案中的 \(u(c(q))=\mathbb E_qu\)。这不是关于期望算子的新定理，而是 CE 的定义在期望效用假设下的形式：</p>
+<div class="eq">\[\underbrace{V(\delta_{c(q)})}_{=u(c(q))}=\underbrace{V(q)}_{=\mathbb E_qu}.\]</div>
+<p>例如这里的 u 仍是定义在金额 X 上的函数；\(c(q)\) 是为了使上式成立而求出的金额。若反过来求 CE，就写 \(c(q)=u^{-1}(\mathbb E_qu)\)。所以在证明中把 \(u(c(q))\) 换成 \(\mathbb E_qu\) 完全不需要知道 u 的具体形式，也不需要计算 c(q) 的具体数值。</p>
+<p>参考答案第一行 \(V(Q)=\sum_qQ(q)u(c(q))\) 容易误读成递归评价的定义。实际上，定义只给出下面的第一步，第二步才使用本问新增的期望效用假设：</p>
 <div class="eq">\[\begin{aligned}
-V(Q)&amp;=V\left(\sum_q Q(q)\delta_{c(q)}\right)\\
-&amp;=\sum_q Q(q)V(\delta_{c(q)})\\
-&amp;=\sum_q Q(q)u(c(q)).
+V(Q)&amp;=V\left(\sum_qQ(q)\delta_{c(q)}\right)\\
+&amp;=\sum_qQ(q)V(\delta_{c(q)})\\
+&amp;=\sum_qQ(q)u(c(q)).
 \end{aligned}\]</div>
-<p>第一行来自题设的递归评价规则；第二行使用期望效用对彩票混合的线性性质，第三行使用 \(V(\delta_x)=u(x)\)。如果不假设期望效用，第二行就不一定成立。现在代入 \(u(c(q))=\mathbb E_qu\)，再利用约化定义：</p>
+<p>为什么第二步成立？混合后的对象是一张一阶段彩票，金额 \(c(q)\) 在相应分支出现的概率是 \(Q(q)\)，因此它的期望效用就是各分支效用的加权平均。一般的 V 不一定具有这种性质；即使各分支具有相同的 CE，也不能用 CE 的定义替代混合线性。现在代入刚刚推出的 \(u(c(q))=\mathbb E_qu\)，得到老师答案的剩余部分：</p>
 <div class="eq">\[\begin{aligned}
 V(Q)&amp;=\sum_qQ(q)\sum_xq(x)u(x)\\
-&amp;=\sum_x\left[\sum_q Q(q)q(x)\right]u(x)\\
+&amp;=\sum_x\left[\sum_qQ(q)q(x)\right]u(x)\\
 &amp;=\sum_x\zeta(Q)(x)u(x)=V(\zeta(Q)).
 \end{aligned}\]</div>
-<p>所以期望效用决策者对一次性与逐步开奖无差异。对于 NCI，直接计算两张混合彩票的评价之差：</p>
-<div class="eq">\[\begin{aligned}
-&amp;V(\alpha p+(1-\alpha)q)-V(\alpha\delta_x+(1-\alpha)q)\\
-&amp;\qquad=\alpha[V(p)-u(x)]\ge0.
-\end{aligned}\]</div>
-<p>最后的不等式来自 NCI 的前提 \(V(p)\ge V(\delta_x)=u(x)\)。两项证明用的都是对彩票概率的线性，而非要求 u 对金额线性。</p></section>
+<p>第一行是先对第二阶段求期望效用，再对第一阶段求期望；第二行是先合并所有能够到达同一个奖品 x 的路径概率，再对最终奖品求期望效用。两种算法相等，是因为两阶段的概率加权都采用同一个线性算子。不是因为递归评价使用的 CE 彩票与约化彩票有相同的奖品分布。</p>
+<p>验证 NCI 则是同一性质的另一个直接应用：共同成分的期望效用抵消，故</p>
+<div class="eq">\[V(\alpha p+(1-\alpha)q)-V(\alpha\delta_x+(1-\alpha)q)=\alpha[V(p)-u(x)]\ge0.\]</div>
+<p>由此看出，完整期望效用假设其实比 NCI 要求得更多：上式不仅在 \(V(p)\ge u(x)\) 时不为负，而且当 \(\alpha>0\) 时保留原效用差的符号。在 (f) 中，V 本身可能不线性，但仍保留 NCI 所要求的一个方向。</p></section>
+
 <section id="b"><h2>3. (b) NCI 与 Allais paradox</h2>
 <div class="tablewrap"><table class="numeric"><thead><tr><th>彩票</th><th>0</th><th>3000</th><th>4000</th></tr></thead><tbody><tr><td>A</td><td>0%</td><td>100%</td><td>0%</td></tr><tr><td>B</td><td>20%</td><td>0%</td><td>80%</td></tr><tr><td>C</td><td>75%</td><td>25%</td><td>0%</td></tr><tr><td>D</td><td>80%</td><td>0%</td><td>20%</td></tr></tbody></table></div>
-<p><strong>(i) Expected utility.</strong> 直接展开 \(A\succ B\)：</p>
-<div class="eq">\[A\succ B\iff u(3000)>0.8u(4000)+0.2u(0).\]</div>
-<p>两边同乘 \(1/4\)，再同时加上 \(3u(0)/4\)，得到</p>
-<div class="eq">\[0.25u(3000)+0.75u(0)>0.2u(4000)+0.8u(0)\iff C\succ D.\]</div>
-<p>这些运算都可逆，所以 \(A\succ B\iff C\succ D\)。</p>
-<p><strong>(ii) NCI.</strong> 上述计算反映了彩票本身的关系：\(C=\frac14 A+\frac34\delta_0\)，而 \(\frac14 B+\frac34\delta_0=0.2\delta_{4000}+(0.05+0.75)\delta_0=D\)。在 NCI 中取 \(p=B,\ x=3000,\ q=\delta_0,\ \alpha=1/4\)，便得到 \(V(B)\ge V(A)\Rightarrow V(D)\ge V(C)\)。</p>
-<p><strong>(iii)</strong> 实验中常见的选择是 A 优于 B、D 优于 C。NCI 的前提是 B 至少和 A 一样好，所以它并不排除上述选择；完整期望效用理论则由 (i) 排除它。这是确定性效应：A 是确定奖品，而与 \(\delta_0\) 混合之后，C 不再具有确定性。NCI 排除的相反模式是 \(B\succeq A\) 且 \(C\succ D\)。</p></section>
+<p>读这一问时不要把 A、B、C、D 当作四张互不相关的彩票。由 A 到 C、由 B 到 D，都是把原本的中奖概率缩小至四分之一，其余概率给零元。这个共同操作既是 (i) 的代数计算，也是 (ii) 调用 NCI 的依据，并且会决定 (c) 中 Q 的构造。</p>
+<p><strong>(i) Expected utility.</strong> 老师的证明直接展开 \(A\succ B\)，对两边乘 \(1/4\) 再加 \(3u(0)/4\)：</p>
+<div class="eq">\[\begin{aligned}
+A\succ B&amp;\iff u(3000)>0.8u(4000)+0.2u(0)\\
+&amp;\iff 0.25u(3000)+0.75u(0)>0.2u(4000)+0.8u(0)\\
+&amp;\iff C\succ D.
+\end{aligned}\]</div>
+<p>乘以 \(1/4\) 对应保留原彩票的概率，加上 \(3u(0)/4\) 对应额外的零元分支。任何 u 都不可能让正的效用差通过这两个操作变成负数，所以不论风险厌恶程度如何，期望效用都不允许 A 优于 B 同时 D 优于 C。</p>
+<p><strong>(ii)–(iii) NCI.</strong> 上面的操作在彩票空间写作 \(C=\frac14 A+\frac34\delta_0\)，\(D=\frac14 B+\frac34\delta_0\)。因为 NCI 的右侧比较对象必须是确定金额，所以只能把 \(p=B,\ x=3000,\ q=\delta_0,\ \alpha=1/4\) 代入，得到</p>
+<div class="eq">\[V(B)\ge V(A)\ \Longrightarrow\ V(D)\ge V(C).\]</div>
+<p>这排除了 B 弱优于 A 而 C 严格优于 D 的模式，却没有排除实际常见的 A 优于 B、D 优于 C。直观上，从 A 变成 C 会失去确定获得 3000 的优势；从 B 变成 D 虽然也降低中奖概率，但 B 本来就有风险。若决策者对确定性有特别的偏好，A 相对 B 的优势可能在共同混合后消失。NCI 允许这种优势消失，却不允许 B 原本已经至少和 A 一样好、混合后反而是 C 更好。(f) 会用具体的评价函数解释这种不对称性。</p></section>
+
 <section id="c"><h2>4. (c) 构造偏好逐步开奖的决策者</h2>
-<p>题设给定 \(V(B)\ge V(A)\) 但 \(V(C)>V(D)\)。目标不是寻找新的最终奖品分布，而是构造一个最终分布恰好为 D 的两阶段彩票 \(Q\)，使递归评价 \(V(Q)\) 至少达到 \(V(C)\)。一旦做到这一点，题设中的第二个不等式就足以推出 \(V(Q)>V(D)\)。</p>
-<p>由 (b)，\(D=\frac14 B+\frac34\delta_0\)。参考答案据此构造 \(Q=\frac14D_B+\frac34D_{\delta_0}\)：第一阶段以 \(1/4\) 的概率抽到 B，以 \(3/4\) 的概率确定获得零元。抽到 B 时还要进行第二次开奖。因此 \(\zeta(Q)=\frac14B+\frac34\delta_0=D\)。</p>
+<p>已知 \(V(B)\ge V(A)\) 与 \(V(C)>V(D)\)。这两个条件看起来与两阶段彩票没有直接联系，因为 A、B、C、D 都是一阶段彩票。构造 Q 的关键在于让它的客观分布和 D 相同，而让计算 \(V(Q)\) 时使用的彩票至少和 C 一样好。题设已经告诉我们 C 优于 D，因此不需要知道 V 的具体形式。</p>
+<p>为什么选择 \(Q=\frac14D_B+\frac34D_{\delta_0}\)？(b) 已经将 D 写成 \(\frac14 B+\frac34\delta_0\)，C 则是 \(\frac14 A+\frac34\delta_0\)。将 D 分成两次开奖，使 B 成为第一阶段的一个结果，就可以利用递归规则把 B 替换成其 CE；题设又告诉我们这个 CE 至少是 A 所给的 3000。这样一次构造就可以利用两个已知的偏好条件。</p>
 <figure>
 <svg viewBox="0 0 680 230" role="img" aria-label="两阶段彩票 Q 概率树" class="plot">
 <g class="axis"><path d="M35 118 L250 55 M35 118 L250 190 M250 55 L545 26 M250 55 L545 100 M250 190 L545 190"/></g>
 <g fill="var(--ink)"><circle cx="35" cy="118" r="4"/><circle cx="250" cy="55" r="4"/><circle cx="250" cy="190" r="4"/><circle cx="545" cy="26" r="4"/><circle cx="545" cy="100" r="4"/><circle cx="545" cy="190" r="4"/></g>
 <text x="100" y="70">1/4</text><text x="110" y="170">3/4</text><text x="235" y="39">B</text><text x="235" y="214">δ₀</text><text x="390" y="31">0.8</text><text x="390" y="93">0.2</text><text x="400" y="182">1</text><text x="562" y="31">4000</text><text x="562" y="105">0</text><text x="562" y="195">0</text>
 </svg><figcaption>第一阶段揭晓是否得到 B。最终赢得 4000 的概率仍然是 0.2，约化彩票为 D。</figcaption></figure>
-<p>第一阶段取得 B 后还有 80% 的概率赢得 4000，所以最终得到 4000 的概率为 \(\frac14\times0.8=0.2\)，其余情况下得到 0。因此 \(\zeta(Q)=D\)。</p>
-<p>接下来需要比较 \(V(Q)\) 与 \(V(C)\)。根据递归评价规则和 \(c(\delta_0)=0\)，</p>
+<p>约化时，把两个阶段的概率相乘并相加：\(\zeta(Q)=\frac14B+\frac34\delta_0=D\)。递归评价时，却用 \(c(B)\) 代替 B，并保留第一阶段的概率：</p>
 <div class="eq">\[V(Q)=V\left(\tfrac14\delta_{c(B)}+\tfrac34\delta_0\right).\]</div>
-<p>由 \(V(B)\ge V(A)=V(\delta_{3000})\) 以及 CE 的定义，\(V(\delta_{c(B)})=V(B)\ge V(\delta_{3000})\)。由于 \(x\mapsto V(\delta_x)\) 严格递增，这意味着 \(c(B)\ge 3000\)。注意这比较的是两个金额；不是说效用值 \(V(B)\) 至少为 3000。</p>
-<p>现在括号内的一阶段彩票和 \(C=\frac14\delta_{3000}+\frac34\delta_0\) 可以直接比较：两者都以 \(3/4\) 的概率支付零元，剩余 \(1/4\) 的分支中，前者支付 \(c(B)\ge3000\)，后者支付 3000。因此前者一阶随机占优于 C，由假设 (ii)，\(V(Q)\ge V(C)\)。这一步不需要期望效用，只需要 FOSD。</p>
-<div class="eq">\[\boxed{V(Q)\ge V(C)>V(D)=V(\zeta(Q)).}\]</div>
-<p>第一阶段，决策者得知自己是否还能参与 B。假如抽到 B，她至少愿意放弃确定的 3000 元来换取 B（题设 \(V(B)\ge V(A)\)）。因此按照递归评价规则，Q 至少和「25% 的概率获得 3000 元，否则为零」的彩票 C 一样好。她又严格偏好 C 于 D，于是也严格偏好 Q 于 D。这里没有中途行动；即使最终拿钱的概率完全相同，她仍然更喜欢分两次揭晓。</p></section>
+<p>由于 \(V(\delta_{c(B)})=V(B)\ge V(A)=V(\delta_{3000})\)，由 (i) 可知 \(c(B)\ge3000\)。接着必须用 FOSD，而不能用 NCI 或独立性（两者都没有假设成立）。将括号内的彩票与 \(C=\frac14\delta_{3000}+\frac34\delta_0\) 比较：零元分支完全相同，另一个分支的金额从 3000 上升至 \(c(B)\)，所以由 (ii)，</p>
+<div class="eq">\[V(Q)\ge V(C)>V(D)=V(\zeta(Q)).\]</div>
+<p>第一阶段实际揭晓的是自己是否还可能获得 4000：抽到零元分支时已经没有风险，抽到 B 时仍有风险。后一种结果对决策者而言至少和确定获得 3000 一样好。她评价 Q 时，依据递归规则把这项机会当作价值至少为 3000 的确定金额来处理，于是 Q 的评价至少达到 C。<strong>不是第一阶段真的保证了 3000，也不是她掌握了新信息后可以改变行动。</strong> 两次开奖的好处在这个模型中来自她对未开奖的彩票如何估值。</p>
+<p>这道构造题实际上已经给出了 (e) 的证明模板：D 是尚未替换任何成分的一阶段彩票，C 是将其中 B 替换为确定金额 A 的一阶段彩票；把 B 设为第一阶段结果，就可以用递归规则连接这两个对象。</p></section>
 
 <section id="d"><h2>5. (d) NCI ⇒ PORU：逐项替换</h2>
-<p>任取两阶段彩票 Q，设其支撑集为 \(q_1,\ldots,q_l\)，且 \(\pi_i=Q(q_i)\)。待证的是</p>
-<div class="eq">\[V\left(\sum_{i=1}^l\pi_i q_i\right)\ge V\left(\sum_{i=1}^l\pi_i\delta_{c(q_i)}\right).\]</div>
-<p>左侧是约化评价，右侧是递归评价。由 CE 的定义，每个 \(q_i\) 与 \(\delta_{c(q_i)}\) 单独评价时无差异。困难在于：NCI 只能比较两张具有相同共同成分的彩票；而这里所有成分都不同。因此不能直接对整组彩票运用一次 NCI。按原题提示，每次只将一个确定性等价换回原彩票，构造</p>
-<div class="eq">\[r_k=\sum_{i\le k}\pi_iq_i+\sum_{i>k}\pi_i\delta_{c(q_i)},\quad k=0,\ldots,l.\]</div>
-<p>起点 \(r_0\) 中所有分支都是 CE，故 \(V(r_0)=V(Q)\)；终点 \(r_l\) 中所有分支都是原彩票，故 \(r_l=\zeta(Q)\)。只需证明每次替换都不会降低评价。</p>
-<p>对于第 \(k\) 次替换，若 \(\pi_k&lt;1\)，将其他分支合成一张彩票 \(s\)，即将其余分支的权重除以 \(1-\pi_k\) 使之加总为 1。相邻两张彩票中，这部分完全相同：</p>
+<p>根据 setup 中的两种评价方式，给定 Q 的支撑集 \(q_1,\ldots,q_l\)，记 \(\pi_i=Q(q_i)\)，待证不等式就是</p>
+<div class="eq">\[V\left(\sum_i\pi_iq_i\right)\ge V\left(\sum_i\pi_i\delta_{c(q_i)}\right).\]</div>
+<p>NCI 只允许比较两张具有共同成分的彩票，不能同时替换所有成分。因此老师的提示从右侧出发，每一步把一个确定性等价换回原彩票。这个方向不是任意选的：NCI 的前提 \(V(q_k)\ge V(\delta_{c(q_k)})\) 在这里以等号成立，结论保证换回原彩票不降低价值，而不保证反方向。</p>
+<div class="eq">\[r_k=\sum_{i\le k}\pi_iq_i+\sum_{i>k}\pi_i\delta_{c(q_i)},\qquad k=0,\ldots,l.\]</div>
+<p>\(r_0\) 就是递归评价使用的彩票，\(r_l\) 是约化彩票。相邻的 \(r_{k-1},r_k\) 中，只有第 k 个成分不同。要用 NCI，还需把其余成分写成一张合法的一阶段彩票 s，而不是一个总概率只有 \(1-\pi_k\) 的分布。因此当 \(\pi_k&lt;1\) 时定义</p>
 <div class="eq">\[\begin{aligned}
 s&amp;=\frac{\sum_{i&lt;k}\pi_iq_i+\sum_{i&gt;k}\pi_i\delta_{c(q_i)}}{1-\pi_k},\\
-r_{k-1}&amp;=\pi_k\delta_{c(q_k)}+(1-\pi_k)s,\\
-r_k&amp;=\pi_kq_k+(1-\pi_k)s.
+r_k&amp;=\pi_kq_k+(1-\pi_k)s,\\
+r_{k-1}&amp;=\pi_k\delta_{c(q_k)}+(1-\pi_k)s.
 \end{aligned}\]</div>
-<p>现在恰好满足 NCI 的形式：由于 \(V(q_k)=V(\delta_{c(q_k)})\)，特别有 \(V(q_k)\ge V(\delta_{c(q_k)})\)。将两者分别以概率 \(\pi_k\) 混入相同彩票 \(s\)，NCI 保证 \(V(r_k)\ge V(r_{k-1})\)。若 \(\pi_k=1\)，没有共同成分，直接由 CE 的定义得到等号即可。</p>
+<p>归一化后，s 是条件于第一阶段没有抽到第 k 个分支时的共同彩票，所有权重加起来为 1。此时令 NCI 的 \(p=q_k,\ x=c(q_k),\ q=s,\ \alpha=\pi_k\)，就得到 \(V(r_k)\ge V(r_{k-1})\)。若 \(\pi_k=1\)，支撑只有一个元素，直接由 CE 的定义得到相等。串联可得</p>
 <div class="eq">\[V(\zeta(Q))=V(r_l)\ge\cdots\ge V(r_0)=V(Q).\]</div>
-<p>由于 Q 是任意选取的，PORU 成立。这个证明不要求每次替换后无差异：NCI 仅保证所需方向的弱不等式，而将这些不等式串联已足够。</p></section>
+<p>一个值得记住的细节：整个证明没有用到 NCI 中 \(V(p)>V(\delta_x)\) 的情形，只用到了无差异时的比较。这是因为递归评价不是用任意更差的确定金额替代各分支，而是用恰好无差异的 CE。加上 (i)、(ii)，这种针对 CE 替换的弱条件就足以推出整个 PORU，再由 (e) 得到完整的 NCI。</p></section>
 
 <section id="e"><h2>6. (e) PORU ⇒ NCI：逆否证明</h2>
-<p>参考答案把 (c) 的反例推广到一般情形。假设 NCI 不成立，即存在 \(p,q,x,\alpha\) 满足 \(V(p)\ge V(\delta_x)\)，但</p>
+<p>老师用逆否证明，是因为 NCI 失败已经给出了构造违反 PORU 所需的两张彩票。假设存在 \(p,q,x,\alpha\)，满足 \(V(p)\ge V(\delta_x)\) 但</p>
 <div class="eq">\[V(\alpha\delta_x+(1-\alpha)q)>V(\alpha p+(1-\alpha)q).\]</div>
-<p>由于 \(\alpha=0\) 时两边相等，\(\alpha=1\) 时上述不等式与前提矛盾，故 \(\alpha\in(0,1)\)。我们要构造违反 PORU 的 Q，其约化应当是右边评价的那张彩票。仿照 (c)，取</p>
-<div class="eq">\[Q=\alpha D_p+(1-\alpha)\sum_y q(y)D_{\delta_y}.\]</div>
-<p>第一阶段以概率 \(\alpha\) 揭晓未来将参与 p，或者以概率 \((1-\alpha)q(y)\) 直接揭晓最终金额 y。于是 \(\zeta(Q)=\alpha p+(1-\alpha)q\)。为什么不取 \(\alpha D_p+(1-\alpha)D_q\)？因为那样递归评价还会将 q 换成其 CE，而待证不等式要求共同的彩票 q 保持原样。直接揭晓 q 的奖品，便可利用 \(c(\delta_y)=y\) 保留该分布。</p>
-<p>由 \(V(\delta_{c(p)})=V(p)\ge V(\delta_x)\) 和 (i) 的严格递增性，有 \(c(p)\ge x\)。于是</p>
+<p>\(\alpha=0\) 时两边相等，\(\alpha=1\) 时与前提矛盾，所以 \(\alpha\in(0,1)\)。和 (c) 一样，目标是使 Q 约化为右边的彩票，而递归评价至少达到左边的价值。区别是 (c) 的共同彩票 \(\delta_0\) 已经没有风险，本问的共同彩票 q 可能仍然有风险。</p>
+<p>若直接取 \(Q=\alpha D_p+(1-\alpha)D_q\)，其约化确实正确，但递归评价会是 \(V(\alpha\delta_{c(p)}+(1-\alpha)\delta_{c(q)})\)。NCI 失败给出的条件中共同成分是 q，而不是 \(\delta_{c(q)}\)。在没有独立性的情况下，二者单独无差异不足以保证在这个混合中仍可相互替换。解决办法是让 q 的风险在第一阶段就完全揭晓，而 p 的风险留在第二阶段。</p>
+<div class="eq">\[Q=\alpha D_p+(1-\alpha)\sum_yq(y)D_{\delta_y}.\]</div>
+<p>对于 q 的每个可能奖品 y，第一阶段以概率 \((1-\alpha)q(y)\) 直接揭晓该金额。于是 \(\zeta(Q)=\alpha p+(1-\alpha)q\)，递归评价也保留共同成分 q，因为 \(c(\delta_y)=y\)。这就是答案中 \(\sum_yq(y)D_{\delta_y}\) 而不是 \(D_q\) 的作用。</p>
+<p>由 \(V(\delta_{c(p)})=V(p)\ge V(\delta_x)\) 和 (i)，\(c(p)\ge x\)。因此</p>
 <div class="eq">\[\begin{aligned}
 V(Q)&amp;=V(\alpha\delta_{c(p)}+(1-\alpha)q)\\
 &amp;\ge V(\alpha\delta_x+(1-\alpha)q)\\
 &amp;>V(\alpha p+(1-\alpha)q)\\
 &amp;=V(\zeta(Q)).
 \end{aligned}\]</div>
-<p>第一个不等式来自 FOSD：两张彩票保留同样的共同成分 q，另外的概率质量 \(\alpha\) 从奖品 x 移到不低于它的 \(c(p)\)。第二个不等式正是假设 NCI 不成立的条件。因此 PORU 不成立，逆否证明完成。这里 (i) 保证 \(c(\delta_y)=y\) 及 \(c(p)\ge x\)，(ii) 用于将 FOSD 转化为评价不等式；两者也共同保证 CE 存在。取 \(p=B,\ x=3000,\ q=\delta_0,\ \alpha=1/4\)，正好就是 (c)。</p></section>
+<p>第一个不等式用 (ii)：概率质量 \(\alpha\) 的奖品从 x 提高到 \(c(p)\)，其余概率分布不变。它负责处理 \(V(p)\ge V(\delta_x)\) 可能是严格不等式的情况，因为此时 p 的 CE 并不是 x；第二个不等式就是 NCI 失败的假设。PORU 因此失败。取 \(p=B,x=3000,q=\delta_0,\alpha=1/4\) 即回到 (c)。</p></section>
+
 <section id="f"><h2>7. (f) A cautious decision maker</h2>
-<p>给定连续严格递增的 \(u_1,u_2:X\to\mathbb R\)，定义</p>
-<div class="eq">\[c_j(p):=u_j^{-1}(\mathbb E_pu_j),\quad j=1,2,\qquad V(p):=\min\{c_1(p),c_2(p)\}.\]</div>
-<p>两套底层标准都是期望效用，但整体评价是两套 CE 的最小值。注意 \(\mathbb E_pu_j\) 关于混合线性，\(c_j\) 一般不线性；\(c_j\) 和 \(V\) 都以金钱金额为单位。</p>
+<p>给定连续严格递增的 \(u_1,u_2:X\to\mathbb R\)，题目定义</p>
+<div class="eq">\[c_j(p)=u_j^{-1}(\mathbb E_pu_j),\quad j=1,2,\qquad V(p)=\min\{c_1(p),c_2(p)\}.\]</div>
+<p>为什么不能直接取两个期望效用的最小值？因为期望效用的数值取决于各自的正仿射标准化，不能直接比较。例如将某个 u 乘以一个正数，会改变其期望效用的数值，但不会改变它对任何彩票的 CE。通过各自的逆函数把期望效用转成确定金额，两套标准才可以用同一单位比较。V 选择给出较低 CE 的那套标准，而且不同的彩票可以由不同标准决定。</p>
 <h3>(i) 基本假设、CE 与 NCI</h3>
-<p>对于任意确定金额 x，\(c_j(\delta_x)=u_j^{-1}(u_j(x))=x\)。因此 \(V(\delta_x)=\min\{x,x\}=x\)，显然连续且严格递增，满足 (i)。若 p 一阶随机占优于 q，则对两个严格递增的 \(u_j\) 都有 \(\mathbb E_pu_j\ge\mathbb E_qu_j\)，从而 \(c_j(p)\ge c_j(q)\)。两边取最小值即得 \(V(p)\ge V(q)\)，满足 (ii)。</p>
-<p>刚才已经证明 \(V(\delta_x)=x\) 对每个 \(x\in X\) 成立。特别取 \(x=V(p)\)（两个 CE 都在 X 内），得到 \(V(\delta_{V(p)})=V(p)\)。这正是 CE 的定义所要求的等式，故 \(c(p)=V(p)\)。</p>
-<p><strong>NCI.</strong> 假设 \(V(p)\ge V(\delta_x)=x\)。由于 V 是两套 CE 的最小值，这意味着两套标准都必须满足 \(c_j(p)\ge x\)，即 \(\mathbb E_pu_j\ge u_j(x)\)。分别应用期望效用的线性性质：</p>
+<p>确定奖品满足 \(c_j(\delta_x)=u_j^{-1}(u_j(x))=x\)，故 \(V(\delta_x)=x\)，验证 (i)。FOSD 保证两个期望效用均不下降，因 \(u_j^{-1}\) 严格递增，两个 CE 均不下降，取最小值也保留这一比较，验证 (ii)。</p>
+<p>现在 \(V(\delta_x)=x\) 对每个 \(x\in X\) 成立，故 \(V(\delta_{V(p)})=V(p)\)。这说明 V(p) 就是使决策者与彩票 p 无差异的确定金额，即 \(c(p)=V(p)\)。也可以直接把 \(V(\delta_{c(p)})=V(p)\) 的左边写成 \(c(p)\)。</p>
+<p><strong>为什么最小值规则保留 NCI？</strong> 首先比较任意两张风险彩票 p、q。即使 \(V(p)\ge V(q)\)，也不代表第一套、第二套标准分别都更喜欢 p，因为 V 只比较两个最小值。于是不能对每个期望效用分别应用独立性。这正是一般彩票之间的独立性可能失败的地方。</p>
+<p>但在 NCI 中，比较对象是确定金额 x。在两个标准下，确定金额的 CE 都是 x，因此</p>
+<div class="eq">\[V(p)\ge V(\delta_x)=x
+\quad\Longrightarrow\quad
+c_j(p)\ge x\quad(j=1,2).\]</div>
+<p>这一步消除了「不清楚哪个标准决定 V」的困难：不论 p 的较低 CE 来自哪套标准，两套标准都必须认为 p 至少与确定获得 x 一样好。用 \(u_j\) 作用于 \(c_j(p)\ge x\)，得到 \(\mathbb E_pu_j\ge u_j(x)\)。然后分别应用两套期望效用的线性性质，再转回 CE：</p>
 <div class="eq">\[\begin{aligned}
 \mathbb E_{\alpha p+(1-\alpha)q}u_j
 &amp;\ge\mathbb E_{\alpha\delta_x+(1-\alpha)q}u_j,\\
@@ -135,14 +150,18 @@ c_j(\alpha p+(1-\alpha)q)
 &amp;\ge c_j(\alpha\delta_x+(1-\alpha)q)\\
 &amp;\ge V(\alpha\delta_x+(1-\alpha)q).
 \end{aligned}\]</div>
-<p>第一行是将两个原本成立的期望效用比较分别混入相同的彩票 q；第二行应用严格递增的 \(u_j^{-1}\)；最后一行因为 V 取两者中较小的 CE。这个不等式对 \(j=1,2\) 都成立，所以左边取最小值就得到 NCI。由 (d)，决策者满足 PORU。关键在于确定奖品 x 在两套标准下都具有同一个 CE（就是 x），因此 \(V(p)\ge x\) 足以保证两套标准各自都愿意接受 p。</p>
+<p>老师最后一个不等式的用意，是让右边不再含 j：既然左边的两个 CE 都不低于同一个数，那么它们的最小值也不低于这个数。于是得到 NCI，并由 (d) 得到 PORU。这里完全不需要证明两张混合彩票仍由同一套标准决定；最小值可能发生切换，结论仍然成立。</p>
 <h3>(ii) 比较风险厌恶与期望效用表示</h3>
-<p>假设 \(u_1\) 比 \(u_2\) 更风险厌恶（Session 7，Definition 2）。按第一套偏好，\(\delta_{c_1(p)}\sim_1 p\)，因而 \(\delta_{c_1(p)}\preceq_1 p\)。由比较风险厌恶的定义，第二套偏好也满足 \(\delta_{c_1(p)}\preceq_2 p\)。写成第二套期望效用的比较：</p>
-<div class="eq">\[u_2(c_1(p))\le \mathbb E_pu_2=u_2(c_2(p)).\]</div>
-<p>由 \(u_2\) 严格递增，\(c_1(p)\le c_2(p)\) 对所有 p 成立。于是 \(V(p)=c_1(p)=u_1^{-1}(\mathbb E_pu_1)\)。虽然 V 未必对彩票混合线性，但它是期望效用的严格递增变换，因而表示同一套期望效用偏好。</p>
+<p>本问要证明的是：如果一套标准始终更风险厌恶，取最小值就不再产生上述切换。Session 7 Definition 2 的比较风险厌恶定义不是直接比较 CE，而是比较同一张彩票与同一个确定金额的排序。老师选择 \(x=c_1(p)\)，正是为了把定义转化为 CE 之间的比较。</p>
+<p>由 \(\delta_{c_1(p)}\sim_1 p\)，再用 \(u_1\) 比 \(u_2\) 更风险厌恶的假设，可得 \(\delta_{c_1(p)}\preceq_2 p\)，即</p>
+<div class="eq">\[u_2(c_1(p))\le\mathbb E_pu_2=u_2(c_2(p)).\]</div>
+<p>所以 \(c_1(p)\le c_2(p)\)。由于 p 是任意的彩票，有 \(V(p)=c_1(p)=u_1^{-1}(\mathbb E_pu_1)\) 对所有 p 成立。注意题目要求证明 V <em>represents</em> an expected-utility preference，而非证明 V 本身是线性的。\(u_1^{-1}\) 严格递增，所以按 V 排序与按 \(\mathbb E_pu_1\) 排序完全一致，已经足够。</p>
+
 <h3>(iii) 构造非期望效用偏好</h3>
-<p>当 \(u_1(x)=x\)、\(u_2\) 凹时，依据 Session 7 Theorem 1，\(u_2=u_2\circ u_1\) 是 \(u_1\) 的严格递增凹变换，故第二套偏好比第一套更风险厌恶。由 (ii) 交换两者角色，可得 \(V=c_2\)，所以仍是期望效用偏好。也可以直接用 Jensen 得 \(u_2(\mathbb E_px)\ge\mathbb E_pu_2=u_2(c_2(p))\)，即 \(c_1(p)=\mathbb E_px\ge c_2(p)\)。由 (b)(i)，这样的 V 不可能同时严格偏好 A 于 B、D 于 C。</p>
-<p>下面采用参考答案的反例，不另选函数。令 \(u_2\) 为连接 \((0,0),(800,0.2),(3000,0.9),(4000,1)\) 的分段线性函数。构造的目标是让第二套标准降低 B 的 CE，却不降低 D 的 CE 至 750 以下。由于 \(u_2(0)=0,u_2(4000)=1\)，B 和 D 的期望效用分别为 0.8 和 0.2；设 \(u_2(3000)=0.9\)，则 B 的 CE 必然低于 3000；设 \(u_2(800)=0.2\)，则 D 的 CE 恰为 800。这就解释了两个中间点的选择。函数三段斜率先增加、后减少，故严格递增但不凹。</p>
+<p>当 \(u_1(x)=x\) 且 \(u_2\) 凹，Session 7 Theorem 1 说明 \(u_2=u_2\circ u_1\) 比 \(u_1\) 更风险厌恶，由 (ii) 即得 \(V=c_2\)。也可以从 Jensen 直接看出原因：\(u_2(\mathbb E_px)\ge\mathbb E_pu_2=u_2(c_2(p))\)，故 \(c_1(p)=\mathbb E_px\ge c_2(p)\)。这意味着只要 u₂ 是凹的，它对每一张彩票都给出更低的 CE；无论怎样选一个凹函数，V 都不会产生两套标准之间的切换，自然不能产生 Allais 模式。</p>
+<p>参考答案选择连接 \((0,0),(800,0.2),(3000,0.9),(4000,1)\) 的分段线性函数。这四个点并非随意设定。要理解构造，从第一套标准已经给出的排序开始：\(c_1(A)=3000,\ c_1(B)=3200,\ c_1(C)=750,\ c_1(D)=800\)。我们需要改变 A 与 B 的排序，却保留 D 与 C 的排序。</p>
+<p>由于 A 是确定金额，无论怎样选择 \(u_2\)，\(V(A)=3000\) 都不变。要使 A 严格优于 B，只需让 \(c_2(B)&lt;3000\)，这样 V(B) 就会采用第二套标准。同时 \(V(C)\le750\)，只要 \(c_2(D)>750\)，就能保证 \(V(D)=\min\{800,c_2(D)\}>V(C)\)。所以我们不必同时控制四张彩票的 CE，只需控制 B、D 两张彩票在第二套标准下的 CE。</p>
+<p>将 \(u_2(0)=0,u_2(4000)=1\) 标准化后，\(\mathbb E_Bu_2=0.8,\ \mathbb E_Du_2=0.2\)。因此上述目标等价于 \(u_2(3000)>0.8\) 与 \(u_2(750)&lt;0.2\)。老师取 \(u_2(3000)=0.9\)，让 B 的 CE 低于 3000；取 \(u_2(800)=0.2\)，使 D 的 CE 恰好等于其期望金额 800，自动满足第二个目标。连接四点即得到如下函数。它连续、严格递增，斜率先增大再减小，因而不是凹函数。</p>
 <div class="eq">\[u_2(x)=\begin{cases}
 x/4000,&amp;0\le x\le800,\\
 0.2+\dfrac{0.7}{2200}(x-800),&amp;800&lt;x\le3000,\\
@@ -155,7 +174,8 @@ x/4000,&amp;0\le x\le800,\\
 <tr><td>C</td><td>0.225</td><td>\(6150/7\approx878.6\)</td><td>750</td><td><strong>750</strong></td></tr>
 <tr><td>D</td><td>0.2</td><td>800</td><td>800</td><td><strong>800</strong></td></tr>
 </tbody></table></div>
-<p>因此 \(V(A)>V(B)\) 且 \(V(D)>V(C)\)。B 的 CE 由第二套标准决定，C 由第一套标准决定，A 和 D 的两套标准恰好相同。V 违反 (b)(i) 的期望效用排序，但依据 (f)(i) 仍满足 NCI 和 PORU。</p>
+<p>因此 \(V(A)>V(B)\) 且 \(V(D)>V(C)\)。这张表不仅验证了反例，还能解释为什么完整独立性失败。第一套标准按期望金额排序，始终偏好 B 于 A、D 于 C；第二套标准按 \(u_2\) 的期望效用排序，始终偏好 A 于 B、C 于 D。两套标准各自都满足完整独立性，但 V 对 B 取第二套标准的较低 CE，对 C 取第一套标准的较低 CE。特别是 \(V(D)>V(C)\)，第二套标准却更喜欢 C（\(0.225>0.2\)）。这正好展示了 (f)(i) 中不能把一般的 V 比较分解为每套标准的比较的原因。</p>
+<p>确定金额 A 是两套标准共同认可的 3000；B 却会因为第二套标准更谨慎而失去价值。混入零元以后，C 不再是确定金额，第一套标准给它的 CE 更低，原来 A 的确定性优势就消失了。V 因此可以表现出 Allais 模式，却仍满足 (f)(i) 证明的 NCI。这才是这个例子与 (b) 的联系。</p>
 <div id="geometry"><h3>图解参考答案中的 CE</h3>
 <p>灰线是标准化后的 \(u_1(x)/4000\)，蓝线是上述 \(u_2\)。把彩票 p 表示为点 \((\mathbb E_px,\mathbb E_pu_2)\)，横坐标是 \(c_1(p)\)。从该点水平移动到蓝线，交点横坐标是 \(c_2(p)\)，因为纵坐标必须保持为 \(\mathbb E_pu_2\)。橙色点在蓝线下方时，第二套 CE 更小；在蓝线上方时，第一套 CE 更小。D 与 A 的两套 CE 重合。</p>
 <figure>
@@ -176,19 +196,20 @@ x/4000,&amp;0\le x\le800,\\
 <g stroke="var(--blue)" stroke-width="1" fill="none"><path d="M195 301L225 286 M184 316L216 335"/></g>
 <g class="quiet"><text x="487" y="151" font-weight="700">u₁ / 4000</text><text x="46" y="389" text-anchor="end">0</text><text x="46" y="317" text-anchor="end">0.2</text><text x="46" y="245" text-anchor="end">0.4</text><text x="46" y="173" text-anchor="end">0.6</text><text x="46" y="101" text-anchor="end">0.8</text><text x="46" y="29" text-anchor="end">1</text><text x="60" y="407" text-anchor="middle">0</text><text x="210" y="407" text-anchor="middle">1000</text><text x="360" y="407" text-anchor="middle">2000</text><text x="510" y="407" text-anchor="middle">3000</text><text x="660" y="407" text-anchor="middle">4000</text><text x="360" y="442" text-anchor="middle">金钱金额 x</text><text x="60" y="14">Utility</text></g>
 </svg>
-<figcaption>图形依据参考答案的四个效用节点重新绘制。A、D 的两个 CE 相同，B 的第二套 CE 较小，C 的第一套 CE 较小。</figcaption>
+<figcaption>图形依据参考答案的四个效用节点绘制。B、D 是同一条连接 0 与 4000 的线段上的点，C 却位于连接 0 与 3000 的另一条线段上。因此，即使 C 与 D 的期望金额接近，第二套标准也可以对它们给出不同的 CE。</figcaption>
 <div class="interactive">
-<strong>改变赢得 4000 元的概率</strong><p class="muted" style="font-size:13px;margin:5px 0">其余概率获得零元，观察两套 CE。</p>
+<strong>改变赢得 3000 或 4000 元的概率</strong><p class="muted" style="font-size:13px;margin:5px 0">其余概率获得零元。取 4000、80% 得 B；取 4000、20% 得 D；取 3000、25% 得 C。比较哪套标准给出较低 CE。</p><label for="q1prize">中奖金额</label> <select id="q1prize"><option value="4000" selected>4000</option><option value="3000">3000</option></select>
 <label for="q1prob">中奖概率 <output id="q1probLabel">80%</output></label><input id="q1prob" type="range" min="0" max="100" value="80" step="1">
 <div class="metrics"><div>c₁：期望金额<strong id="q1ce1">3200</strong></div><div>c₂：第二套 CE<strong id="q1ce2">2685.71</strong></div><div>V：较小的 CE<strong id="q1mince">2685.71</strong></div></div><p id="q1which" class="muted" style="font-size:12px;margin:8px 0 0" aria-live="polite">第二套标准更谨慎</p>
 </div></figure>
 <script>
-(function(){const p=document.getElementById("q1prob"),el=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});function calc(){const t=Number(p.value)/100,c1=4000*t,c2=t<=0.2?4000*t:t<=0.9?800+2200*(t-0.2)/0.7:3000+1000*(t-0.9)/0.1;el("q1probLabel").textContent=p.value+"%";el("q1ce1").textContent=fmt(c1);el("q1ce2").textContent=fmt(c2);el("q1mince").textContent=fmt(Math.min(c1,c2));el("q1which").textContent=Math.abs(c1-c2)<1e-8?"两套标准相同":c1<c2?"第一套标准更谨慎":"第二套标准更谨慎";}p.addEventListener("input",calc);calc();})();
+(function(){const p=document.getElementById("q1prob"),el=id=>document.getElementById(id),fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});function calc(){const t=Number(p.value)/100,z=Number(el("q1prize").value),y=t*(z===3000?0.9:1),c1=z*t,c2=y<=0.2?4000*y:y<=0.9?800+2200*(y-0.2)/0.7:3000+1000*(y-0.9)/0.1;el("q1probLabel").textContent=p.value+"%";el("q1ce1").textContent=fmt(c1);el("q1ce2").textContent=fmt(c2);el("q1mince").textContent=fmt(Math.min(c1,c2));el("q1which").textContent=Math.abs(c1-c2)<1e-8?"两套标准相同":c1<c2?"第一套标准更谨慎":"第二套标准更谨慎";}p.addEventListener("input",calc);el("q1prize").addEventListener("change",calc);calc();})();
 </script></div></section>
 
 <section id="oral"><h2>8. 口试时的证明路线</h2>
-<p>口试时最值得重建的四个转换是：(a) 从 \(V(\delta_{c(q)})=V(q)\) 得出 \(u(c(q))=\mathbb E_qu\)，再说明为什么只有在线性评价下可以将 V 移入求和；(c)、(e) 先确定要约化成哪张彩票，再设计第一阶段揭晓哪些信息，以使共同分支不被 CE 替换；(d) 每次仅替换一个分支，使 NCI 能够应用；(f) 先从最小 CE 的比较推出每套效用下的比较，再应用各自期望效用的线性，最后取最小值。</p>
-<p>区分三个不能混用的性质：确定金额的评价严格递增、期望效用对概率混合线性、奖品效用对金额凹。它们在本题承担不同任务。证明非期望效用偏好时，要验证的是排序违反完整独立性，而不是仅仅证明某个给定数值表示非线性。</p></section>
+<p>不看答案时，先写出 PORU 比较的两个 V：一个作用于 CE 的混合，一个作用于原彩票的混合。后面所有构造都围绕这一区别。尝试独立回答下面四个问题；如果能把理由说清楚，就不必记忆整段文字。</p>
+<ul><li>为什么 CE 的定义不足以直接推出 \(V(Q)=V(\zeta(Q))\)？(a) 需要哪一条额外的性质？</li><li>(c) 为什么构造 Q 时保留 B 的风险？(e) 为什么却要让 q 的风险立即消除？</li><li>(d) 的 NCI 为什么可以在每一步使用，且为什么必须从 CE 换回原彩票，而不是反过来？</li><li>(f) 为什么从 \(V(p)\ge x\) 能推出两套标准各自的比较，而从一般的 \(V(p)\ge V(q)\) 却不能？为什么 u₂ 凹会使反例构造失败？</li></ul>
+</section>
 
 <section id="mixture"><h2>9. 附：Mixture-space theorem 的证明思路</h2>
 <p>Session 5 的证明从完备性与传递性、共同成分独立性和混合连续性出发，构造关于混合线性的效用表示。顺序是 Lemma 2 → Lemma 3 → Lemma 1，另证 Lemma 4、5，再构造表示。</p>

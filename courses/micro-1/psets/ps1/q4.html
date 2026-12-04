@@ -66,14 +66,31 @@
 <p>有限性在此不只是为了方便编号：共同 push 要压在有限多个实数上界之下，tilt 要超过有限多个阈值。若有无限约束，可能分别出现下确界为 \(-\infty\) 和上确界为 \(+\infty\) 的问题，原有递归构造不能直接推广。</p>
 </section>
 <section id="c"><h2>4. Part I (c)：从严格不等式到严格凹强合理化</h2>
-<h3>(i) 为什么原始取最小值构造不够？</h3>
-<p><a class="term-link" data-term="strict-afriat" href="../../../../glossary.html#strict-afriat">严格 Afriat 不等式</a>只在两个不同的<strong>已观察束</strong>之间要求严格差距。要<a class="term-link" data-term="strong-rationalisation" href="../../../../glossary.html#strong-rationalisation">强合理化</a>，却还必须排除预算边界上没有被观察到的其他束。普通构造中的仿射片在自己的预算超平面上是常数，因此需要单独检查这些未观察束。</p>
-<p>一个非空真的例子来自 <a class="term-link" data-term="session4-lemma1" href="../../../../glossary.html#session4-lemma1">Session 4 Lemma 1</a> 后的两观察示例：\(p^1=(2,1),x^1=(1,3)\)，\(p^2=(1,2),x^2=(3,1)\)，取 \(U^1=U^2=0,\lambda^1=\lambda^2=1\)。两束在对方价格下的支出均比预算多 2，故 \(a_{12}=a_{21}=2\)，两个不同束的严格 Afriat 不等式都是 \(0&lt;2\)。于是</p>
-<div class="eq">\[u_A(a,b)=\min\{2a+b-5,\ a+2b-5\}.\]</div>
-<p>在 \(x^1=(1,3)\) 附近，第一仿射片为唯一最小值（在该点两片值分别为 0 和 2）。沿第一条预算线取 \(x=(1+t,3-2t)\)，其中 \(0&lt;t&lt;2/3\)。它是不同的可负担束，两个仿射片分别取 0 和 \(2-3t&gt;0\)，故 \(u_A(x)=0=u_A(x^1)\)。严格 Afriat 成立，但这一构造未实现唯一选择。</p>
-<p>一般情况下，令 \(I_k=\{i:x^i=x^k\}\)。由于对相同束的双向弱 <a class="term-link" data-term="session4-definition3" href="../../../../glossary.html#session4-definition3">Afriat 不等式</a>给出 \(U^i=U^k\)，而对不同束有 \(L_i(x^k)&gt;U^k\)，有限个严格差距与连续性保证在 \(x^k\) 的某个邻域内，所有不同束对应的仿射片均不可能达到最小值。因此局部有</p>
-<div class="eq">\[u_A(x)=\min_{i\in I_k}\{U^k+\lambda^i p^i\cdot(x-x^k)\}.\]</div>
-<p>特别是若 \(I_k=\{k\}\)，则在观察 k 的预算超平面上、足够靠近 \(x^k\) 的点均满足 \(u_A(x)=U^k\)。当 \(x^k\ne0\) 且商品数至少为 2 时，可从某个正消费坐标转移少量支出到另一商品，在保持非负及总支出的同时改变消费束，所以确实有其他最优点。如果同一消费束在不同价格下被观察，多个仿射片可能同时活跃，局部不一定是单个平坦仿射片；结论是普通构造<strong>不能保证</strong>强合理化，而非每一组数据都必定不能强合理化。</p>
+<h3>(i) 为什么普通 Afriat 效用不一定能解释唯一选择？</h3>
+<p><a class="term-link" data-term="session4-lemma1" href="../../../../glossary.html#session4-lemma1">Session 4 Lemma 1</a> 保证观察到的消费束 \(x^i\) 是预算集中的一个最优解，但没有保证它是唯一最优解。即使我们采用<a class="term-link" data-term="strict-afriat" href="../../../../glossary.html#strict-afriat">严格 Afriat 不等式</a>，这个问题也依然存在：严格不等式限制的是观察到的消费束，预算线上没有被观察到的其他消费束仍然可能和 \(x^i\) 有相同的效用。</p>
+<p><strong>先用一个具体例子说明。</strong> 沿用讲义中 Lemma 1 后的两次观察：</p>
+<div class="tablewrap"><table><thead><tr><th>观察</th><th>价格</th><th>实际选择</th><th>收入</th></tr></thead><tbody>
+<tr><td>1</td><td>\(p^1=(2,1)\)</td><td>\(x^1=(1,3)\)</td><td>5</td></tr>
+<tr><td>2</td><td>\(p^2=(1,2)\)</td><td>\(x^2=(3,1)\)</td><td>5</td></tr>
+</tbody></table></div>
+<p>在第一次观察的价格下，购买 \(x^2\) 需要花 7；在第二次观察的价格下，购买 \(x^1\) 也需要花 7。因此 \(a_{12}=a_{21}=2\)。取 \(U^1=U^2=0,\lambda^1=\lambda^2=1\)，两个不同消费束对应的严格 Afriat 不等式都变成 \(0&lt;2\)，所以条件成立。按照 Lemma 1 的构造，得到</p>
+<div class="eq">\[u_A(a,b)=\min\{\underbrace{2a+b-5}_{L_1(a,b)},\ \underbrace{a+2b-5}_{L_2(a,b)}\}.\]</div>
+<p>在第一次观察的实际选择 \(x^1=(1,3)\) 处，\(L_1(x^1)=0\)、\(L_2(x^1)=2\)，因此 \(u_A(x^1)=0\)。现在从 \(x^1\) 出发，增加一点第一种商品的消费，同时减少第二种商品的消费，使总支出不变。具体来说，取 \(x=(1+t,3-2t)\)，其中 \(0&lt;t&lt;2/3\)。这个消费束仍在第一次观察的预算线上。代入两个函数：</p>
+<div class="eq">\[\begin{aligned}
+L_1(x)&=2(1+t)+(3-2t)-5=0,\\
+L_2(x)&=(1+t)+2(3-2t)-5=2-3t>0.
+\end{aligned}\]</div>
+<p>因此 \(u_A(x)=\min\{0,2-3t\}=0=u_A(x^1)\)。我们找到了一个不同于 \(x^1\)、但与它同样好的可负担消费束。所以严格 Afriat 不等式虽然成立，构造出的 \(u_A\) 却没有让 \(x^1\) 成为唯一最优解。</p>
+<p><strong>一般情况下，观察 k 的预算线附近会发生什么？</strong> 回忆 \(L_i(x)=U^i+\lambda^ip^i\cdot(x-x^i)\)，而 \(u_A(x)\) 是所有这些函数的最小值。先假设没有其他观察选择与 \(x^k\) 完全相同的消费束。在 \(x^k\) 处，\(L_k(x^k)=U^k\)。由严格 Afriat 不等式，每个 \(i\ne k\) 都满足 \(L_i(x^k)&gt;L_k(x^k)\)。由于两个函数之差是连续的，只要 x 足够接近 \(x^k\)，这个严格不等式就仍然成立。函数的数量有限，所以可以选择一个共同的邻域，使所有这些不等式同时成立。</p>
+<p>也就是说，在这个邻域内，决定 \(u_A(x)\) 的始终是第 k 个函数。因此，只要 x 还位于观察 k 的预算超平面上，就有</p>
+<div class="eq">\[p^k\cdot(x-x^k)=0\quad\Longrightarrow\quad u_A(x)=L_k(x)=U^k.\]</div>
+<p>当 \(x^k\ne0\) 且商品数至少为 2 时，总可以从一种消费量为正的商品上减少一点支出，再把这笔钱花在另一种商品上。这样就能找到任意接近 \(x^k\)、总支出不变、消费组合却不同的可行点。这些点的效用也都是 \(U^k\)，因此最优解不唯一。</p>
+<details><summary>补充：如果同一个消费束被观察到多次</summary>
+<p>令 \(I_k=\{i:x^i=x^k\}\)，即所有选择了同一个消费束的观察。对这些观察，双向的<a class="term-link" data-term="session4-definition3" href="../../../../glossary.html#session4-definition3">Afriat 不等式</a>给出 \(U^i=U^k\)，所以它们对应的函数在 \(x^k\) 处都等于 \(U^k\)。其他观察对应的函数则严格大于 \(U^k\)，根据前面的连续性论证，在 \(x^k\) 附近可以将它们排除。因此在足够靠近 \(x^k\) 的地方，</p>
+<div class="eq">\[u_A(x)=\min_{i\in I_k}\{U^k+\lambda^ip^i\cdot(x-x^k)\}.\]</div>
+<p>如果这些观察的价格不同，那么即使沿着第 k 次观察的预算线移动，其他函数的值也可能降低，所以不一定还能找到效用不变的点。这解释了为什么本问的结论是普通构造不能保证<a class="term-link" data-term="strong-rationalisation" href="../../../../glossary.html#strong-rationalisation">强合理化</a>，而不是普通构造一定无法强合理化。</p>
+</details>
+<p>这就引出了下一问的构造：保留每个函数在自己观察点处的效用值，同时让其他可负担消费束的效用严格降低。</p>
 <h3>(ii) 构造扣减项</h3>
 <p>上一问说明，需要在保留 \(u(x^i)=U^i\) 的同时，使原先预算边界上可能出现的等号变成严格不等号。一种自然做法是在每个仿射上界中加入以自己的观察束为中心、在其他点严格为正的扣减项：</p>
 <div class="eq">\[\psi_i(x)=L_i(x)-\epsilon h(x-x^i),\qquad u(x)=\min_i\psi_i(x).\]</div>

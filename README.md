@@ -19,6 +19,10 @@ Use **Settings → Pages → Visit site**. The project is published from `main`,
 
 Each completed question should integrate the original discussion, essential derivations, and oral-exam preparation. Use MathJax for equations and embedded SVG or course-specific figure assets for illustrations. Keep question content separate from shared layout. Preserve existing pages when appending new notes.
 
+## Teaching and authoring protocol
+
+For a new explanation, note, or review, start with [AGENTS.md](AGENTS.md) (current teaching requirements), then read [TEACHING_EXAMPLES.md](TEACHING_EXAMPLES.md) (calibration examples) and [TEACHING_REVIEW.md](TEACHING_REVIEW.md) (review and fresh-conversation test protocol). The goal is to teach how assumptions become useful mathematical information and how a solution is discovered, not merely reproduce a finished proof. These files apply to all three courses and to explanations in chat as well as website authoring. They do not imply that an ordinary chat automatically loads repository files.
+
 ## Material storage
 
 Google Drive holds original course files, PDFs, and private working documents; this public repository holds independently written study notes and web-ready assets. Do not commit private data or unlicensed course materials. Cross-link only documents intended for the corresponding audience; never change Drive sharing permissions merely to publish a note.
